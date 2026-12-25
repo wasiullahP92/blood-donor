@@ -16,6 +16,7 @@ import {
   X,
 } from 'lucide-react';
 import { Badge, Button, Card, Eyebrow, Heading, Text } from '../../components/common';
+import { InfiniteMarquee, ScrollReveal, SplitText } from '../../components/animations';
 import { DonorCard } from '../../components/donor/DonorCard';
 import { BloodDonationIllustration } from '../../components/home/BloodDonationIllustration';
 import { FaqSection } from '../../components/home/FaqSection';
@@ -110,8 +111,10 @@ export function HomePage() {
               <Eyebrow icon={Droplet}>Community Blood Donor Directory</Eyebrow>
 
               <Heading as="h1" size="h1">
-                Every Donor Makes a{' '}
-                <span className="text-[#D62839]">Difference.</span>
+                <SplitText
+                  text="Every Donor Makes a Difference."
+                  highlightWord="Difference"
+                />
               </Heading>
 
               <Text variant="lead" className="max-w-xl">
@@ -151,75 +154,92 @@ export function HomePage() {
               </div>
             </div>
 
-            {/* Blood Donation Illustration */}
+            {/* Blood Donation Illustration (Image Reveal + 3D Parallax) */}
             <div className="lg:col-span-6">
-              <BloodDonationIllustration />
+              <ScrollReveal variant="image" delay={120}>
+                <BloodDonationIllustration />
+              </ScrollReveal>
             </div>
           </div>
         </div>
       </section>
 
+      {/* Infinite Marquee Strip */}
+      <div className="-mt-20">
+        <InfiniteMarquee donors={donors} />
+      </div>
+
       {/* 2. Directory Statistics */}
-      <section className="mx-auto -mt-10 max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-5 sm:grid-cols-3">
-          {statItems.map(({ label, value, icon: Icon, note }) => (
-            <Card
-              key={label}
-              variant="interactive"
-              className="flex items-center justify-between gap-4"
-            >
-              <div>
-                <Text variant="caption" className="font-semibold uppercase tracking-wide">
-                  {label}
-                </Text>
-                <p className="mt-1 font-[var(--font-display)] text-3xl font-extrabold text-[#202431]">
-                  {value}
-                </p>
-                <Text variant="caption" className="mt-0.5">
-                  {note}
-                </Text>
-              </div>
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#FFF1F2] text-[#D62839]">
-                <Icon className="h-6 w-6" />
-              </span>
-            </Card>
-          ))}
-        </div>
-      </section>
-
-      {/* 3. How It Works */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-10 max-w-2xl space-y-2">
-          <Eyebrow>How It Works</Eyebrow>
-          <Heading as="h2">Find a donor in three simple steps</Heading>
-          <Text variant="muted">
-            No complex forms or barriers—just a clear directory built for fast discovery.
-          </Text>
-        </div>
-
-        <div className="grid gap-6 md:grid-cols-3">
-          {HOW_IT_WORKS.map(({ step, title, description, icon: Icon }) => (
-            <Card key={step} variant="interactive" className="space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFF1F2] text-[#D62839]">
-                  <Icon className="h-5 w-5" />
+        <div className="grid gap-5 sm:grid-cols-3">
+          {statItems.map(({ label, value, icon: Icon, note }, idx) => (
+            <ScrollReveal key={label} delay={idx * 90}>
+              <Card
+                variant="interactive"
+                className="flex items-center justify-between gap-4"
+              >
+                <div>
+                  <Text variant="caption" className="font-semibold uppercase tracking-wide">
+                    {label}
+                  </Text>
+                  <p className="mt-1 font-[var(--font-display)] text-3xl font-extrabold text-[#202431]">
+                    {value}
+                  </p>
+                  <Text variant="caption" className="mt-0.5">
+                    {note}
+                  </Text>
+                </div>
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#FFF1F2] text-[#D62839]">
+                  <Icon className="h-6 w-6" />
                 </span>
-                <span className="font-[var(--font-display)] text-2xl font-extrabold text-[#D62839]/25">
-                  {step}
-                </span>
-              </div>
-              <div className="space-y-1.5">
-                <Heading as="h3" size="h4">
-                  {title}
-                </Heading>
-                <Text variant="muted">{description}</Text>
-              </div>
-            </Card>
+              </Card>
+            </ScrollReveal>
           ))}
         </div>
       </section>
 
-      {/* 4. Featured Donor Cards */}
+      {/* 3. How It Works (Scrollytelling + Stacking Cards) */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+          <div className="space-y-3 lg:sticky lg:top-24 lg:col-span-5">
+            <Eyebrow>How It Works</Eyebrow>
+            <Heading as="h2">Find a donor in three simple steps</Heading>
+            <Text variant="muted">
+              No complex forms or barriers—just a clear directory built for fast
+              discovery. Scroll through each step to see how LifeDrop connects communities.
+            </Text>
+          </div>
+
+          <div className="space-y-5 lg:col-span-7">
+            {HOW_IT_WORKS.map(({ step, title, description, icon: Icon }, idx) => (
+              <ScrollReveal key={step} delay={idx * 100}>
+                <Card
+                  variant="interactive"
+                  className="lg:sticky space-y-3"
+                  style={{ top: `${96 + idx * 18}px` }}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFF1F2] text-[#D62839]">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <span className="font-[var(--font-display)] text-2xl font-extrabold text-[#D62839]/25">
+                      {step}
+                    </span>
+                  </div>
+                  <div className="space-y-1.5">
+                    <Heading as="h3" size="h4">
+                      {title}
+                    </Heading>
+                    <Text variant="muted">{description}</Text>
+                  </div>
+                </Card>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Featured Donor Cards (3D Card Gallery) */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="space-y-1.5">
@@ -236,13 +256,16 @@ export function HomePage() {
           </Link>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {featuredDonors.map((donor) => (
-            <DonorCard
-              key={donor.id}
-              donor={donor}
-              onContact={(d) => setSelectedDonor(d)}
-            />
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 perspective-1000">
+          {featuredDonors.map((donor, idx) => (
+            <ScrollReveal key={donor.id} delay={idx * 90} className="h-full">
+              <div className="card-3d h-full rounded-2xl">
+                <DonorCard
+                  donor={donor}
+                  onContact={(d) => setSelectedDonor(d)}
+                />
+              </div>
+            </ScrollReveal>
           ))}
         </div>
       </section>

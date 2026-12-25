@@ -194,17 +194,24 @@ export function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Fullscreen Mobile Menu Overlay */}
       {mobileOpen && (
-        <div className="border-t border-[#E5E7EB] bg-white px-4 py-4 lg:hidden animate-[var(--animate-fade-in)]">
-          <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
-            {navLinks.map((item) => (
+        <div className="fixed inset-0 top-16 z-50 flex flex-col justify-between bg-white px-6 py-8 lg:hidden animate-[var(--animate-page-enter)]">
+          <nav className="flex flex-col gap-2" aria-label="Mobile navigation">
+            {navLinks.map((item, idx) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 end={item.end}
                 onClick={() => setMobileOpen(false)}
-                className={linkClass}
+                style={{ animationDelay: `${idx * 55}ms` }}
+                className={({ isActive }) =>
+                  `rounded-2xl px-4 py-3.5 font-[var(--font-display)] text-xl font-bold transition-colors animate-[var(--animate-slide-up)] ${
+                    isActive
+                      ? 'bg-[#FFF1F2] text-[#D62839]'
+                      : 'text-[#202431] hover:bg-[#F8F9FB]'
+                  }`
+                }
               >
                 {item.label}
               </NavLink>
@@ -214,7 +221,14 @@ export function Navbar() {
               <NavLink
                 to="/profile"
                 onClick={() => setMobileOpen(false)}
-                className={linkClass}
+                style={{ animationDelay: `${navLinks.length * 55}ms` }}
+                className={({ isActive }) =>
+                  `rounded-2xl px-4 py-3.5 font-[var(--font-display)] text-xl font-bold transition-colors animate-[var(--animate-slide-up)] ${
+                    isActive
+                      ? 'bg-[#FFF1F2] text-[#D62839]'
+                      : 'text-[#202431] hover:bg-[#F8F9FB]'
+                  }`
+                }
               >
                 My Profile
               </NavLink>
@@ -222,9 +236,9 @@ export function Navbar() {
           </nav>
 
           {isAuthenticated ? (
-            <div className="mt-4 space-y-2.5 border-t border-[#E5E7EB] pt-4">
-              <div className="flex items-center gap-2.5 px-1">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#D62839] text-xs font-bold text-white">
+            <div className="space-y-3 border-t border-[#E5E7EB] pt-5">
+              <div className="flex items-center gap-3 px-1">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#D62839] text-xs font-bold text-white">
                   {getInitials(user?.full_name || user?.email || 'U')}
                 </span>
                 <div className="min-w-0">
@@ -234,15 +248,15 @@ export function Navbar() {
                   <p className="truncate text-xs text-[#777777]">{user?.email}</p>
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-2 gap-3">
                 <Link to="/admin" onClick={() => setMobileOpen(false)}>
-                  <Button variant="outline" size="sm" fullWidth leftIcon={ShieldCheck}>
+                  <Button variant="outline" size="md" fullWidth leftIcon={ShieldCheck}>
                     Admin
                   </Button>
                 </Link>
                 <Button
                   variant="secondary"
-                  size="sm"
+                  size="md"
                   fullWidth
                   leftIcon={LogOut}
                   onClick={handleLogout}
@@ -252,14 +266,14 @@ export function Navbar() {
               </div>
             </div>
           ) : (
-            <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-[#E5E7EB] pt-4">
+            <div className="grid grid-cols-2 gap-3 border-t border-[#E5E7EB] pt-5">
               <Link to="/login" onClick={() => setMobileOpen(false)}>
-                <Button variant="outline" size="sm" fullWidth leftIcon={LogIn}>
+                <Button variant="outline" size="md" fullWidth leftIcon={LogIn}>
                   Login
                 </Button>
               </Link>
               <Link to="/become-donor" onClick={() => setMobileOpen(false)}>
-                <Button variant="primary" size="sm" fullWidth leftIcon={UserPlus}>
+                <Button variant="primary" size="md" fullWidth leftIcon={UserPlus}>
                   Become a Donor
                 </Button>
               </Link>
