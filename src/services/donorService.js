@@ -1,24 +1,61 @@
+import { isSupabaseConfigured, supabase } from '../lib/supabaseClient';
+
 /**
- * Local donor service operating on React Context / LocalStorage state.
- * Enforces privacy by stripping contact info when contact_consent is false.
+ * Donor service using Supabase `donors` table when configured,
+ * with graceful fallback to local state.
+ * Strips contact details when `contact_consent` is false on public reads.
  */
 
-export async function fetchDonors(donorsList = []) {
+export async function fetchDonors(fallbackDonors = []) {
+  if (isSupabaseConfigured && supabase) {
+    const { data, error } = await supabase
+      .from('donors')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (!error && data) {
+      return data.map((donor) => ({
+        ...donor,
+        phone: donor.contact_consent ? donor.phone : null,
+        email: donor.contact_consent ? donor.email : null,
+      }));
+    }
+  }
+
   await new Promise((resolve) => setTimeout(resolve, 150));
 
-  return donorsList.map((donor) => ({
+  return fallbackDonors.map((donor) => ({
     ...donor,
     phone: donor.contact_consent ? donor.phone : null,
     email: donor.contact_consent ? donor.email : null,
   }));
 }
 
-export async function fetchAllDonorsForAdmin(donorsList = []) {
+export async function fetchAllDonorsForAdmin(fallbackDonors = []) {
+  if (isSupabaseConfigured && supabase) {
+    const { data, error } = await supabase
+      .from('donors')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (!error && data) return data;
+  }
+
   await new Promise((resolve) => setTimeout(resolve, 150));
-  return donorsList;
+  return fallbackDonors;
 }
 
 export async function createDonor(payload) {
+  if (isSupabaseConfigured && supabase) {
+    const { data, error } = await supabase
+      .from('donors')
+      .insert([payload])
+      .select()
+      .single();
+
+    if (!error && data) return data;
+  }
+
   await new Promise((resolve) => setTimeout(resolve, 200));
   const now = new Date().toISOString();
 
@@ -34,6 +71,17 @@ export async function createDonor(payload) {
 }
 
 export async function updateDonorProfile(donorId, updates) {
+  if (isSupabaseConfigured && supabase) {
+    const { data, error } = await supabase
+      .from('donors')
+      .update({ ...updates, updated_at: new Date().toISOString() })
+      .eq('id', donorId)
+      .select()
+      .single();
+
+    if (!error && data) return data;
+  }
+
   await new Promise((resolve) => setTimeout(resolve, 180));
   return {
     id: donorId,
@@ -42,7 +90,12 @@ export async function updateDonorProfile(donorId, updates) {
   };
 }
 
-export async function deleteDonorRecord() {
+export async function deleteDonorRecord(donorId) {
+  if (isSupabaseConfigured && supabase) {
+    const { error } = await supabase.from('donors').delete().eq('id', donorId);
+    if (!error) return true;
+  }
+
   await new Promise((resolve) => setTimeout(resolve, 180));
   return true;
 }

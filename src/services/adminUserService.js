@@ -1,3 +1,4 @@
+import { isSupabaseConfigured, supabase } from '../lib/supabaseClient';
 import { updateAccountPassword } from './authService';
 
 export const ADMIN_ROLES = ['Super Admin', 'Admin'];
@@ -56,6 +57,16 @@ export const INITIAL_USER_PROFILES = [
 ];
 
 export async function fetchAdminAccounts(profilesList = INITIAL_USER_PROFILES) {
+  if (isSupabaseConfigured && supabase) {
+    const { data, error } = await supabase
+      .from('user_profiles')
+      .select('id, full_name, email, role, permissions, active, created_at')
+      .in('role', ['Super Admin', 'Admin'])
+      .order('created_at', { ascending: true });
+
+    if (!error && data) return data;
+  }
+
   await new Promise((resolve) => setTimeout(resolve, 120));
   return profilesList.filter((u) => u.role === 'Super Admin' || u.role === 'Admin');
 }
@@ -70,7 +81,16 @@ export async function createAdminAccount(payload) {
   };
 }
 
-export async function updateAdminAccountRecord() {
+export async function updateAdminAccountRecord(accountId, updates) {
+  if (isSupabaseConfigured && supabase) {
+    const { error } = await supabase
+      .from('user_profiles')
+      .update(updates)
+      .eq('id', accountId);
+
+    if (!error) return true;
+  }
+
   await new Promise((resolve) => setTimeout(resolve, 150));
   return true;
 }

@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { INITIAL_DONORS } from '../data/mockDonors';
+import { isSupabaseConfigured, supabase } from '../lib/supabaseClient';
 import { INITIAL_USER_PROFILES } from '../services/adminUserService';
 import {
   getCurrentSessionUser,
@@ -8,7 +9,8 @@ import {
   signOutUser,
   signUpWithEmail,
 } from '../services/authService';
-import { INITIAL_CITIES } from '../services/cityService';
+import { fetchCities, INITIAL_CITIES } from '../services/cityService';
+import { fetchDonors } from '../services/donorService';
 import { readStorage, writeStorage } from '../utils/storage';
 
 const AppContext = createContext(null);
@@ -86,7 +88,7 @@ export function AppProvider({ children }) {
     writeStorage(LOGS_KEY, activityLogs);
   }, [activityLogs]);
 
-  // Restore demo session on mount
+  // Restore session & load initial Supabase data on mount
   useEffect(() => {
     let mounted = true;
     getCurrentSessionUser()
@@ -96,22 +98,53 @@ export function AppProvider({ children }) {
       .finally(() => {
         if (mounted) setAuthLoading(false);
       });
+
+    if (isSupabaseConfigured && supabase) {
+      fetchDonors(INITIAL_DONORS).then((remoteDonors) => {
+        if (mounted && remoteDonors.length > 0) setDonors(remoteDonors);
+      });
+      fetchCities(INITIAL_CITIES).then((remoteCities) => {
+        if (mounted && remoteCities.length > 0) setCities(remoteCities);
+      });
+
+      const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+        if (!mounted) return;
+        if (!session?.user) {
+          setUser(null);
+        } else {
+          getCurrentSessionUser().then((profile) => {
+            if (mounted) setUser(profile);
+          });
+        }
+      });
+
+      return () => {
+        mounted = false;
+        listener?.subscription?.unsubscribe();
+      };
+    }
+
     return () => {
       mounted = false;
     };
   }, []);
 
   const recordActivity = (action, description, actorId) => {
-    setActivityLogs((prev) => [
-      {
-        id: `log-${Date.now().toString().slice(-5)}`,
-        admin_id: actorId || user?.id || 'adm-01',
-        action,
-        description,
-        created_at: new Date().toISOString(),
-      },
-      ...prev,
-    ]);
+    const newLog = {
+      id: `log-${Date.now().toString().slice(-5)}`,
+      admin_id: actorId || user?.id || 'adm-01',
+      action,
+      description,
+      created_at: new Date().toISOString(),
+    };
+    setActivityLogs((prev) => [newLog, ...prev]);
+
+    if (isSupabaseConfigured && supabase && user?.id) {
+      supabase
+        .from('activity_logs')
+        .insert([{ admin_id: user.id, action, description }])
+        .then(() => {});
+    }
   };
 
   const signIn = async (credentials) => {
