@@ -24,13 +24,13 @@ export function InfiniteMarquee({ donors = [] }) {
           <Link
             key={`${item.group}-${idx}`}
             to={`/donors?group=${encodeURIComponent(item.group)}`}
-            className="inline-flex items-center gap-2.5 rounded-full border border-[#E5E7EB] bg-[#F8F9FB] px-4 py-1.5 text-xs font-semibold text-[#202431] transition-colors hover:border-[#D62839]/50 hover:bg-[#FFF1F2] hover:text-[#D62839]"
+            className="inline-flex items-center gap-2.5 rounded-full border border-[#E5E7EB] bg-[#F9FAFB] px-4 py-1.5 text-xs font-semibold text-[#111827] transition-colors hover:border-[#DC2626]/50 hover:bg-[#FEF2F2] hover:text-[#DC2626]"
           >
-            <Droplet className="h-3.5 w-3.5 fill-[#D62839] text-[#D62839]" />
-            <span className="font-[var(--font-display)] font-extrabold text-[#D62839]">
+            <Droplet className="h-3.5 w-3.5 fill-[#DC2626] text-[#DC2626]" />
+            <span className="font-[var(--font-display)] font-extrabold text-[#DC2626]">
               {item.group}
             </span>
-            <span className="text-[#777777]">
+            <span className="text-[#6B7280]">
               {item.availableCount} available
             </span>
           </Link>

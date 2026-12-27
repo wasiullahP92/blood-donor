@@ -11,7 +11,7 @@ export function PublicLayout() {
   const location = useLocation();
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F8F9FB]">
+    <div className="flex min-h-screen flex-col bg-[#F9FAFB]">
       <Navbar />
       <main
         key={location.pathname}

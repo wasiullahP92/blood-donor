@@ -57,12 +57,12 @@ export function FaqSection() {
                 className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left cursor-pointer"
                 aria-expanded={isOpen}
               >
-                <span className="font-[var(--font-display)] text-sm sm:text-base font-semibold text-[#202431]">
+                <span className="font-[var(--font-display)] text-sm sm:text-base font-semibold text-[#111827]">
                   {item.question}
                 </span>
                 <ChevronDown
-                  className={`h-5 w-5 shrink-0 text-[#777777] transition-transform duration-200 ${
-                    isOpen ? 'rotate-180 text-[#D62839]' : ''
+                  className={`h-5 w-5 shrink-0 text-[#6B7280] transition-transform duration-200 ${
+                    isOpen ? 'rotate-180 text-[#DC2626]' : ''
                   }`}
                 />
               </button>

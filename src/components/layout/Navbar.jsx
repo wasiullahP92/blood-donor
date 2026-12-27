@@ -17,7 +17,7 @@ import { Button } from '../common';
 const navLinks = [
   { to: '/', label: 'Home', end: true },
   { to: '/donors', label: 'Find Donors' },
-  { to: '/become-donor', label: 'Register as Donor' },
+  { to: '/become-donor', label: 'Become a Donor' },
   { to: '/about', label: 'About Us' },
 ];
 
@@ -73,8 +73,8 @@ export function Navbar() {
   const linkClass = ({ isActive }) =>
     `rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-150 ${
       isActive
-        ? 'bg-[#FFF1F2] text-[#D62839] font-semibold'
-        : 'text-[#202431] hover:bg-[#F3F4F6] hover:text-[#D62839]'
+        ? 'bg-[#FEF2F2] text-[#DC2626] font-semibold'
+        : 'text-[#111827] hover:bg-[#F3F4F6] hover:text-[#DC2626]'
     }`;
 
   return (
@@ -82,20 +82,20 @@ export function Navbar() {
       className={`sticky top-0 z-40 border-b transition-all duration-200 backdrop-blur-md ${
         scrolled
           ? 'border-[#E5E7EB] bg-white/95 shadow-sm'
-          : 'border-[#E5E7EB]/70 bg-white/90'
+          : 'border-[#E5E7EB]/75 bg-white/90'
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* LifeDrop Logo */}
         <Link to="/" className="flex items-center gap-2.5 group">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D62839] text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#DC2626] to-[#B91C1C] text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
             <Droplet className="h-5 w-5 fill-current" />
           </span>
           <div className="leading-none">
-            <span className="font-[var(--font-display)] text-lg font-extrabold tracking-tight text-[#202431]">
-              Life<span className="text-[#D62839]">Drop</span>
+            <span className="font-[var(--font-display)] text-lg font-extrabold tracking-tight text-[#111827]">
+              Life<span className="text-[#DC2626]">Drop</span>
             </span>
-            <p className="text-[11px] font-medium text-[#777777]">Donor Directory</p>
+            <p className="text-[11px] font-medium text-[#6B7280]">Donor Network</p>
           </div>
         </Link>
 
@@ -118,21 +118,20 @@ export function Navbar() {
                 </Button>
               </Link>
 
-              {/* User Account Dropdown */}
               <div className="relative" ref={dropdownRef}>
                 <button
                   type="button"
                   onClick={() => setAccountMenuOpen((prev) => !prev)}
-                  className="flex items-center gap-2 rounded-xl border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-sm font-semibold text-[#202431] transition-colors hover:border-[#D62839]/40 hover:bg-[#FFF1F2]/40 cursor-pointer"
+                  className="flex items-center gap-2 rounded-xl border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-sm font-semibold text-[#111827] transition-colors hover:border-[#DC2626]/40 hover:bg-[#FEF2F2]/40 cursor-pointer"
                   aria-expanded={accountMenuOpen}
                   aria-haspopup="menu"
                 >
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#D62839] text-xs font-bold text-white">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#DC2626] text-xs font-bold text-white">
                     {getInitials(user?.full_name || user?.email || 'U')}
                   </span>
                   <span className="max-w-28 truncate">{user?.full_name || 'Account'}</span>
                   <ChevronDown
-                    className={`h-4 w-4 text-[#777777] transition-transform duration-150 ${
+                    className={`h-4 w-4 text-[#6B7280] transition-transform duration-150 ${
                       accountMenuOpen ? 'rotate-180' : ''
                     }`}
                   />
@@ -144,10 +143,10 @@ export function Navbar() {
                     className="absolute right-0 mt-2 w-56 rounded-2xl border border-[#E5E7EB] bg-white p-1.5 shadow-[var(--shadow-card-hover)] animate-[var(--animate-fade-in)]"
                   >
                     <div className="border-b border-[#E5E7EB] px-3 py-2.5">
-                      <p className="truncate text-sm font-semibold text-[#202431]">
+                      <p className="truncate text-sm font-semibold text-[#111827]">
                         {user?.full_name}
                       </p>
-                      <p className="truncate text-xs text-[#777777]">{user?.email}</p>
+                      <p className="truncate text-xs text-[#6B7280]">{user?.email}</p>
                     </div>
 
                     <div className="py-1">
@@ -155,7 +154,7 @@ export function Navbar() {
                         to="/profile"
                         onClick={() => setAccountMenuOpen(false)}
                         role="menuitem"
-                        className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-[#202431] hover:bg-[#FFF1F2] hover:text-[#D62839]"
+                        className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-[#111827] hover:bg-[#FEF2F2] hover:text-[#DC2626]"
                       >
                         <User className="h-4 w-4" />
                         My Profile
@@ -165,7 +164,7 @@ export function Navbar() {
                         to="/admin"
                         onClick={() => setAccountMenuOpen(false)}
                         role="menuitem"
-                        className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-[#202431] hover:bg-[#FFF1F2] hover:text-[#D62839]"
+                        className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-[#111827] hover:bg-[#FEF2F2] hover:text-[#DC2626]"
                       >
                         <ShieldCheck className="h-4 w-4" />
                         Admin Console
@@ -177,7 +176,7 @@ export function Navbar() {
                         type="button"
                         role="menuitem"
                         onClick={handleLogout}
-                        className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-medium text-[#D62839] hover:bg-[#FFF1F2] cursor-pointer"
+                        className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm font-medium text-[#DC2626] hover:bg-[#FEF2F2] cursor-pointer"
                       >
                         <LogOut className="h-4 w-4" />
                         Logout
@@ -194,9 +193,9 @@ export function Navbar() {
                   Login
                 </Button>
               </Link>
-              <Link to="/become-donor">
+              <Link to="/register">
                 <Button variant="primary" size="sm" leftIcon={UserPlus}>
-                  Become a Donor
+                  Register
                 </Button>
               </Link>
             </>
@@ -207,7 +206,7 @@ export function Navbar() {
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E5E7EB] text-[#202431] hover:bg-[#F3F4F6] lg:hidden cursor-pointer"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E5E7EB] text-[#111827] hover:bg-[#F3F4F6] lg:hidden cursor-pointer"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={mobileOpen}
         >
@@ -229,8 +228,8 @@ export function Navbar() {
                 className={({ isActive }) =>
                   `rounded-2xl px-4 py-3.5 font-[var(--font-display)] text-xl font-bold transition-colors animate-[var(--animate-slide-up)] ${
                     isActive
-                      ? 'bg-[#FFF1F2] text-[#D62839]'
-                      : 'text-[#202431] hover:bg-[#F8F9FB]'
+                      ? 'bg-[#FEF2F2] text-[#DC2626]'
+                      : 'text-[#111827] hover:bg-[#F9FAFB]'
                   }`
                 }
               >
@@ -246,8 +245,8 @@ export function Navbar() {
                 className={({ isActive }) =>
                   `rounded-2xl px-4 py-3.5 font-[var(--font-display)] text-xl font-bold transition-colors animate-[var(--animate-slide-up)] ${
                     isActive
-                      ? 'bg-[#FFF1F2] text-[#D62839]'
-                      : 'text-[#202431] hover:bg-[#F8F9FB]'
+                      ? 'bg-[#FEF2F2] text-[#DC2626]'
+                      : 'text-[#111827] hover:bg-[#F9FAFB]'
                   }`
                 }
               >
@@ -259,14 +258,14 @@ export function Navbar() {
           {isAuthenticated ? (
             <div className="space-y-3 border-t border-[#E5E7EB] pt-5">
               <div className="flex items-center gap-3 px-1">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#D62839] text-xs font-bold text-white">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#DC2626] text-xs font-bold text-white">
                   {getInitials(user?.full_name || user?.email || 'U')}
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-[#202431]">
+                  <p className="truncate text-sm font-semibold text-[#111827]">
                     {user?.full_name}
                   </p>
-                  <p className="truncate text-xs text-[#777777]">{user?.email}</p>
+                  <p className="truncate text-xs text-[#6B7280]">{user?.email}</p>
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
@@ -293,9 +292,9 @@ export function Navbar() {
                   Login
                 </Button>
               </Link>
-              <Link to="/become-donor" onClick={() => setMobileOpen(false)}>
+              <Link to="/register" onClick={() => setMobileOpen(false)}>
                 <Button variant="primary" size="md" fullWidth leftIcon={UserPlus}>
-                  Become a Donor
+                  Register
                 </Button>
               </Link>
             </div>

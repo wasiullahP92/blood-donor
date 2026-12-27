@@ -37,10 +37,12 @@ export function DonorsPage() {
   const [donorList, setDonorList] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const [nameQuery, setNameQuery] = useState('');
+  const [nameQuery, setNameQuery] = useState(searchParams.get('q') || '');
   const [bloodGroup, setBloodGroup] = useState(searchParams.get('group') || '');
-  const [city, setCity] = useState('');
-  const [availability, setAvailability] = useState('all');
+  const [city, setCity] = useState(searchParams.get('city') || '');
+  const [availability, setAvailability] = useState(
+    searchParams.get('availability') || 'all'
+  );
 
   const [currentPage, setCurrentPage] = useState(1);
   const [profileModalDonor, setProfileModalDonor] = useState(null);
@@ -106,7 +108,7 @@ export function DonorsPage() {
     setBloodGroup('');
     setCity('');
     setAvailability('all');
-    if (searchParams.has('group')) {
+    if (searchParams.toString()) {
       setSearchParams({});
     }
   };

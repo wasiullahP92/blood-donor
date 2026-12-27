@@ -16,7 +16,7 @@ export function SplitText({ text, highlightWord = '', className = '', delayStep 
         return (
           <span key={`${word}-${index}`} className="inline-block overflow-hidden align-bottom mr-[0.26em] last:mr-0">
             <span
-              className={`animate-split-word ${isHighlighted ? 'text-[#D62839]' : ''}`}
+              className={`animate-split-word ${isHighlighted ? 'text-[#DC2626]' : ''}`}
               style={{ animationDelay: `${index * delayStep}ms` }}
             >
               {word}

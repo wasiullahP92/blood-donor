@@ -42,18 +42,18 @@ export function CustomCursor() {
       {/* Outer Ring */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[90] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#D62839]/45 transition-[width,height,background-color,transform] duration-150 ease-out"
+        className="pointer-events-none fixed left-0 top-0 z-[90] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#DC2626]/45 transition-[width,height,background-color,transform] duration-150 ease-out"
         style={{
           transform: `translate3d(${pos.x}px, ${pos.y}px, 0) translate(-50%, -50%)`,
           width: hovering ? '40px' : '26px',
           height: hovering ? '40px' : '26px',
-          backgroundColor: hovering ? 'rgba(214, 40, 57, 0.08)' : 'transparent',
+          backgroundColor: hovering ? 'rgba(220, 38, 38, 0.08)' : 'transparent',
         }}
       />
       {/* Inner Dot */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[90] h-1.5 w-1.5 rounded-full bg-[#D62839]"
+        className="pointer-events-none fixed left-0 top-0 z-[90] h-1.5 w-1.5 rounded-full bg-[#DC2626]"
         style={{
           transform: `translate3d(${pos.x}px, ${pos.y}px, 0) translate(-50%, -50%)`,
         }}

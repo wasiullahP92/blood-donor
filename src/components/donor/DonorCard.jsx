@@ -33,7 +33,7 @@ export function DonorCard({ donor, onViewProfile, onViewContact, onContact }) {
             ) : (
               <div
                 aria-hidden="true"
-                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#FFF1F2] font-[var(--font-display)] text-sm font-bold text-[#D62839] border border-[#D62839]/15"
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#FEF2F2] font-[var(--font-display)] text-sm font-bold text-[#DC2626] border border-[#DC2626]/15"
               >
                 {getInitials(donor.full_name)}
               </div>
@@ -46,19 +46,19 @@ export function DonorCard({ donor, onViewProfile, onViewContact, onContact }) {
                 </Heading>
                 {donor.verified && (
                   <CheckCircle2
-                    className="h-4 w-4 shrink-0 text-[#D62839]"
+                    className="h-4 w-4 shrink-0 text-[#DC2626]"
                     title="Verified Donor"
                   />
                 )}
               </div>
               <Text variant="caption" className="mt-0.5 flex items-center gap-1 truncate">
-                <MapPin className="h-3.5 w-3.5 shrink-0 text-[#777777]" />
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-[#6B7280]" />
                 <span className="truncate">{donor.city}</span>
               </Text>
             </div>
           </div>
 
-          <Badge variant="solid" className="shrink-0 font-bold">
+          <Badge variant="solid" className="shrink-0 font-bold shadow-xs">
             {donor.blood_group}
           </Badge>
         </CardHeader>
@@ -74,12 +74,12 @@ export function DonorCard({ donor, onViewProfile, onViewContact, onContact }) {
             </Text>
           </div>
 
-          <div className="flex items-center justify-between rounded-xl bg-[#F8F9FB] px-3 py-2">
-            <span className="flex items-center gap-1.5 text-xs text-[#777777]">
+          <div className="flex items-center justify-between rounded-xl bg-[#F9FAFB] px-3.5 py-2.5 border border-[#E5E7EB]/60">
+            <span className="flex items-center gap-1.5 text-xs text-[#6B7280]">
               <Calendar className="h-3.5 w-3.5" />
               Last Donated
             </span>
-            <span className="text-xs font-semibold text-[#202431]">
+            <span className="text-xs font-semibold text-[#111827]">
               {donor.last_donated || 'First-time donor'}
             </span>
           </div>
@@ -105,7 +105,7 @@ export function DonorCard({ donor, onViewProfile, onViewContact, onContact }) {
             onClick={() => handleContact?.(donor)}
             className="flex-1"
           >
-            View Contact
+            Contact
           </Button>
         )}
       </CardFooter>

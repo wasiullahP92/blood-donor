@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { CheckCircle2, Droplet, MapPin } from 'lucide-react';
 
 /**
- * Custom brand-matched vector illustration with SVG morphing and 3D mouse parallax.
+ * Custom healthcare vector illustration with SVG morphing and 3D mouse parallax.
  */
 export function BloodDonationIllustration() {
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
@@ -23,7 +23,7 @@ export function BloodDonationIllustration() {
       onMouseLeave={resetTilt}
     >
       <div
-        className="relative rounded-3xl bg-[#FFF1F2] p-6 sm:p-8 border border-[#D62839]/10 shadow-[var(--shadow-card)] transition-transform duration-200 ease-out"
+        className="relative rounded-3xl bg-gradient-to-br from-[#FEF2F2] via-white to-[#FEF2F2] p-6 sm:p-8 border border-[#DC2626]/15 shadow-[var(--shadow-card-hover)] transition-transform duration-200 ease-out"
         style={{
           transform: `rotateX(${tilt.y}deg) rotateY(${tilt.x}deg)`,
         }}
@@ -34,41 +34,38 @@ export function BloodDonationIllustration() {
           xmlns="http://www.w3.org/2000/svg"
           className="h-auto w-full"
           role="img"
-          aria-label="Illustration of blood donor directory connection"
+          aria-label="Illustration of LifeDrop blood donor network"
         >
-          {/* Decorative background circles */}
           <circle cx="210" cy="170" r="132" fill="#FFFFFF" />
           <circle
             cx="210"
             cy="170"
             r="112"
-            stroke="#D62839"
+            stroke="#DC2626"
             strokeOpacity="0.14"
             strokeWidth="2"
             strokeDasharray="6 6"
           />
 
-          {/* Connection arcs */}
           <path
             d="M84 128C122 92 162 84 210 96"
-            stroke="#D62839"
+            stroke="#DC2626"
             strokeOpacity="0.28"
             strokeWidth="2.5"
             strokeLinecap="round"
           />
           <path
             d="M210 246C262 254 304 236 334 198"
-            stroke="#D62839"
+            stroke="#DC2626"
             strokeOpacity="0.28"
             strokeWidth="2.5"
             strokeLinecap="round"
           />
 
-          {/* Morphing Central Blood Drop */}
           <g className="animate-morph-drop">
             <path
               d="M210 66C210 66 146 142 146 188C146 223.346 174.654 252 210 252C245.346 252 274 223.346 274 188C274 142 210 66 210 66Z"
-              fill="#D62839"
+              fill="#DC2626"
             />
             <path
               d="M174 186C174 166 188 140 198 124"
@@ -86,9 +83,9 @@ export function BloodDonationIllustration() {
             />
           </g>
 
-          <circle cx="96" cy="230" r="7" fill="#D62839" fillOpacity="0.22" />
-          <circle cx="328" cy="108" r="9" fill="#D62839" fillOpacity="0.18" />
-          <circle cx="308" cy="264" r="5" fill="#202431" fillOpacity="0.15" />
+          <circle cx="96" cy="230" r="7" fill="#DC2626" fillOpacity="0.22" />
+          <circle cx="328" cy="108" r="9" fill="#DC2626" fillOpacity="0.18" />
+          <circle cx="308" cy="264" r="5" fill="#111827" fillOpacity="0.15" />
         </svg>
 
         {/* Floating Mini Card 1 */}
@@ -96,13 +93,13 @@ export function BloodDonationIllustration() {
           className="absolute -left-2 top-6 sm:-left-5 flex items-center gap-2.5 rounded-2xl border border-[#E5E7EB] bg-white px-3.5 py-2.5 shadow-[var(--shadow-card-hover)] transition-transform duration-200"
           style={{ transform: `translate3d(${tilt.x * 1.1}px, ${tilt.y * -1.1}px, 0)` }}
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFF1F2] font-[var(--font-display)] text-sm font-extrabold text-[#D62839]">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FEF2F2] font-[var(--font-display)] text-sm font-extrabold text-[#DC2626]">
             O+
           </span>
           <div>
-            <p className="text-xs font-bold text-[#202431]">Available Donor</p>
-            <p className="flex items-center gap-1 text-[11px] text-[#777777]">
-              <MapPin className="h-3 w-3 text-[#D62839]" />
+            <p className="text-xs font-bold text-[#111827]">Available Donor</p>
+            <p className="flex items-center gap-1 text-[11px] text-[#6B7280]">
+              <MapPin className="h-3 w-3 text-[#DC2626]" />
               Austin, TX
             </p>
           </div>
@@ -115,10 +112,10 @@ export function BloodDonationIllustration() {
         >
           <CheckCircle2 className="h-5 w-5 text-emerald-600" />
           <div>
-            <p className="text-xs font-bold text-[#202431]">Verified Directory</p>
-            <p className="flex items-center gap-1 text-[11px] text-[#777777]">
-              <Droplet className="h-3 w-3 text-[#D62839]" />
-              Updated Availability
+            <p className="text-xs font-bold text-[#111827]">Verified Network</p>
+            <p className="flex items-center gap-1 text-[11px] text-[#6B7280]">
+              <Droplet className="h-3 w-3 text-[#DC2626]" />
+              Live Availability
             </p>
           </div>
         </div>

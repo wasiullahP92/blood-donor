@@ -1,11 +1,11 @@
 import React from 'react';
 
 const cardVariants = {
-  default: 'bg-white border border-[#E5E7EB]/85 shadow-[var(--shadow-card)]',
+  default: 'bg-white border border-[#E5E7EB]/90 shadow-[var(--shadow-card)]',
   interactive:
-    'bg-white border border-[#E5E7EB]/85 shadow-[var(--shadow-card)] transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)] hover:border-[#D62839]/30',
-  tinted: 'bg-[#FFF1F2] border border-[#D62839]/15 shadow-xs',
-  flat: 'bg-[#F8F9FB] border border-[#E5E7EB]/90',
+    'bg-white border border-[#E5E7EB]/90 shadow-[var(--shadow-card)] transition-all duration-200 ease-out hover:-translate-y-1 hover:shadow-[var(--shadow-card-hover)] hover:border-[#DC2626]/30',
+  tinted: 'bg-gradient-to-br from-[#FEF2F2] to-white border border-[#DC2626]/15 shadow-xs',
+  flat: 'bg-[#F9FAFB] border border-[#E5E7EB]/90',
 };
 
 /**

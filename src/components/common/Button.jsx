@@ -3,15 +3,15 @@ import { Loader2 } from 'lucide-react';
 
 const variantClasses = {
   primary:
-    'bg-[#D62839] text-white hover:bg-[#B81F2E] shadow-sm hover:shadow-md focus-visible:ring-[#D62839]/40',
+    'bg-[#DC2626] text-white hover:bg-[#B91C1C] shadow-sm hover:shadow-md focus-visible:ring-[#DC2626]/35',
   secondary:
-    'bg-[#FFF1F2] text-[#D62839] hover:bg-[#FFE2E5] focus-visible:ring-[#D62839]/30',
+    'bg-[#FEF2F2] text-[#DC2626] hover:bg-[#FEE2E2] focus-visible:ring-[#DC2626]/25',
   outline:
-    'border border-[#E5E7EB] bg-white text-[#202431] hover:border-[#D62839]/40 hover:bg-[#FFF1F2]/50 focus-visible:ring-[#D62839]/25',
+    'border border-[#E5E7EB] bg-white text-[#111827] hover:border-[#DC2626]/40 hover:bg-[#FEF2F2]/60 focus-visible:ring-[#DC2626]/20',
   ghost:
-    'bg-transparent text-[#202431] hover:bg-[#F3F4F6] focus-visible:ring-[#202431]/20',
+    'bg-transparent text-[#111827] hover:bg-[#F3F4F6] focus-visible:ring-[#111827]/15',
   dark:
-    'bg-[#202431] text-white hover:bg-[#2F3547] shadow-sm focus-visible:ring-[#202431]/30',
+    'bg-[#111827] text-white hover:bg-[#1F2937] shadow-sm focus-visible:ring-[#111827]/30',
 };
 
 const sizeClasses = {
