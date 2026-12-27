@@ -77,6 +77,7 @@ export function BecomeDonorPage() {
   const [form, setForm] = useState(initialForm);
   const [errors, setErrors] = useState({});
   const [submitError, setSubmitError] = useState('');
+  const [toast, setToast] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [createdDonor, setCreatedDonor] = useState(null);
 
@@ -144,10 +145,17 @@ export function BecomeDonorPage() {
       const savedDonor = await createDonor(payload);
       const created = addDonor(savedDonor);
       setCreatedDonor(created);
+      setToast({
+        type: 'success',
+        message: 'Donor profile registered successfully!',
+      });
       setForm(initialForm);
       setErrors({});
     } catch (err) {
-      setSubmitError(err.message || 'Could not save your registration. Please try again.');
+      const message =
+        err.message || 'Could not save your registration. Please try again.';
+      setSubmitError(message);
+      setToast({ type: 'error', message });
     } finally {
       setIsSubmitting(false);
     }
@@ -155,6 +163,28 @@ export function BecomeDonorPage() {
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6 lg:px-8">
+      {toast && (
+        <div
+          role="status"
+          className={`fixed bottom-5 right-5 z-50 flex max-w-sm items-center gap-2.5 rounded-xl border px-4 py-3 text-sm font-medium shadow-lg animate-[var(--animate-slide-up)] ${
+            toast.type === 'error'
+              ? 'border-[#D62839]/30 bg-[#FFF1F2] text-[#D62839]'
+              : 'border-emerald-200 bg-emerald-50 text-emerald-800'
+          }`}
+        >
+          <CheckCircle2 className="h-4 w-4 shrink-0" />
+          <span>{toast.message}</span>
+          <button
+            type="button"
+            onClick={() => setToast(null)}
+            className="ml-2 text-xs font-bold opacity-70 hover:opacity-100 cursor-pointer"
+            aria-label="Dismiss toast"
+          >
+            ✕
+          </button>
+        </div>
+      )}
+
       <div className="mb-8 space-y-2 text-center">
         <Eyebrow>Donor Registration</Eyebrow>
         <Heading as="h1" size="h2">

@@ -59,7 +59,7 @@ export function Footer() {
                 <Link
                   key={group}
                   to={`/donors?group=${encodeURIComponent(group)}`}
-                  className="rounded-lg border border-[#E5E7EB] bg-[#F8F9FB] px-2.5 py-1 text-xs font-semibold text-[#202431] transition-colors hover:border-[#D62839]/40 hover:bg-[#FFF1F2] hover:text-[#D62839]"
+                  className="inline-flex min-h-8 items-center rounded-lg border border-[#E5E7EB] bg-[#F8F9FB] px-3 py-1 text-xs font-semibold text-[#202431] transition-colors hover:border-[#D62839]/40 hover:bg-[#FFF1F2] hover:text-[#D62839]"
                 >
                   {group}
                 </Link>

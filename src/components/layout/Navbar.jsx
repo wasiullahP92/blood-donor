@@ -36,7 +36,22 @@ export function Navbar() {
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileOpen]);
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -63,7 +78,13 @@ export function Navbar() {
     }`;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#E5E7EB]/80 bg-white/95 backdrop-blur-md">
+    <header
+      className={`sticky top-0 z-40 border-b transition-all duration-200 backdrop-blur-md ${
+        scrolled
+          ? 'border-[#E5E7EB] bg-white/95 shadow-sm'
+          : 'border-[#E5E7EB]/70 bg-white/90'
+      }`}
+    >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* LifeDrop Logo */}
         <Link to="/" className="flex items-center gap-2.5 group">

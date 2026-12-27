@@ -174,28 +174,69 @@ export function DonorsPage() {
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#E5E7EB]/70 pt-4">
-          <Text variant="caption" className="font-medium text-[#202431]">
-            {loading
-              ? 'Loading donor directory...'
-              : totalResults === 0
-                ? '0 donors found'
-                : `Showing ${startIndex + 1}–${Math.min(
-                    startIndex + PAGE_SIZE,
-                    totalResults
-                  )} of ${totalResults} ${totalResults === 1 ? 'donor' : 'donors'}`}
-          </Text>
-
-          {hasActiveFilters && (
-            <Button
-              variant="ghost"
-              size="sm"
-              leftIcon={RotateCcw}
-              onClick={clearAllFilters}
+        <div className="mt-4 space-y-3 border-t border-[#E5E7EB]/70 pt-4">
+          {/* Mobile-friendly quick blood group chips */}
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-semibold text-[#777777] mr-1">
+              Quick Group:
+            </span>
+            <button
+              type="button"
+              onClick={() => setBloodGroup('')}
+              className={`min-h-9 rounded-lg px-3 text-xs font-semibold transition-colors cursor-pointer ${
+                !bloodGroup
+                  ? 'bg-[#D62839] text-white'
+                  : 'border border-[#E5E7EB] bg-[#F8F9FB] text-[#202431] hover:border-[#D62839]/40'
+              }`}
             >
-              Clear All Filters
-            </Button>
-          )}
+              All
+            </button>
+            {BLOOD_GROUPS.map((group) => (
+              <button
+                key={group}
+                type="button"
+                onClick={() =>
+                  setBloodGroup((prev) => (prev === group ? '' : group))
+                }
+                className={`min-h-9 min-w-10 rounded-lg px-3 text-xs font-bold transition-colors cursor-pointer ${
+                  bloodGroup === group
+                    ? 'bg-[#D62839] text-white shadow-xs'
+                    : 'border border-[#E5E7EB] bg-[#F8F9FB] text-[#202431] hover:border-[#D62839]/40 hover:bg-[#FFF1F2] hover:text-[#D62839]'
+                }`}
+              >
+                {group}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <Text variant="caption" className="font-medium text-[#202431]">
+                {loading
+                  ? 'Loading donor directory...'
+                  : totalResults === 0
+                    ? '0 donors found'
+                    : `Showing ${startIndex + 1}–${Math.min(
+                        startIndex + PAGE_SIZE,
+                        totalResults
+                      )} of ${totalResults} ${totalResults === 1 ? 'donor' : 'donors'}`}
+              </Text>
+              {hasActiveFilters && (
+                <Badge variant="primary">Filtered</Badge>
+              )}
+            </div>
+
+            {hasActiveFilters && (
+              <Button
+                variant="ghost"
+                size="sm"
+                leftIcon={RotateCcw}
+                onClick={clearAllFilters}
+              >
+                Clear All Filters
+              </Button>
+            )}
+          </div>
         </div>
       </Card>
 
