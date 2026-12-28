@@ -49,7 +49,7 @@ export function FaqSection() {
             <Card
               key={item.question}
               padding="p-0"
-              className="overflow-hidden transition-colors duration-200 hover:border-[#D62839]/30"
+              className="overflow-hidden transition-colors duration-200 hover:border-[#DC2626]/30"
             >
               <button
                 type="button"

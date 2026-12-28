@@ -221,12 +221,12 @@ export function DonorProfilePage() {
       {user && (
         <Card className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div className="flex items-center gap-3.5">
-            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FFF1F2] font-[var(--font-display)] text-sm font-bold text-[#D62839]">
+            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FEF2F2] font-[var(--font-display)] text-sm font-bold text-[#DC2626]">
               {getInitials(user.full_name || user.email)}
             </span>
             <div>
-              <p className="text-sm font-bold text-[#202431]">{user.full_name}</p>
-              <p className="text-xs text-[#777777]">{user.email}</p>
+              <p className="text-sm font-bold text-[#111827]">{user.full_name}</p>
+              <p className="text-xs text-[#6B7280]">{user.email}</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -298,7 +298,7 @@ export function DonorProfilePage() {
               </Button>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl bg-[#F8F9FB] p-4">
+            <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl bg-[#F9FAFB] p-4">
               <div className="flex items-center gap-3">
                 {form.profile_image ? (
                   <img
@@ -307,14 +307,14 @@ export function DonorProfilePage() {
                     className="h-14 w-14 rounded-full object-cover border border-[#E5E7EB]"
                   />
                 ) : (
-                  <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#FFF1F2] font-[var(--font-display)] text-base font-bold text-[#D62839]">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#FEF2F2] font-[var(--font-display)] text-base font-bold text-[#DC2626]">
                     {getInitials(form.full_name)}
                   </div>
                 )}
                 <Text variant="caption">Update your optional profile picture</Text>
               </div>
               <div className="flex items-center gap-2">
-                <label className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3 text-xs font-semibold text-[#202431] hover:border-[#D62839]/40">
+                <label className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3 text-xs font-semibold text-[#111827] hover:border-[#DC2626]/40">
                   <Camera className="h-3.5 w-3.5" />
                   Upload Photo
                   <input
@@ -395,26 +395,26 @@ export function DonorProfilePage() {
             />
 
             <div className="grid gap-3 sm:grid-cols-2">
-              <label className="flex items-center gap-2.5 rounded-xl bg-[#F8F9FB] p-3.5 text-sm font-medium text-[#202431] cursor-pointer">
+              <label className="flex items-center gap-2.5 rounded-xl bg-[#F9FAFB] p-3.5 text-sm font-medium text-[#111827] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={form.availability}
                   onChange={(e) =>
                     setForm((p) => ({ ...p, availability: e.target.checked }))
                   }
-                  className="h-4 w-4 rounded accent-[#D62839]"
+                  className="h-4 w-4 rounded accent-[#DC2626]"
                 />
                 Available to donate
               </label>
 
-              <label className="flex items-center gap-2.5 rounded-xl bg-[#F8F9FB] p-3.5 text-sm font-medium text-[#202431] cursor-pointer">
+              <label className="flex items-center gap-2.5 rounded-xl bg-[#F9FAFB] p-3.5 text-sm font-medium text-[#111827] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={form.contact_consent}
                   onChange={(e) =>
                     setForm((p) => ({ ...p, contact_consent: e.target.checked }))
                   }
-                  className="h-4 w-4 rounded accent-[#D62839]"
+                  className="h-4 w-4 rounded accent-[#DC2626]"
                 />
                 Show contact details publicly
               </label>
@@ -440,7 +440,7 @@ export function DonorProfilePage() {
                     className="h-18 w-18 rounded-full object-cover border border-[#E5E7EB]"
                   />
                 ) : (
-                  <div className="flex h-18 w-18 items-center justify-center rounded-full bg-[#FFF1F2] font-[var(--font-display)] text-xl font-extrabold text-[#D62839] border border-[#D62839]/15">
+                  <div className="flex h-18 w-18 items-center justify-center rounded-full bg-[#FEF2F2] font-[var(--font-display)] text-xl font-extrabold text-[#DC2626] border border-[#DC2626]/15">
                     {getInitials(currentDonor.full_name)}
                   </div>
                 )}
@@ -451,11 +451,11 @@ export function DonorProfilePage() {
                       {currentDonor.full_name}
                     </Heading>
                     {currentDonor.verified && (
-                      <CheckCircle2 className="h-5 w-5 text-[#D62839]" title="Verified" />
+                      <CheckCircle2 className="h-5 w-5 text-[#DC2626]" title="Verified" />
                     )}
                   </div>
                   <Text variant="muted" className="mt-0.5 flex items-center gap-1.5">
-                    <MapPin className="h-4 w-4 text-[#777777]" />
+                    <MapPin className="h-4 w-4 text-[#6B7280]" />
                     {currentDonor.city}
                   </Text>
                 </div>
@@ -472,7 +472,7 @@ export function DonorProfilePage() {
             </div>
 
             {currentDonor.bio && (
-              <div className="rounded-xl bg-[#F8F9FB] p-4">
+              <div className="rounded-xl bg-[#F9FAFB] p-4">
                 <Text variant="muted">{currentDonor.bio}</Text>
               </div>
             )}
@@ -490,28 +490,28 @@ export function DonorProfilePage() {
 
               {currentDonor.contact_consent ? (
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <div className="flex items-center gap-3 rounded-xl bg-[#F8F9FB] p-3.5">
-                    <Phone className="h-4 w-4 text-[#D62839]" />
+                  <div className="flex items-center gap-3 rounded-xl bg-[#F9FAFB] p-3.5">
+                    <Phone className="h-4 w-4 text-[#DC2626]" />
                     <div>
-                      <p className="text-xs text-[#777777]">Phone</p>
-                      <p className="text-sm font-semibold text-[#202431]">
+                      <p className="text-xs text-[#6B7280]">Phone</p>
+                      <p className="text-sm font-semibold text-[#111827]">
                         {currentDonor.phone}
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-3 rounded-xl bg-[#F8F9FB] p-3.5">
-                    <Mail className="h-4 w-4 text-[#D62839]" />
+                  <div className="flex items-center gap-3 rounded-xl bg-[#F9FAFB] p-3.5">
+                    <Mail className="h-4 w-4 text-[#DC2626]" />
                     <div className="min-w-0">
-                      <p className="text-xs text-[#777777]">Email</p>
-                      <p className="truncate text-sm font-semibold text-[#202431]">
+                      <p className="text-xs text-[#6B7280]">Email</p>
+                      <p className="truncate text-sm font-semibold text-[#111827]">
                         {currentDonor.email || 'Not provided'}
                       </p>
                     </div>
                   </div>
                 </div>
               ) : (
-                <div className="flex items-start gap-3 rounded-xl border border-[#E5E7EB] bg-[#F8F9FB] p-4 text-sm text-[#777777]">
-                  <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[#777777]" />
+                <div className="flex items-start gap-3 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] p-4 text-sm text-[#6B7280]">
+                  <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[#6B7280]" />
                   <span>
                     Contact details are hidden because consent has been withdrawn. Visitors
                     cannot see your phone number or email.
@@ -545,34 +545,34 @@ export function DonorProfilePage() {
 
             <div className="space-y-3 text-sm">
               <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-2.5">
-                <span className="text-[#777777]">Donor ID</span>
-                <span className="font-mono text-xs font-semibold text-[#202431]">
+                <span className="text-[#6B7280]">Donor ID</span>
+                <span className="font-mono text-xs font-semibold text-[#111827]">
                   {currentDonor.id}
                 </span>
               </div>
               <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-2.5">
-                <span className="flex items-center gap-1.5 text-[#777777]">
+                <span className="flex items-center gap-1.5 text-[#6B7280]">
                   <Calendar className="h-3.5 w-3.5" />
                   Registered
                 </span>
-                <span className="font-semibold text-[#202431]">
+                <span className="font-semibold text-[#111827]">
                   {currentDonor.created_at?.split('T')[0]}
                 </span>
               </div>
               <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-2.5">
-                <span className="text-[#777777]">Last Donated</span>
-                <span className="font-semibold text-[#202431]">
+                <span className="text-[#6B7280]">Last Donated</span>
+                <span className="font-semibold text-[#111827]">
                   {currentDonor.last_donated || 'First-time donor'}
                 </span>
               </div>
               <div className="flex items-center justify-between border-b border-[#E5E7EB] pb-2.5">
-                <span className="text-[#777777]">Total Donations</span>
-                <span className="font-semibold text-[#202431]">
+                <span className="text-[#6B7280]">Total Donations</span>
+                <span className="font-semibold text-[#111827]">
                   {currentDonor.donations_count ?? 0}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[#777777]">Verification</span>
+                <span className="text-[#6B7280]">Verification</span>
                 <Badge variant={currentDonor.verified ? 'success' : 'warning'}>
                   {currentDonor.verified ? 'Verified' : 'Pending'}
                 </Badge>

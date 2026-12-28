@@ -83,7 +83,7 @@ export function RegisterPage() {
           {authError && (
             <div
               role="alert"
-              className="rounded-xl border border-[#D62839]/30 bg-[#FFF1F2] p-3 text-sm font-medium text-[#D62839]"
+              className="rounded-xl border border-[#DC2626]/30 bg-[#FEF2F2] p-3 text-sm font-medium text-[#DC2626]"
             >
               {authError}
             </div>
@@ -125,7 +125,7 @@ export function RegisterPage() {
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
-              className="absolute right-3 top-[38px] text-[#777777] hover:text-[#202431] cursor-pointer"
+              className="absolute right-3 top-[38px] text-[#6B7280] hover:text-[#111827] cursor-pointer"
               aria-label={showPassword ? 'Hide password' : 'Show password'}
             >
               {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -147,9 +147,9 @@ export function RegisterPage() {
             {loading ? 'Creating Account...' : 'Create Account'}
           </Button>
 
-          <div className="border-t border-[#E5E7EB] pt-4 text-center text-sm text-[#777777]">
+          <div className="border-t border-[#E5E7EB] pt-4 text-center text-sm text-[#6B7280]">
             Already have an account?{' '}
-            <Link to="/login" className="font-semibold text-[#D62839] hover:underline">
+            <Link to="/login" className="font-semibold text-[#DC2626] hover:underline">
               Sign in
             </Link>
           </div>

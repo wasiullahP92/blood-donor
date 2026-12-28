@@ -195,7 +195,7 @@ export function AdminCitiesPage() {
       {errorMessage && (
         <div
           role="alert"
-          className="flex items-center justify-between gap-3 rounded-xl border border-[#D62839]/30 bg-[#FFF1F2] px-4 py-3 text-sm font-medium text-[#D62839]"
+          className="flex items-center justify-between gap-3 rounded-xl border border-[#DC2626]/30 bg-[#FEF2F2] px-4 py-3 text-sm font-medium text-[#DC2626]"
         >
           <span>{errorMessage}</span>
           <button
@@ -240,7 +240,7 @@ export function AdminCitiesPage() {
               onChange={(e) => setSearchQuery(e.target.value)}
             />
           </div>
-          <Text variant="caption" className="font-medium text-[#202431]">
+          <Text variant="caption" className="font-medium text-[#111827]">
             {filteredCities.length} {filteredCities.length === 1 ? 'city' : 'cities'} listed
           </Text>
         </div>
@@ -255,7 +255,7 @@ export function AdminCitiesPage() {
           </div>
         ) : filteredCities.length === 0 ? (
           <div className="py-12 text-center">
-            <MapPin className="mx-auto mb-2 h-8 w-8 text-[#777777]" />
+            <MapPin className="mx-auto mb-2 h-8 w-8 text-[#6B7280]" />
             <Heading as="h3" size="h4">
               No cities found
             </Heading>
@@ -266,7 +266,7 @@ export function AdminCitiesPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-[#E5E7EB] bg-[#F8F9FB] text-xs uppercase text-[#777777]">
+              <thead className="border-b border-[#E5E7EB] bg-[#F9FAFB] text-xs uppercase text-[#6B7280]">
                 <tr>
                   <th className="px-5 py-3.5 font-semibold">City Name</th>
                   <th className="px-5 py-3.5 font-semibold">Registered Donors</th>
@@ -279,10 +279,10 @@ export function AdminCitiesPage() {
                 {filteredCities.map((city) => {
                   const isUnused = city.donorCount === 0;
                   return (
-                    <tr key={city.id} className="hover:bg-[#F8F9FB]/70">
-                      <td className="px-5 py-4 font-semibold text-[#202431]">
+                    <tr key={city.id} className="hover:bg-[#F9FAFB]/70">
+                      <td className="px-5 py-4 font-semibold text-[#111827]">
                         <div className="flex items-center gap-2.5">
-                          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FFF1F2] text-[#D62839]">
+                          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#FEF2F2] text-[#DC2626]">
                             <MapPin className="h-4 w-4" />
                           </span>
                           <span>{city.city_name}</span>
@@ -298,7 +298,7 @@ export function AdminCitiesPage() {
                           {city.availableCount} available
                         </Badge>
                       </td>
-                      <td className="px-5 py-4 text-xs text-[#777777]">
+                      <td className="px-5 py-4 text-xs text-[#6B7280]">
                         {city.created_at?.split('T')[0]}
                       </td>
                       <td className="px-5 py-4 text-right">
@@ -308,7 +308,7 @@ export function AdminCitiesPage() {
                             onClick={() => openEditModal(city)}
                             title="Edit City"
                             aria-label={`Edit ${city.city_name}`}
-                            className="rounded-lg p-1.5 text-[#777777] hover:bg-[#FFF1F2] hover:text-[#D62839] cursor-pointer"
+                            className="rounded-lg p-1.5 text-[#6B7280] hover:bg-[#FEF2F2] hover:text-[#DC2626] cursor-pointer"
                           >
                             <Edit3 className="h-4 w-4" />
                           </button>
@@ -325,7 +325,7 @@ export function AdminCitiesPage() {
                             aria-label={`Delete ${city.city_name}`}
                             className={`rounded-lg p-1.5 ${
                               isUnused
-                                ? 'text-[#777777] hover:bg-[#FFF1F2] hover:text-[#D62839] cursor-pointer'
+                                ? 'text-[#6B7280] hover:bg-[#FEF2F2] hover:text-[#DC2626] cursor-pointer'
                                 : 'text-[#D1D5DB] cursor-not-allowed'
                             }`}
                           >
@@ -344,7 +344,7 @@ export function AdminCitiesPage() {
 
       {cityModal.open && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#202431]/45 p-4 backdrop-blur-xs animate-[var(--animate-fade-in)]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/45 p-4 backdrop-blur-xs animate-[var(--animate-fade-in)]"
           role="dialog"
           aria-modal="true"
         >
@@ -356,7 +356,7 @@ export function AdminCitiesPage() {
               <button
                 type="button"
                 onClick={() => setCityModal({ open: false, mode: 'add', city: null })}
-                className="rounded-lg p-1.5 text-[#777777] hover:bg-[#F3F4F6] cursor-pointer"
+                className="rounded-lg p-1.5 text-[#6B7280] hover:bg-[#F3F4F6] cursor-pointer"
                 aria-label="Close city modal"
               >
                 <X className="h-4 w-4" />
@@ -397,13 +397,13 @@ export function AdminCitiesPage() {
 
       {deleteTarget && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#202431]/45 p-4 backdrop-blur-xs animate-[var(--animate-fade-in)]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/45 p-4 backdrop-blur-xs animate-[var(--animate-fade-in)]"
           role="dialog"
           aria-modal="true"
         >
           <Card className="w-full max-w-md space-y-4">
             <div className="flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF1F2] text-[#D62839]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FEF2F2] text-[#DC2626]">
                 <AlertTriangle className="h-5 w-5" />
               </span>
               <div>

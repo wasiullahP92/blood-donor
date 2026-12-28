@@ -1,7 +1,7 @@
 import React, { useId } from 'react';
 
 /**
- * Reusable Textarea component for notes, addresses, or medical eligibility remarks.
+ * Reusable Textarea component for notes, addresses, or eligibility remarks.
  */
 export function Textarea({
   label,
@@ -21,10 +21,10 @@ export function Textarea({
       {label && (
         <label
           htmlFor={textareaId}
-          className="block text-sm font-medium text-[#202431]"
+          className="block text-sm font-medium text-[#111827]"
         >
           {label}
-          {required && <span className="ml-1 text-[#D62839]">*</span>}
+          {required && <span className="ml-1 text-[#DC2626]">*</span>}
         </label>
       )}
 
@@ -32,18 +32,18 @@ export function Textarea({
         id={textareaId}
         rows={rows}
         required={required}
-        className={`w-full rounded-xl border bg-white p-3.5 text-sm text-[#202431] placeholder:text-[#777777]/70 transition-all duration-200 focus:outline-none focus:ring-4 ${
+        className={`w-full rounded-xl border bg-white p-3.5 text-sm text-[#111827] placeholder:text-[#6B7280]/70 transition-all duration-200 focus:outline-none focus:ring-4 ${
           error
-            ? 'border-[#D62839] focus:border-[#D62839] focus:ring-[#D62839]/15'
-            : 'border-[#E5E7EB] hover:border-[#D1D5DB] focus:border-[#D62839] focus:ring-[#D62839]/15'
+            ? 'border-[#DC2626] focus:border-[#DC2626] focus:ring-[#DC2626]/15'
+            : 'border-[#E5E7EB] hover:border-[#D1D5DB] focus:border-[#DC2626] focus:ring-[#DC2626]/15'
         } ${className}`}
         {...props}
       />
 
       {error ? (
-        <p className="text-xs font-medium text-[#D62839]">{error}</p>
+        <p className="text-xs font-medium text-[#DC2626]">{error}</p>
       ) : (
-        helperText && <p className="text-xs text-[#777777]">{helperText}</p>
+        helperText && <p className="text-xs text-[#6B7280]">{helperText}</p>
       )}
     </div>
   );

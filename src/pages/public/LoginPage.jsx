@@ -114,7 +114,7 @@ export function LoginPage() {
           ) : (
             <form onSubmit={handleForgotPassword} noValidate className="space-y-4">
               {authError && (
-                <div className="rounded-xl border border-[#D62839]/30 bg-[#FFF1F2] p-3 text-sm text-[#D62839]">
+                <div className="rounded-xl border border-[#DC2626]/30 bg-[#FEF2F2] p-3 text-sm text-[#DC2626]">
                   {authError}
                 </div>
               )}
@@ -157,7 +157,7 @@ export function LoginPage() {
             {authError && (
               <div
                 role="alert"
-                className="rounded-xl border border-[#D62839]/30 bg-[#FFF1F2] p-3 text-sm font-medium text-[#D62839]"
+                className="rounded-xl border border-[#DC2626]/30 bg-[#FEF2F2] p-3 text-sm font-medium text-[#DC2626]"
               >
                 {authError}
               </div>
@@ -196,7 +196,7 @@ export function LoginPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
-                  className="absolute right-3 top-[38px] text-[#777777] hover:text-[#202431] cursor-pointer"
+                  className="absolute right-3 top-[38px] text-[#6B7280] hover:text-[#111827] cursor-pointer"
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? (
@@ -216,7 +216,7 @@ export function LoginPage() {
                     setErrors({});
                     setAuthError('');
                   }}
-                  className="text-xs font-semibold text-[#D62839] hover:underline cursor-pointer"
+                  className="text-xs font-semibold text-[#DC2626] hover:underline cursor-pointer"
                 >
                   Forgot password?
                 </button>
@@ -227,18 +227,18 @@ export function LoginPage() {
               {loading ? 'Signing in...' : 'Login'}
             </Button>
 
-            <div className="border-t border-[#E5E7EB] pt-4 text-center text-sm text-[#777777]">
+            <div className="border-t border-[#E5E7EB] pt-4 text-center text-sm text-[#6B7280]">
               Don&apos;t have an account?{' '}
               <Link
                 to="/register"
-                className="font-semibold text-[#D62839] hover:underline"
+                className="font-semibold text-[#DC2626] hover:underline"
               >
                 Create an account
               </Link>
             </div>
 
-            <div className="rounded-xl border border-[#E5E7EB] bg-[#F8F9FB] p-3.5 text-xs text-[#777777] space-y-1">
-              <p className="font-semibold text-[#202431]">
+            <div className="rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] p-3.5 text-xs text-[#6B7280] space-y-1">
+              <p className="font-semibold text-[#111827]">
                 Demo Authentication (LocalStorage)
               </p>
               <p>

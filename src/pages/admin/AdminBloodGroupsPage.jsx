@@ -137,32 +137,32 @@ export function AdminBloodGroupsPage() {
               key={item.group}
               variant="interactive"
               className={`space-y-4 ${
-                isSelected ? 'ring-2 ring-[#D62839] border-[#D62839]' : ''
+                isSelected ? 'ring-2 ring-[#DC2626] border-[#DC2626]' : ''
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFF1F2] font-[var(--font-display)] text-lg font-extrabold text-[#D62839]">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FEF2F2] font-[var(--font-display)] text-lg font-extrabold text-[#DC2626]">
                   {item.group}
                 </span>
-                <Droplet className="h-5 w-5 text-[#D62839]" />
+                <Droplet className="h-5 w-5 text-[#DC2626]" />
               </div>
 
               <div className="space-y-1.5 text-sm">
                 <div className="flex items-center justify-between">
-                  <span className="text-[#777777]">Total Registered</span>
-                  <span className="font-[var(--font-display)] text-base font-extrabold text-[#202431]">
+                  <span className="text-[#6B7280]">Total Registered</span>
+                  <span className="font-[var(--font-display)] text-base font-extrabold text-[#111827]">
                     {item.total}
                   </span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-[#777777]">Available</span>
+                  <span className="text-[#6B7280]">Available</span>
                   <Badge variant={item.available > 0 ? 'success' : 'neutral'} dot>
                     {item.available}
                   </Badge>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-[#777777]">Unavailable</span>
-                  <span className="text-xs font-semibold text-[#777777]">
+                  <span className="text-[#6B7280]">Unavailable</span>
+                  <span className="text-xs font-semibold text-[#6B7280]">
                     {item.unavailable}
                   </span>
                 </div>
@@ -186,10 +186,10 @@ export function AdminBloodGroupsPage() {
 
       {/* Selected Blood Group Donors Panel */}
       {selectedGroupData && (
-        <Card className="space-y-4 border-[#D62839]/30 animate-[var(--animate-slide-up)]">
+        <Card className="space-y-4 border-[#DC2626]/30 animate-[var(--animate-slide-up)]">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E7EB] pb-4">
             <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#D62839] font-[var(--font-display)] text-sm font-extrabold text-white">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#DC2626] font-[var(--font-display)] text-sm font-extrabold text-white">
                 {selectedGroupData.group}
               </span>
               <div>
@@ -213,7 +213,7 @@ export function AdminBloodGroupsPage() {
               <button
                 type="button"
                 onClick={() => setSelectedGroup(null)}
-                className="rounded-lg p-1.5 text-[#777777] hover:bg-[#F3F4F6] cursor-pointer"
+                className="rounded-lg p-1.5 text-[#6B7280] hover:bg-[#F3F4F6] cursor-pointer"
                 aria-label="Close donor list"
               >
                 <X className="h-4 w-4" />
@@ -223,7 +223,7 @@ export function AdminBloodGroupsPage() {
 
           {selectedGroupData.donors.length === 0 ? (
             <div className="py-8 text-center">
-              <Users className="mx-auto mb-2 h-7 w-7 text-[#777777]" />
+              <Users className="mx-auto mb-2 h-7 w-7 text-[#6B7280]" />
               <Text variant="muted">
                 No donors currently registered with blood group {selectedGroupData.group}.
               </Text>
@@ -233,16 +233,16 @@ export function AdminBloodGroupsPage() {
               {selectedGroupData.donors.map((donor) => (
                 <div
                   key={donor.id}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-[#E5E7EB] bg-[#F8F9FB] p-3.5"
+                  className="flex items-center justify-between gap-3 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] p-3.5"
                 >
                   <div className="min-w-0">
-                    <p className="flex items-center gap-1 truncate text-sm font-semibold text-[#202431]">
+                    <p className="flex items-center gap-1 truncate text-sm font-semibold text-[#111827]">
                       <span className="truncate">{donor.full_name}</span>
                       {donor.verified && (
-                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#D62839]" />
+                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#DC2626]" />
                       )}
                     </p>
-                    <p className="flex items-center gap-1 truncate text-xs text-[#777777]">
+                    <p className="flex items-center gap-1 truncate text-xs text-[#6B7280]">
                       <MapPin className="h-3 w-3 shrink-0" />
                       {donor.city}
                     </p>
@@ -277,18 +277,18 @@ export function AdminBloodGroupsPage() {
               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#E5E7EB" />
               <XAxis
                 dataKey="group"
-                tick={{ fill: '#777777', fontSize: 12 }}
+                tick={{ fill: '#6B7280', fontSize: 12 }}
                 axisLine={false}
                 tickLine={false}
               />
               <YAxis
                 allowDecimals={false}
-                tick={{ fill: '#777777', fontSize: 12 }}
+                tick={{ fill: '#6B7280', fontSize: 12 }}
                 axisLine={false}
                 tickLine={false}
               />
               <Tooltip
-                cursor={{ fill: '#FFF1F2' }}
+                cursor={{ fill: '#FEF2F2' }}
                 contentStyle={{
                   borderRadius: '12px',
                   border: '1px solid #E5E7EB',
@@ -300,7 +300,7 @@ export function AdminBloodGroupsPage() {
                 dataKey="available"
                 name="Available Donors"
                 stackId="a"
-                fill="#D62839"
+                fill="#DC2626"
                 radius={[0, 0, 0, 0]}
               />
               <Bar

@@ -179,7 +179,7 @@ export function DonorsPage() {
         <div className="mt-4 space-y-3 border-t border-[#E5E7EB]/70 pt-4">
           {/* Mobile-friendly quick blood group chips */}
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold text-[#777777] mr-1">
+            <span className="text-xs font-semibold text-[#6B7280] mr-1">
               Quick Group:
             </span>
             <button
@@ -187,8 +187,8 @@ export function DonorsPage() {
               onClick={() => setBloodGroup('')}
               className={`min-h-9 rounded-lg px-3 text-xs font-semibold transition-colors cursor-pointer ${
                 !bloodGroup
-                  ? 'bg-[#D62839] text-white'
-                  : 'border border-[#E5E7EB] bg-[#F8F9FB] text-[#202431] hover:border-[#D62839]/40'
+                  ? 'bg-[#DC2626] text-white'
+                  : 'border border-[#E5E7EB] bg-[#F9FAFB] text-[#111827] hover:border-[#DC2626]/40'
               }`}
             >
               All
@@ -202,8 +202,8 @@ export function DonorsPage() {
                 }
                 className={`min-h-9 min-w-10 rounded-lg px-3 text-xs font-bold transition-colors cursor-pointer ${
                   bloodGroup === group
-                    ? 'bg-[#D62839] text-white shadow-xs'
-                    : 'border border-[#E5E7EB] bg-[#F8F9FB] text-[#202431] hover:border-[#D62839]/40 hover:bg-[#FFF1F2] hover:text-[#D62839]'
+                    ? 'bg-[#DC2626] text-white shadow-xs'
+                    : 'border border-[#E5E7EB] bg-[#F9FAFB] text-[#111827] hover:border-[#DC2626]/40 hover:bg-[#FEF2F2] hover:text-[#DC2626]'
                 }`}
               >
                 {group}
@@ -213,7 +213,7 @@ export function DonorsPage() {
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
             <div className="flex flex-wrap items-center gap-2">
-              <Text variant="caption" className="font-medium text-[#202431]">
+              <Text variant="caption" className="font-medium text-[#111827]">
                 {loading
                   ? 'Loading donor directory...'
                   : totalResults === 0
@@ -254,12 +254,12 @@ export function DonorsPage() {
                     <div className="h-3 w-20 rounded bg-[#F3F4F6]" />
                   </div>
                 </div>
-                <div className="h-6 w-10 rounded-full bg-[#FFF1F2]" />
+                <div className="h-6 w-10 rounded-full bg-[#FEF2F2]" />
               </div>
-              <div className="h-9 w-full rounded-xl bg-[#F8F9FB]" />
+              <div className="h-9 w-full rounded-xl bg-[#F9FAFB]" />
               <div className="flex gap-2 pt-2">
                 <div className="h-9 flex-1 rounded-lg bg-[#F3F4F6]" />
-                <div className="h-9 flex-1 rounded-lg bg-[#FFF1F2]" />
+                <div className="h-9 flex-1 rounded-lg bg-[#FEF2F2]" />
               </div>
             </Card>
           ))}
@@ -304,8 +304,8 @@ export function DonorsPage() {
                     onClick={() => setCurrentPage(page)}
                     className={`h-9 min-w-9 rounded-lg px-3 text-xs font-semibold transition-colors cursor-pointer ${
                       page === safePage
-                        ? 'bg-[#D62839] text-white'
-                        : 'border border-[#E5E7EB] bg-white text-[#202431] hover:bg-[#FFF1F2] hover:text-[#D62839]'
+                        ? 'bg-[#DC2626] text-white'
+                        : 'border border-[#E5E7EB] bg-white text-[#111827] hover:bg-[#FEF2F2] hover:text-[#DC2626]'
                     }`}
                   >
                     {page}
@@ -327,7 +327,7 @@ export function DonorsPage() {
         </>
       ) : (
         <Card className="py-14 text-center">
-          <Search className="mx-auto mb-3 h-9 w-9 text-[#777777]" />
+          <Search className="mx-auto mb-3 h-9 w-9 text-[#6B7280]" />
           <Heading as="h3" size="h4">
             No matching donors found
           </Heading>
@@ -348,7 +348,7 @@ export function DonorsPage() {
       {/* View Profile Modal */}
       {profileModalDonor && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#202431]/40 p-4 backdrop-blur-xs animate-[var(--animate-fade-in)]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/40 p-4 backdrop-blur-xs animate-[var(--animate-fade-in)]"
           role="dialog"
           aria-modal="true"
           aria-labelledby="donor-profile-title"
@@ -356,7 +356,7 @@ export function DonorsPage() {
           <Card className="w-full max-w-md space-y-5">
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FFF1F2] font-[var(--font-display)] text-base font-extrabold text-[#D62839]">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FEF2F2] font-[var(--font-display)] text-base font-extrabold text-[#DC2626]">
                   {profileModalDonor.blood_group}
                 </span>
                 <div>
@@ -365,7 +365,7 @@ export function DonorsPage() {
                       {profileModalDonor.full_name}
                     </Heading>
                     {profileModalDonor.verified && (
-                      <CheckCircle2 className="h-4 w-4 text-[#D62839]" />
+                      <CheckCircle2 className="h-4 w-4 text-[#DC2626]" />
                     )}
                   </div>
                   <Text variant="caption" className="flex items-center gap-1">
@@ -378,7 +378,7 @@ export function DonorsPage() {
               <button
                 type="button"
                 onClick={() => setProfileModalDonor(null)}
-                className="rounded-lg p-1.5 text-[#777777] hover:bg-[#F3F4F6] hover:text-[#202431] cursor-pointer"
+                className="rounded-lg p-1.5 text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#111827] cursor-pointer"
                 aria-label="Close profile modal"
               >
                 <X className="h-4 w-4" />
@@ -389,30 +389,30 @@ export function DonorsPage() {
               <Text variant="muted">{profileModalDonor.bio}</Text>
             )}
 
-            <div className="space-y-2 rounded-xl bg-[#F8F9FB] p-4 text-sm">
+            <div className="space-y-2 rounded-xl bg-[#F9FAFB] p-4 text-sm">
               <div className="flex items-center justify-between">
-                <span className="text-[#777777]">Status</span>
+                <span className="text-[#6B7280]">Status</span>
                 <Badge variant={profileModalDonor.availability ? 'success' : 'neutral'} dot>
                   {profileModalDonor.availability ? 'Available' : 'Unavailable'}
                 </Badge>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[#777777]">Last Donated</span>
-                <span className="font-semibold text-[#202431]">
+                <span className="text-[#6B7280]">Last Donated</span>
+                <span className="font-semibold text-[#111827]">
                   {profileModalDonor.last_donated || 'First-time donor'}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[#777777]">Total Donations</span>
-                <span className="font-semibold text-[#202431]">
+                <span className="text-[#6B7280]">Total Donations</span>
+                <span className="font-semibold text-[#111827]">
                   {profileModalDonor.donations_count ?? 0}
                 </span>
               </div>
             </div>
 
             {!profileModalDonor.contact_consent && (
-              <div className="flex items-start gap-2.5 rounded-xl border border-[#E5E7EB] bg-[#F8F9FB] p-3 text-xs text-[#777777]">
-                <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[#777777]" />
+              <div className="flex items-start gap-2.5 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] p-3 text-xs text-[#6B7280]">
+                <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[#6B7280]" />
                 <span>
                   This donor has chosen not to share direct contact details publicly.
                 </span>
@@ -443,7 +443,7 @@ export function DonorsPage() {
       {/* Consent-Gated View Contact Modal */}
       {contactModalDonor && contactModalDonor.contact_consent && contactModalDonor.phone && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#202431]/40 p-4 backdrop-blur-xs animate-[var(--animate-fade-in)]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/40 p-4 backdrop-blur-xs animate-[var(--animate-fade-in)]"
           role="dialog"
           aria-modal="true"
           aria-labelledby="donor-contact-title"
@@ -451,7 +451,7 @@ export function DonorsPage() {
           <Card className="w-full max-w-md space-y-4">
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FFF1F2] font-[var(--font-display)] text-sm font-extrabold text-[#D62839]">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FEF2F2] font-[var(--font-display)] text-sm font-extrabold text-[#DC2626]">
                   {contactModalDonor.blood_group}
                 </span>
                 <div>
@@ -464,22 +464,22 @@ export function DonorsPage() {
               <button
                 type="button"
                 onClick={() => setContactModalDonor(null)}
-                className="rounded-lg p-1.5 text-[#777777] hover:bg-[#F3F4F6] hover:text-[#202431] cursor-pointer"
+                className="rounded-lg p-1.5 text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#111827] cursor-pointer"
                 aria-label="Close contact modal"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="rounded-xl bg-[#F8F9FB] p-4 space-y-2">
+            <div className="rounded-xl bg-[#F9FAFB] p-4 space-y-2">
               <div className="flex items-center justify-between text-sm">
-                <span className="text-[#777777]">Phone Number</span>
-                <span className="font-semibold text-[#202431]">
+                <span className="text-[#6B7280]">Phone Number</span>
+                <span className="font-semibold text-[#111827]">
                   {contactModalDonor.phone}
                 </span>
               </div>
               <div className="flex items-center justify-between text-sm">
-                <span className="text-[#777777]">Consent Status</span>
+                <span className="text-[#6B7280]">Consent Status</span>
                 <Badge variant="success" dot>
                   Shared with Consent
                 </Badge>

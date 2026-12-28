@@ -113,7 +113,7 @@ export function DonorFormModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#202431]/45 p-4 backdrop-blur-xs animate-[var(--animate-fade-in)]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/45 p-4 backdrop-blur-xs animate-[var(--animate-fade-in)]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="donor-form-modal-title"
@@ -133,7 +133,7 @@ export function DonorFormModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-[#777777] hover:bg-[#F3F4F6] hover:text-[#202431] cursor-pointer"
+            className="rounded-lg p-1.5 text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#111827] cursor-pointer"
             aria-label="Close donor form"
           >
             <X className="h-5 w-5" />
@@ -141,7 +141,7 @@ export function DonorFormModal({
         </div>
 
         <form onSubmit={handleSubmit} noValidate className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#F8F9FB] p-3.5">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#F9FAFB] p-3.5">
             <div className="flex items-center gap-3">
               {form.profile_image ? (
                 <img
@@ -150,19 +150,19 @@ export function DonorFormModal({
                   className="h-12 w-12 rounded-full object-cover border border-[#E5E7EB]"
                 />
               ) : (
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FFF1F2] text-[#D62839]">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FEF2F2] text-[#DC2626]">
                   <Camera className="h-5 w-5" />
                 </span>
               )}
               <div>
-                <p className="text-xs font-semibold text-[#202431]">
+                <p className="text-xs font-semibold text-[#111827]">
                   Profile Picture (Optional)
                 </p>
-                <p className="text-[11px] text-[#777777]">PNG or JPG image</p>
+                <p className="text-[11px] text-[#6B7280]">PNG or JPG image</p>
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <label className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3 text-xs font-semibold text-[#202431] hover:border-[#D62839]/40">
+              <label className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-lg border border-[#E5E7EB] bg-white px-3 text-xs font-semibold text-[#111827] hover:border-[#DC2626]/40">
                 <Camera className="h-3.5 w-3.5" />
                 Upload
                 <input
@@ -276,23 +276,23 @@ export function DonorFormModal({
           />
 
           <div className="grid gap-3 sm:grid-cols-2">
-            <label className="flex items-center gap-2 rounded-xl bg-[#F8F9FB] p-3 text-xs font-medium text-[#202431] cursor-pointer">
+            <label className="flex items-center gap-2 rounded-xl bg-[#F9FAFB] p-3 text-xs font-medium text-[#111827] cursor-pointer">
               <input
                 type="checkbox"
                 checked={form.verified}
                 onChange={(e) => setForm((p) => ({ ...p, verified: e.target.checked }))}
-                className="h-4 w-4 accent-[#D62839]"
+                className="h-4 w-4 accent-[#DC2626]"
               />
               Verified Donor Profile
             </label>
-            <label className="flex items-center gap-2 rounded-xl bg-[#F8F9FB] p-3 text-xs font-medium text-[#202431] cursor-pointer">
+            <label className="flex items-center gap-2 rounded-xl bg-[#F9FAFB] p-3 text-xs font-medium text-[#111827] cursor-pointer">
               <input
                 type="checkbox"
                 checked={form.contact_consent}
                 onChange={(e) =>
                   setForm((p) => ({ ...p, contact_consent: e.target.checked }))
                 }
-                className="h-4 w-4 accent-[#D62839]"
+                className="h-4 w-4 accent-[#DC2626]"
               />
               Public Contact Consent
             </label>

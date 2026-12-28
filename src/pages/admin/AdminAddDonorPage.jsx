@@ -47,7 +47,7 @@ export function AdminAddDonorPage() {
 
       {saved ? (
         <Card variant="tinted" className="space-y-4 py-8 text-center">
-          <CheckCircle2 className="mx-auto h-10 w-10 text-[#D62839]" />
+          <CheckCircle2 className="mx-auto h-10 w-10 text-[#DC2626]" />
           <Heading as="h3" size="h4">
             Donor added to directory
           </Heading>
@@ -125,34 +125,34 @@ export function AdminAddDonorPage() {
             </div>
 
             <div className="grid gap-3 sm:grid-cols-3">
-              <label className="flex items-center gap-2 rounded-xl bg-[#F8F9FB] p-3 text-xs font-medium text-[#202431] cursor-pointer">
+              <label className="flex items-center gap-2 rounded-xl bg-[#F9FAFB] p-3 text-xs font-medium text-[#111827] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={form.availability}
                   onChange={(e) =>
                     setForm((p) => ({ ...p, availability: e.target.checked }))
                   }
-                  className="h-4 w-4 accent-[#D62839]"
+                  className="h-4 w-4 accent-[#DC2626]"
                 />
                 Available
               </label>
-              <label className="flex items-center gap-2 rounded-xl bg-[#F8F9FB] p-3 text-xs font-medium text-[#202431] cursor-pointer">
+              <label className="flex items-center gap-2 rounded-xl bg-[#F9FAFB] p-3 text-xs font-medium text-[#111827] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={form.verified}
                   onChange={(e) => setForm((p) => ({ ...p, verified: e.target.checked }))}
-                  className="h-4 w-4 accent-[#D62839]"
+                  className="h-4 w-4 accent-[#DC2626]"
                 />
                 Verified
               </label>
-              <label className="flex items-center gap-2 rounded-xl bg-[#F8F9FB] p-3 text-xs font-medium text-[#202431] cursor-pointer">
+              <label className="flex items-center gap-2 rounded-xl bg-[#F9FAFB] p-3 text-xs font-medium text-[#111827] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={form.contact_consent}
                   onChange={(e) =>
                     setForm((p) => ({ ...p, contact_consent: e.target.checked }))
                   }
-                  className="h-4 w-4 accent-[#D62839]"
+                  className="h-4 w-4 accent-[#DC2626]"
                 />
                 Contact Consent
               </label>

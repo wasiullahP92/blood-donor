@@ -233,7 +233,7 @@ export function AdminDonorsPage() {
       {errorMessage && (
         <div
           role="alert"
-          className="flex items-center justify-between gap-3 rounded-xl border border-[#D62839]/30 bg-[#FFF1F2] px-4 py-3 text-sm font-medium text-[#D62839]"
+          className="flex items-center justify-between gap-3 rounded-xl border border-[#DC2626]/30 bg-[#FEF2F2] px-4 py-3 text-sm font-medium text-[#DC2626]"
         >
           <span>{errorMessage}</span>
           <button
@@ -317,7 +317,7 @@ export function AdminDonorsPage() {
         </div>
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#E5E7EB]/70 pt-3.5">
-          <Text variant="caption" className="font-medium text-[#202431]">
+          <Text variant="caption" className="font-medium text-[#111827]">
             {loading
               ? 'Loading donors...'
               : `Showing ${totalResults === 0 ? 0 : startIndex + 1}–${Math.min(
@@ -348,7 +348,7 @@ export function AdminDonorsPage() {
           </div>
         ) : paginatedRows.length === 0 ? (
           <div className="py-14 text-center">
-            <Search className="mx-auto mb-3 h-8 w-8 text-[#777777]" />
+            <Search className="mx-auto mb-3 h-8 w-8 text-[#6B7280]" />
             <Heading as="h3" size="h4">
               No donors match your filters
             </Heading>
@@ -359,7 +359,7 @@ export function AdminDonorsPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[920px] text-left text-sm">
-              <thead className="border-b border-[#E5E7EB] bg-[#F8F9FB] text-xs uppercase text-[#777777]">
+              <thead className="border-b border-[#E5E7EB] bg-[#F9FAFB] text-xs uppercase text-[#6B7280]">
                 <tr>
                   <th className="px-4 py-3.5 font-semibold">Donor ID</th>
                   <th className="px-4 py-3.5 font-semibold">Donor Name</th>
@@ -374,16 +374,16 @@ export function AdminDonorsPage() {
               </thead>
               <tbody className="divide-y divide-[#E5E7EB] bg-white">
                 {paginatedRows.map((donor) => (
-                  <tr key={donor.id} className="transition-colors hover:bg-[#F8F9FB]/70">
-                    <td className="px-4 py-3.5 font-mono text-xs font-semibold text-[#777777]">
+                  <tr key={donor.id} className="transition-colors hover:bg-[#F9FAFB]/70">
+                    <td className="px-4 py-3.5 font-mono text-xs font-semibold text-[#6B7280]">
                       {donor.id}
                     </td>
-                    <td className="px-4 py-3.5 font-semibold text-[#202431]">
+                    <td className="px-4 py-3.5 font-semibold text-[#111827]">
                       <div className="flex items-center gap-1.5">
                         <span>{donor.full_name}</span>
                         {donor.verified && (
                           <CheckCircle2
-                            className="h-3.5 w-3.5 text-[#D62839]"
+                            className="h-3.5 w-3.5 text-[#DC2626]"
                             title="Verified"
                           />
                         )}
@@ -394,9 +394,9 @@ export function AdminDonorsPage() {
                         {donor.blood_group}
                       </Badge>
                     </td>
-                    <td className="px-4 py-3.5 text-[#777777]">{donor.city}</td>
-                    <td className="px-4 py-3.5 text-[#202431]">{donor.phone}</td>
-                    <td className="px-4 py-3.5 text-[#777777]">
+                    <td className="px-4 py-3.5 text-[#6B7280]">{donor.city}</td>
+                    <td className="px-4 py-3.5 text-[#111827]">{donor.phone}</td>
+                    <td className="px-4 py-3.5 text-[#6B7280]">
                       {donor.email || '—'}
                     </td>
                     <td className="px-4 py-3.5">
@@ -404,7 +404,7 @@ export function AdminDonorsPage() {
                         {donor.availability ? 'Available' : 'Unavailable'}
                       </Badge>
                     </td>
-                    <td className="px-4 py-3.5 text-xs text-[#777777]">
+                    <td className="px-4 py-3.5 text-xs text-[#6B7280]">
                       {donor.created_at?.split('T')[0]}
                     </td>
                     <td className="px-4 py-3.5 text-right">
@@ -414,7 +414,7 @@ export function AdminDonorsPage() {
                           onClick={() => setViewDonor(donor)}
                           title="View Details"
                           aria-label={`View ${donor.full_name}`}
-                          className="rounded-lg p-1.5 text-[#777777] hover:bg-[#F3F4F6] hover:text-[#202431] cursor-pointer"
+                          className="rounded-lg p-1.5 text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#111827] cursor-pointer"
                         >
                           <Eye className="h-4 w-4" />
                         </button>
@@ -424,7 +424,7 @@ export function AdminDonorsPage() {
                           disabled={actionLoading}
                           title="Toggle Availability"
                           aria-label={`Toggle availability for ${donor.full_name}`}
-                          className="rounded-lg p-1.5 text-[#777777] hover:bg-[#FFF1F2] hover:text-[#D62839] cursor-pointer"
+                          className="rounded-lg p-1.5 text-[#6B7280] hover:bg-[#FEF2F2] hover:text-[#DC2626] cursor-pointer"
                         >
                           <RefreshCw className="h-4 w-4" />
                         </button>
@@ -435,7 +435,7 @@ export function AdminDonorsPage() {
                           }
                           title="Edit Donor"
                           aria-label={`Edit ${donor.full_name}`}
-                          className="rounded-lg p-1.5 text-[#777777] hover:bg-[#FFF1F2] hover:text-[#D62839] cursor-pointer"
+                          className="rounded-lg p-1.5 text-[#6B7280] hover:bg-[#FEF2F2] hover:text-[#DC2626] cursor-pointer"
                         >
                           <Edit3 className="h-4 w-4" />
                         </button>
@@ -444,7 +444,7 @@ export function AdminDonorsPage() {
                           onClick={() => setDeleteTarget(donor)}
                           title="Delete Donor"
                           aria-label={`Delete ${donor.full_name}`}
-                          className="rounded-lg p-1.5 text-[#777777] hover:bg-[#FFF1F2] hover:text-[#D62839] cursor-pointer"
+                          className="rounded-lg p-1.5 text-[#6B7280] hover:bg-[#FEF2F2] hover:text-[#DC2626] cursor-pointer"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -479,8 +479,8 @@ export function AdminDonorsPage() {
                   onClick={() => setCurrentPage(page)}
                   className={`h-9 min-w-9 rounded-lg px-3 text-xs font-semibold cursor-pointer ${
                     page === safePage
-                      ? 'bg-[#D62839] text-white'
-                      : 'border border-[#E5E7EB] bg-white text-[#202431] hover:bg-[#FFF1F2] hover:text-[#D62839]'
+                      ? 'bg-[#DC2626] text-white'
+                      : 'border border-[#E5E7EB] bg-white text-[#111827] hover:bg-[#FEF2F2] hover:text-[#DC2626]'
                   }`}
                 >
                   {page}
@@ -511,14 +511,14 @@ export function AdminDonorsPage() {
 
       {viewDonor && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#202431]/45 p-4 backdrop-blur-xs animate-[var(--animate-fade-in)]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/45 p-4 backdrop-blur-xs animate-[var(--animate-fade-in)]"
           role="dialog"
           aria-modal="true"
         >
           <Card className="w-full max-w-md space-y-4">
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FFF1F2] font-[var(--font-display)] text-sm font-extrabold text-[#D62839]">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FEF2F2] font-[var(--font-display)] text-sm font-extrabold text-[#DC2626]">
                   {viewDonor.blood_group}
                 </span>
                 <div>
@@ -533,7 +533,7 @@ export function AdminDonorsPage() {
               <button
                 type="button"
                 onClick={() => setViewDonor(null)}
-                className="rounded-lg p-1.5 text-[#777777] hover:bg-[#F3F4F6] cursor-pointer"
+                className="rounded-lg p-1.5 text-[#6B7280] hover:bg-[#F3F4F6] cursor-pointer"
                 aria-label="Close details"
               >
                 <X className="h-4 w-4" />
@@ -542,36 +542,36 @@ export function AdminDonorsPage() {
 
             {viewDonor.bio && <Text variant="muted">{viewDonor.bio}</Text>}
 
-            <div className="space-y-2 rounded-xl bg-[#F8F9FB] p-4 text-sm">
+            <div className="space-y-2 rounded-xl bg-[#F9FAFB] p-4 text-sm">
               <div className="flex items-center justify-between">
-                <span className="flex items-center gap-1.5 text-[#777777]">
+                <span className="flex items-center gap-1.5 text-[#6B7280]">
                   <Phone className="h-3.5 w-3.5" /> Phone
                 </span>
-                <span className="font-semibold text-[#202431]">{viewDonor.phone}</span>
+                <span className="font-semibold text-[#111827]">{viewDonor.phone}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="flex items-center gap-1.5 text-[#777777]">
+                <span className="flex items-center gap-1.5 text-[#6B7280]">
                   <Mail className="h-3.5 w-3.5" /> Email
                 </span>
-                <span className="font-semibold text-[#202431]">
+                <span className="font-semibold text-[#111827]">
                   {viewDonor.email || '—'}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[#777777]">Availability</span>
+                <span className="text-[#6B7280]">Availability</span>
                 <Badge variant={viewDonor.availability ? 'success' : 'neutral'} dot>
                   {viewDonor.availability ? 'Available' : 'Unavailable'}
                 </Badge>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[#777777]">Contact Consent</span>
+                <span className="text-[#6B7280]">Contact Consent</span>
                 <Badge variant={viewDonor.contact_consent ? 'success' : 'neutral'}>
                   {viewDonor.contact_consent ? 'Granted' : 'Withdrawn'}
                 </Badge>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-[#777777]">Registered</span>
-                <span className="font-semibold text-[#202431]">
+                <span className="text-[#6B7280]">Registered</span>
+                <span className="font-semibold text-[#111827]">
                   {viewDonor.created_at?.split('T')[0]}
                 </span>
               </div>
@@ -597,13 +597,13 @@ export function AdminDonorsPage() {
 
       {deleteTarget && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#202431]/45 p-4 backdrop-blur-xs animate-[var(--animate-fade-in)]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/45 p-4 backdrop-blur-xs animate-[var(--animate-fade-in)]"
           role="dialog"
           aria-modal="true"
         >
           <Card className="w-full max-w-md space-y-4">
             <div className="flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF1F2] text-[#D62839]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FEF2F2] text-[#DC2626]">
                 <AlertTriangle className="h-5 w-5" />
               </span>
               <div>

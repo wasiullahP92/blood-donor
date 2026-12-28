@@ -112,7 +112,7 @@ export function AdminSettingsPage() {
         {/* 1. Admin Profile Settings */}
         <Card>
           <div className="mb-4 flex items-center gap-2.5">
-            <User className="h-5 w-5 text-[#D62839]" />
+            <User className="h-5 w-5 text-[#DC2626]" />
             <Heading as="h2" size="h4">
               Admin Profile Settings
             </Heading>
@@ -143,7 +143,7 @@ export function AdminSettingsPage() {
         {/* 2. Change Password */}
         <Card>
           <div className="mb-4 flex items-center gap-2.5">
-            <Lock className="h-5 w-5 text-[#D62839]" />
+            <Lock className="h-5 w-5 text-[#DC2626]" />
             <Heading as="h2" size="h4">
               Change Password
             </Heading>
@@ -191,7 +191,7 @@ export function AdminSettingsPage() {
       <Card>
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <Shield className="h-5 w-5 text-[#D62839]" />
+            <Shield className="h-5 w-5 text-[#DC2626]" />
             <Heading as="h2" size="h4">
               Account &amp; Security Settings
             </Heading>
@@ -199,9 +199,9 @@ export function AdminSettingsPage() {
           <Badge variant="primary">{user?.role || 'Super Admin'}</Badge>
         </div>
 
-        <div className="flex flex-col justify-between gap-4 rounded-xl bg-[#F8F9FB] p-4 sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-4 rounded-xl bg-[#F9FAFB] p-4 sm:flex-row sm:items-center">
           <div className="space-y-1">
-            <p className="text-sm font-semibold text-[#202431]">
+            <p className="text-sm font-semibold text-[#111827]">
               Role-Based Access Control
             </p>
             <Text variant="caption">
@@ -220,7 +220,7 @@ export function AdminSettingsPage() {
         <form onSubmit={handleSaveDirectory} className="space-y-6">
           <div className="space-y-4">
             <div className="flex items-center gap-2.5">
-              <Sliders className="h-5 w-5 text-[#D62839]" />
+              <Sliders className="h-5 w-5 text-[#DC2626]" />
               <Heading as="h2" size="h4">
                 Directory Settings
               </Heading>
@@ -240,12 +240,12 @@ export function AdminSettingsPage() {
               />
             </div>
 
-            <label className="flex items-center gap-2.5 rounded-xl bg-[#F8F9FB] p-3.5 text-sm font-medium text-[#202431] cursor-pointer">
+            <label className="flex items-center gap-2.5 rounded-xl bg-[#F9FAFB] p-3.5 text-sm font-medium text-[#111827] cursor-pointer">
               <input
                 type="checkbox"
                 checked={requireConsent}
                 onChange={(e) => setRequireConsent(e.target.checked)}
-                className="h-4 w-4 accent-[#D62839]"
+                className="h-4 w-4 accent-[#DC2626]"
               />
               Require explicit donor consent before displaying contact details publicly
             </label>
@@ -253,48 +253,65 @@ export function AdminSettingsPage() {
 
           <div className="space-y-3 border-t border-[#E5E7EB] pt-5">
             <div className="flex items-center gap-2.5">
-              <Bell className="h-5 w-5 text-[#D62839]" />
+              <Bell className="h-5 w-5 text-[#DC2626]" />
               <Heading as="h2" size="h4">
                 Notification Preferences
               </Heading>
             </div>
 
             <div className="grid gap-3 sm:grid-cols-3">
-              <label className="flex items-center gap-2.5 rounded-xl bg-[#F8F9FB] p-3.5 text-xs font-medium text-[#202431] cursor-pointer">
+              <label className="flex items-center gap-2.5 rounded-xl bg-[#F9FAFB] p-3.5 text-xs font-medium text-[#111827] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={notifNewDonor}
                   onChange={(e) => setNotifNewDonor(e.target.checked)}
-                  className="h-4 w-4 accent-[#D62839]"
+                  className="h-4 w-4 accent-[#DC2626]"
                 />
                 New donor registrations
               </label>
 
-              <label className="flex items-center gap-2.5 rounded-xl bg-[#F8F9FB] p-3.5 text-xs font-medium text-[#202431] cursor-pointer">
+              <label className="flex items-center gap-2.5 rounded-xl bg-[#F9FAFB] p-3.5 text-xs font-medium text-[#111827] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={notifAvailability}
                   onChange={(e) => setNotifAvailability(e.target.checked)}
-                  className="h-4 w-4 accent-[#D62839]"
+                  className="h-4 w-4 accent-[#DC2626]"
                 />
                 Availability status updates
               </label>
 
-              <label className="flex items-center gap-2.5 rounded-xl bg-[#F8F9FB] p-3.5 text-xs font-medium text-[#202431] cursor-pointer">
+              <label className="flex items-center gap-2.5 rounded-xl bg-[#F9FAFB] p-3.5 text-xs font-medium text-[#111827] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={notifDigest}
                   onChange={(e) => setNotifDigest(e.target.checked)}
-                  className="h-4 w-4 accent-[#D62839]"
+                  className="h-4 w-4 accent-[#DC2626]"
                 />
                 Weekly summary digest
               </label>
             </div>
           </div>
 
-          <Button type="submit" leftIcon={Save}>
-            Save Directory &amp; Notification Settings
-          </Button>
+          <div className="flex flex-wrap gap-3">
+            <Button type="submit" leftIcon={Save}>
+              Save Directory &amp; Notification Settings
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => {
+                setDirectoryName('LifeDrop Blood Donor Directory');
+                setSupportEmail('hello@lifedrop.org');
+                setRequireConsent(true);
+                setNotifNewDonor(true);
+                setNotifAvailability(true);
+                setNotifDigest(false);
+                setStatusMessage('Settings reset to defaults.');
+              }}
+            >
+              Cancel / Reset
+            </Button>
+          </div>
         </form>
       </Card>
     </div>

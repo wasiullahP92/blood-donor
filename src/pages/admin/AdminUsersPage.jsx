@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
+  AlertTriangle,
   CheckCircle2,
   Edit3,
   Lock,
@@ -51,6 +52,7 @@ export function AdminUsersPage() {
   const [successMessage, setSuccessMessage] = useState('');
 
   const [modalState, setModalState] = useState({ open: false, mode: 'add', account: null });
+  const [confirmTarget, setConfirmTarget] = useState(null);
   const [form, setForm] = useState(EMPTY_ADMIN_FORM);
   const [formErrors, setFormErrors] = useState({});
 
@@ -172,10 +174,12 @@ export function AdminUsersPage() {
     }
   };
 
-  const handleToggleActive = async (account) => {
-    if (!isSuperAdmin) return;
+  const handleConfirmToggleActive = async () => {
+    const account = confirmTarget;
+    if (!account || !isSuperAdmin) return;
     if (user?.email && account.email.toLowerCase() === user.email.toLowerCase()) {
       setErrorMessage('You cannot deactivate your own active session.');
+      setConfirmTarget(null);
       return;
     }
 
@@ -190,6 +194,7 @@ export function AdminUsersPage() {
       setSuccessMessage(
         `${account.full_name} has been ${nextActive ? 'activated' : 'deactivated'}.`
       );
+      setConfirmTarget(null);
     } catch (err) {
       setErrorMessage(err.message || 'Failed to update account status.');
     } finally {
@@ -214,8 +219,8 @@ export function AdminUsersPage() {
       </div>
 
       {!isSuperAdmin && (
-        <div className="flex items-start gap-3 rounded-xl border border-[#E5E7EB] bg-white p-4 text-sm text-[#777777]">
-          <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[#D62839]" />
+        <div className="flex items-start gap-3 rounded-xl border border-[#E5E7EB] bg-white p-4 text-sm text-[#6B7280]">
+          <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[#DC2626]" />
           <span>
             You are signed in as <strong>Admin</strong>. Adding administrators, assigning
             roles, and changing account status are restricted to{' '}
@@ -227,7 +232,7 @@ export function AdminUsersPage() {
       {errorMessage && (
         <div
           role="alert"
-          className="flex items-center justify-between gap-3 rounded-xl border border-[#D62839]/30 bg-[#FFF1F2] px-4 py-3 text-sm font-medium text-[#D62839]"
+          className="flex items-center justify-between gap-3 rounded-xl border border-[#DC2626]/30 bg-[#FEF2F2] px-4 py-3 text-sm font-medium text-[#DC2626]"
         >
           <span>{errorMessage}</span>
           <button
@@ -271,7 +276,7 @@ export function AdminUsersPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[820px] text-left text-sm">
-              <thead className="border-b border-[#E5E7EB] bg-[#F8F9FB] text-xs uppercase text-[#777777]">
+              <thead className="border-b border-[#E5E7EB] bg-[#F9FAFB] text-xs uppercase text-[#6B7280]">
                 <tr>
                   <th className="px-5 py-3.5 font-semibold">Administrator</th>
                   <th className="px-5 py-3.5 font-semibold">Role</th>
@@ -287,10 +292,10 @@ export function AdminUsersPage() {
                     user?.email && acc.email.toLowerCase() === user.email.toLowerCase();
 
                   return (
-                    <tr key={acc.id} className="hover:bg-[#F8F9FB]/70">
+                    <tr key={acc.id} className="hover:bg-[#F9FAFB]/70">
                       <td className="px-5 py-4">
-                        <p className="font-semibold text-[#202431]">{acc.full_name}</p>
-                        <p className="text-xs text-[#777777]">{acc.email}</p>
+                        <p className="font-semibold text-[#111827]">{acc.full_name}</p>
+                        <p className="text-xs text-[#6B7280]">{acc.email}</p>
                       </td>
                       <td className="px-5 py-4">
                         <Badge variant={acc.role === 'Super Admin' ? 'solid' : 'primary'}>
@@ -303,7 +308,7 @@ export function AdminUsersPage() {
                           {(acc.permissions || []).map((perm) => (
                             <span
                               key={perm}
-                              className="rounded-md bg-[#F8F9FB] border border-[#E5E7EB] px-2 py-0.5 text-[11px] font-medium text-[#202431]"
+                              className="rounded-md bg-[#F9FAFB] border border-[#E5E7EB] px-2 py-0.5 text-[11px] font-medium text-[#111827]"
                             >
                               {ADMIN_PERMISSIONS.find((p) => p.key === perm)?.label || perm}
                             </span>
@@ -315,7 +320,7 @@ export function AdminUsersPage() {
                           {acc.active ? 'Active' : 'Inactive'}
                         </Badge>
                       </td>
-                      <td className="px-5 py-4 text-xs text-[#777777]">
+                      <td className="px-5 py-4 text-xs text-[#6B7280]">
                         {acc.created_at?.split('T')[0]}
                       </td>
                       <td className="px-5 py-4 text-right">
@@ -326,17 +331,17 @@ export function AdminUsersPage() {
                               onClick={() => openEditModal(acc)}
                               title="Edit Role & Permissions"
                               aria-label={`Edit ${acc.full_name}`}
-                              className="rounded-lg p-1.5 text-[#777777] hover:bg-[#FFF1F2] hover:text-[#D62839] cursor-pointer"
+                              className="rounded-lg p-1.5 text-[#6B7280] hover:bg-[#FEF2F2] hover:text-[#DC2626] cursor-pointer"
                             >
                               <Edit3 className="h-4 w-4" />
                             </button>
                             <button
                               type="button"
                               disabled={saving}
-                              onClick={() => handleToggleActive(acc)}
+                              onClick={() => setConfirmTarget(acc)}
                               title={acc.active ? 'Deactivate Account' : 'Activate Account'}
                               aria-label={`Toggle status for ${acc.full_name}`}
-                              className="rounded-lg p-1.5 text-[#777777] hover:bg-[#FFF1F2] hover:text-[#D62839] cursor-pointer"
+                              className="rounded-lg p-1.5 text-[#6B7280] hover:bg-[#FEF2F2] hover:text-[#DC2626] cursor-pointer"
                             >
                               <Power className="h-4 w-4" />
                             </button>
@@ -358,7 +363,7 @@ export function AdminUsersPage() {
 
       {modalState.open && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#202431]/45 p-4 backdrop-blur-xs animate-[var(--animate-fade-in)]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/45 p-4 backdrop-blur-xs animate-[var(--animate-fade-in)]"
           role="dialog"
           aria-modal="true"
         >
@@ -372,7 +377,7 @@ export function AdminUsersPage() {
               <button
                 type="button"
                 onClick={() => setModalState({ open: false, mode: 'add', account: null })}
-                className="rounded-lg p-1.5 text-[#777777] hover:bg-[#F3F4F6] cursor-pointer"
+                className="rounded-lg p-1.5 text-[#6B7280] hover:bg-[#F3F4F6] cursor-pointer"
                 aria-label="Close modal"
               >
                 <X className="h-4 w-4" />
@@ -419,18 +424,18 @@ export function AdminUsersPage() {
               />
 
               <div className="space-y-2">
-                <p className="text-sm font-medium text-[#202431]">Permissions</p>
+                <p className="text-sm font-medium text-[#111827]">Permissions</p>
                 <div className="grid gap-2 sm:grid-cols-2">
                   {ADMIN_PERMISSIONS.map((perm) => (
                     <label
                       key={perm.key}
-                      className="flex items-center gap-2.5 rounded-xl border border-[#E5E7EB] bg-[#F8F9FB] p-3 text-xs font-medium text-[#202431] cursor-pointer"
+                      className="flex items-center gap-2.5 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] p-3 text-xs font-medium text-[#111827] cursor-pointer"
                     >
                       <input
                         type="checkbox"
                         checked={form.permissions.includes(perm.key)}
                         onChange={() => togglePermission(perm.key)}
-                        className="h-4 w-4 accent-[#D62839]"
+                        className="h-4 w-4 accent-[#DC2626]"
                       />
                       {perm.label}
                     </label>
@@ -454,6 +459,50 @@ export function AdminUsersPage() {
                 </Button>
               </div>
             </form>
+          </Card>
+        </div>
+      )}
+
+      {/* Confirmation Modal before sensitive status change */}
+      {confirmTarget && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/45 p-4 backdrop-blur-xs animate-[var(--animate-fade-in)]"
+          role="dialog"
+          aria-modal="true"
+        >
+          <Card className="w-full max-w-md space-y-4">
+            <div className="flex items-start gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FEF2F2] text-[#DC2626]">
+                <AlertTriangle className="h-5 w-5" />
+              </span>
+              <div>
+                <Heading as="h3" size="h4">
+                  {confirmTarget.active ? 'Deactivate Admin Account?' : 'Activate Admin Account?'}
+                </Heading>
+                <Text variant="muted" className="mt-1">
+                  Are you sure you want to{' '}
+                  {confirmTarget.active ? 'deactivate' : 'activate'}{' '}
+                  <strong>{confirmTarget.full_name}</strong> ({confirmTarget.role})?
+                </Text>
+              </div>
+            </div>
+
+            <div className="flex justify-end gap-2.5 pt-2">
+              <Button
+                variant="outline"
+                onClick={() => setConfirmTarget(null)}
+                disabled={saving}
+              >
+                Cancel
+              </Button>
+              <Button
+                variant="primary"
+                loading={saving}
+                onClick={handleConfirmToggleActive}
+              >
+                {confirmTarget.active ? 'Deactivate' : 'Activate'}
+              </Button>
+            </div>
           </Card>
         </div>
       )}

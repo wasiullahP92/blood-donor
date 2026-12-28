@@ -24,27 +24,27 @@ export function Select({
       {label && (
         <label
           htmlFor={selectId}
-          className="block text-sm font-medium text-[#202431]"
+          className="block text-sm font-medium text-[#111827]"
         >
           {label}
-          {required && <span className="ml-1 text-[#D62839]">*</span>}
+          {required && <span className="ml-1 text-[#DC2626]">*</span>}
         </label>
       )}
 
       <div className="relative">
         {LeftIcon && (
-          <LeftIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#777777]" />
+          <LeftIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B7280]" />
         )}
 
         <select
           id={selectId}
           required={required}
-          className={`h-11 w-full appearance-none rounded-xl border bg-white text-sm text-[#202431] transition-all duration-200 focus:outline-none focus:ring-4 ${
+          className={`h-11 w-full appearance-none rounded-xl border bg-white text-sm text-[#111827] transition-all duration-200 focus:outline-none focus:ring-4 ${
             LeftIcon ? 'pl-10' : 'pl-3.5'
           } pr-10 ${
             error
-              ? 'border-[#D62839] focus:border-[#D62839] focus:ring-[#D62839]/15'
-              : 'border-[#E5E7EB] hover:border-[#D1D5DB] focus:border-[#D62839] focus:ring-[#D62839]/15'
+              ? 'border-[#DC2626] focus:border-[#DC2626] focus:ring-[#DC2626]/15'
+              : 'border-[#E5E7EB] hover:border-[#D1D5DB] focus:border-[#DC2626] focus:ring-[#DC2626]/15'
           } ${className}`}
           {...props}
         >
@@ -60,13 +60,13 @@ export function Select({
           })}
         </select>
 
-        <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#777777]" />
+        <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6B7280]" />
       </div>
 
       {error ? (
-        <p className="text-xs font-medium text-[#D62839]">{error}</p>
+        <p className="text-xs font-medium text-[#DC2626]">{error}</p>
       ) : (
-        helperText && <p className="text-xs text-[#777777]">{helperText}</p>
+        helperText && <p className="text-xs text-[#6B7280]">{helperText}</p>
       )}
     </div>
   );

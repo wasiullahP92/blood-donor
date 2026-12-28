@@ -52,7 +52,7 @@ export function AboutPage() {
         <Eyebrow icon={Heart}>About LifeDrop</Eyebrow>
         <Heading as="h1" size="h1">
           Connecting communities through a{' '}
-          <span className="text-[#D62839]">simple donor directory</span>
+          <span className="text-[#DC2626]">simple donor directory</span>
         </Heading>
         <Text variant="lead">
           LifeDrop is a community-driven Blood Donor Availability Directory built to make
@@ -64,7 +64,7 @@ export function AboutPage() {
       {/* Mission & Vision Cards */}
       <section className="grid gap-6 md:grid-cols-2">
         <Card variant="interactive" className="space-y-3">
-          <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFF1F2] text-[#D62839]">
+          <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#FEF2F2] text-[#DC2626]">
             <Target className="h-5 w-5" />
           </span>
           <Heading as="h2" size="h3">
@@ -78,7 +78,7 @@ export function AboutPage() {
         </Card>
 
         <Card variant="tinted" className="space-y-3">
-          <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white text-[#D62839] shadow-xs">
+          <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white text-[#DC2626] shadow-xs">
             <Compass className="h-5 w-5" />
           </span>
           <Heading as="h2" size="h3">
@@ -106,10 +106,10 @@ export function AboutPage() {
           {DIRECTORY_STEPS.map(({ step, title, description, icon: Icon }) => (
             <Card key={step} variant="interactive" className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF1F2] text-[#D62839]">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FEF2F2] text-[#DC2626]">
                   <Icon className="h-5 w-5" />
                 </span>
-                <span className="font-[var(--font-display)] text-2xl font-extrabold text-[#D62839]/25">
+                <span className="font-[var(--font-display)] text-2xl font-extrabold text-[#DC2626]/25">
                   {step}
                 </span>
               </div>
@@ -132,8 +132,8 @@ export function AboutPage() {
             </Heading>
             <ol className="space-y-3 pt-1">
               {REGISTRATION_STEPS.map((item, idx) => (
-                <li key={item} className="flex items-start gap-3 text-sm text-[#777777]">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FFF1F2] text-xs font-bold text-[#D62839]">
+                <li key={item} className="flex items-start gap-3 text-sm text-[#6B7280]">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FEF2F2] text-xs font-bold text-[#DC2626]">
                     {idx + 1}
                   </span>
                   <span>{item}</span>

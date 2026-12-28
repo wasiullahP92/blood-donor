@@ -7,7 +7,7 @@ export function NotFoundPage() {
   return (
     <div className="mx-auto flex max-w-xl items-center justify-center px-4 py-20">
       <Card className="w-full space-y-4 py-12 text-center">
-        <p className="font-[var(--font-display)] text-5xl font-extrabold text-[#D62839]">
+        <p className="font-[var(--font-display)] text-5xl font-extrabold text-[#DC2626]">
           404
         </p>
         <Heading as="h1" size="h3">
