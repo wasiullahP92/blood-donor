@@ -1,3 +1,4 @@
+export { AnimatedCounter } from './AnimatedCounter';
 export { CustomCursor } from './CustomCursor';
 export { InfiniteMarquee } from './InfiniteMarquee';
 export { Preloader } from './Preloader';

@@ -2,7 +2,7 @@ import { isSupabaseConfigured, supabase } from '../lib/supabaseClient';
 
 /**
  * Donor service using Supabase `donors` table when configured,
- * with graceful fallback to local state.
+ * with graceful fallback to local state when Supabase env vars are absent.
  * Strips contact details when `contact_consent` is false on public reads.
  */
 
@@ -13,13 +13,13 @@ export async function fetchDonors(fallbackDonors = []) {
       .select('*')
       .order('created_at', { ascending: false });
 
-    if (!error && data) {
-      return data.map((donor) => ({
-        ...donor,
-        phone: donor.contact_consent ? donor.phone : null,
-        email: donor.contact_consent ? donor.email : null,
-      }));
-    }
+    if (error) throw new Error(error.message);
+
+    return (data || []).map((donor) => ({
+      ...donor,
+      phone: donor.contact_consent ? donor.phone : null,
+      email: donor.contact_consent ? donor.email : null,
+    }));
   }
 
   await new Promise((resolve) => setTimeout(resolve, 150));
@@ -38,7 +38,8 @@ export async function fetchAllDonorsForAdmin(fallbackDonors = []) {
       .select('*')
       .order('created_at', { ascending: false });
 
-    if (!error && data) return data;
+    if (error) throw new Error(error.message);
+    return data || [];
   }
 
   await new Promise((resolve) => setTimeout(resolve, 150));
@@ -53,7 +54,8 @@ export async function createDonor(payload) {
       .select()
       .single();
 
-    if (!error && data) return data;
+    if (error) throw new Error(error.message);
+    return data;
   }
 
   await new Promise((resolve) => setTimeout(resolve, 200));
@@ -79,7 +81,8 @@ export async function updateDonorProfile(donorId, updates) {
       .select()
       .single();
 
-    if (!error && data) return data;
+    if (error) throw new Error(error.message);
+    return data;
   }
 
   await new Promise((resolve) => setTimeout(resolve, 180));
@@ -93,7 +96,8 @@ export async function updateDonorProfile(donorId, updates) {
 export async function deleteDonorRecord(donorId) {
   if (isSupabaseConfigured && supabase) {
     const { error } = await supabase.from('donors').delete().eq('id', donorId);
-    if (!error) return true;
+    if (error) throw new Error(error.message);
+    return true;
   }
 
   await new Promise((resolve) => setTimeout(resolve, 180));

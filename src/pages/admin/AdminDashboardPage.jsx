@@ -24,9 +24,9 @@ import {
   Users,
   UserX,
 } from 'lucide-react';
+import { AnimatedCounter } from '../../components/animations';
 import { Badge, Button, Card, Heading, Text } from '../../components/common';
 import { useAppContext } from '../../context/AppContext';
-import { MONTHLY_REGISTRATIONS } from '../../data/adminMockData';
 import { BLOOD_GROUPS } from '../../data/mockDonors';
 
 const AVAILABILITY_COLORS = ['#DC2626', '#E5E7EB'];
@@ -86,14 +86,20 @@ export function AdminDashboardPage() {
     [stats.availableDonors, unavailableDonors]
   );
 
-  // Chart 3: Monthly Registration Trends (combines baseline + current month actuals)
+  // Chart 3: Monthly Registration Trends (computed from actual donor records)
   const monthlyTrendData = useMemo(() => {
-    const decCount = donors.filter((d) =>
-      (d.created_at || '').startsWith('2026-12')
-    ).length;
-    return MONTHLY_REGISTRATIONS.map((item) =>
-      item.month === 'Dec' ? { ...item, donors: item.donors + decCount } : item
-    );
+    const months = [];
+    const now = new Date();
+    for (let i = 5; i >= 0; i -= 1) {
+      const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+      const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+      const label = d.toLocaleString('en-US', { month: 'short' });
+      const count = donors.filter((donor) =>
+        (donor.created_at || '').startsWith(key)
+      ).length;
+      months.push({ month: label, donors: count });
+    }
+    return months;
   }, [donors]);
 
   const recentRegistrations = useMemo(() => donors.slice(0, 5), [donors]);
@@ -137,7 +143,7 @@ export function AdminDashboardPage() {
                   {label}
                 </p>
                 <p className="mt-2 font-[var(--font-display)] text-3xl font-extrabold text-[#111827]">
-                  {value}
+                  <AnimatedCounter value={value} />
                 </p>
               </div>
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#FEF2F2] text-[#DC2626]">

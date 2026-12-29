@@ -26,6 +26,7 @@ import {
   Text,
 } from '../../components/common';
 import {
+  AnimatedCounter,
   InfiniteMarquee,
   ScrollReveal,
   SplitText,
@@ -271,7 +272,7 @@ export function HomePage() {
                     {label}
                   </Text>
                   <p className="mt-1 font-[var(--font-display)] text-3xl font-extrabold text-[#111827]">
-                    {value}
+                    <AnimatedCounter value={value} />
                   </p>
                   <Text variant="caption" className="mt-0.5">
                     {note}

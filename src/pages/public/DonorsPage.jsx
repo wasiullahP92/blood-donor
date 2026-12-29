@@ -43,6 +43,7 @@ export function DonorsPage() {
   const [availability, setAvailability] = useState(
     searchParams.get('availability') || 'all'
   );
+  const [sortBy, setSortBy] = useState('newest');
 
   const [currentPage, setCurrentPage] = useState(1);
   const [profileModalDonor, setProfileModalDonor] = useState(null);
@@ -73,7 +74,7 @@ export function DonorsPage() {
   const filteredDonors = useMemo(() => {
     const normalizedQuery = nameQuery.trim().toLowerCase();
 
-    return donorList.filter((donor) => {
+    const matched = donorList.filter((donor) => {
       const matchesName =
         !normalizedQuery || donor.full_name.toLowerCase().includes(normalizedQuery);
       const matchesGroup = !bloodGroup || donor.blood_group === bloodGroup;
@@ -85,11 +86,22 @@ export function DonorsPage() {
 
       return matchesName && matchesGroup && matchesCity && matchesAvailability;
     });
-  }, [donorList, nameQuery, bloodGroup, city, availability]);
+
+    return [...matched].sort((a, b) => {
+      if (sortBy === 'name') return a.full_name.localeCompare(b.full_name);
+      if (sortBy === 'donations') {
+        return (b.donations_count ?? 0) - (a.donations_count ?? 0);
+      }
+      if (sortBy === 'available') {
+        return Number(b.availability) - Number(a.availability);
+      }
+      return new Date(b.created_at || 0) - new Date(a.created_at || 0);
+    });
+  }, [donorList, nameQuery, bloodGroup, city, availability, sortBy]);
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [nameQuery, bloodGroup, city, availability]);
+  }, [nameQuery, bloodGroup, city, availability, sortBy]);
 
   const totalResults = filteredDonors.length;
   const totalPages = Math.max(1, Math.ceil(totalResults / PAGE_SIZE));
@@ -101,13 +113,15 @@ export function DonorsPage() {
     Boolean(nameQuery.trim()) ||
     Boolean(bloodGroup) ||
     Boolean(city) ||
-    availability !== 'all';
+    availability !== 'all' ||
+    sortBy !== 'newest';
 
   const clearAllFilters = () => {
     setNameQuery('');
     setBloodGroup('');
     setCity('');
     setAvailability('all');
+    setSortBy('newest');
     if (searchParams.toString()) {
       setSearchParams({});
     }
@@ -129,7 +143,7 @@ export function DonorsPage() {
       {/* Filter Bar */}
       <Card>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-3">
             <Input
               label="Search by Donor Name"
               placeholder="e.g. Aarav Sharma..."
@@ -160,7 +174,7 @@ export function DonorsPage() {
             />
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="lg:col-span-2">
             <Select
               label="Availability"
               placeholder=""
@@ -172,6 +186,21 @@ export function DonorsPage() {
               leftIcon={UserCheck}
               value={availability}
               onChange={(e) => setAvailability(e.target.value)}
+            />
+          </div>
+
+          <div className="lg:col-span-2">
+            <Select
+              label="Sort By"
+              placeholder=""
+              options={[
+                { value: 'newest', label: 'Newest First' },
+                { value: 'available', label: 'Available First' },
+                { value: 'name', label: 'Name (A–Z)' },
+                { value: 'donations', label: 'Most Donations' },
+              ]}
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
             />
           </div>
         </div>
