@@ -6,13 +6,11 @@ import {
   Languages,
   LogIn,
   LogOut,
-  Menu,
   Moon,
   ShieldCheck,
   Sun,
   User,
   UserPlus,
-  X,
 } from 'lucide-react';
 import { useAppContext } from '../../context/AppContext';
 import { useLanguage } from '../../context/LanguageContext';
@@ -40,7 +38,6 @@ export function Navbar() {
     { to: '/about', label: t('navAbout') },
   ];
 
-  const [mobileOpen, setMobileOpen] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const dropdownRef = useRef(null);
@@ -51,13 +48,6 @@ export function Navbar() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = mobileOpen ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [mobileOpen]);
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -71,7 +61,6 @@ export function Navbar() {
 
   const handleLogout = async () => {
     setAccountMenuOpen(false);
-    setMobileOpen(false);
     await logout();
     navigate('/');
   };
@@ -228,7 +217,7 @@ export function Navbar() {
           )}
         </div>
 
-        {/* Mobile Actions: Language + Theme Toggle + Menu Button */}
+        {/* Mobile Actions: Language + Theme Toggle */}
         <div className="flex items-center gap-1.5 lg:hidden">
           <button
             type="button"
@@ -247,106 +236,8 @@ export function Navbar() {
           >
             {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E5E7EB] text-[#111827] hover:bg-[#F3F4F6] cursor-pointer"
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={mobileOpen}
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
         </div>
       </div>
-
-      {/* Fullscreen Mobile Menu Overlay */}
-      {mobileOpen && (
-        <div className="fixed inset-0 top-16 z-50 flex flex-col justify-between bg-white px-6 py-8 lg:hidden animate-[var(--animate-page-enter)]">
-          <nav className="flex flex-col gap-2" aria-label="Mobile navigation">
-            {navLinks.map((item, idx) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
-                onClick={() => setMobileOpen(false)}
-                style={{ animationDelay: `${idx * 55}ms` }}
-                className={({ isActive }) =>
-                  `rounded-2xl px-4 py-3.5 font-[var(--font-display)] text-xl font-bold transition-colors animate-[var(--animate-slide-up)] ${
-                    isActive
-                      ? 'bg-[#FEF2F2] text-[#DC2626]'
-                      : 'text-[#111827] hover:bg-[#F9FAFB]'
-                  }`
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
-
-            {isAuthenticated && (
-              <NavLink
-                to="/profile"
-                onClick={() => setMobileOpen(false)}
-                style={{ animationDelay: `${navLinks.length * 55}ms` }}
-                className={({ isActive }) =>
-                  `rounded-2xl px-4 py-3.5 font-[var(--font-display)] text-xl font-bold transition-colors animate-[var(--animate-slide-up)] ${
-                    isActive
-                      ? 'bg-[#FEF2F2] text-[#DC2626]'
-                      : 'text-[#111827] hover:bg-[#F9FAFB]'
-                  }`
-                }
-              >
-                My Profile
-              </NavLink>
-            )}
-          </nav>
-
-          {isAuthenticated ? (
-            <div className="space-y-3 border-t border-[#E5E7EB] pt-5">
-              <div className="flex items-center gap-3 px-1">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#DC2626] text-xs font-bold text-white">
-                  {getInitials(user?.full_name || user?.email || 'U')}
-                </span>
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-[#111827]">
-                    {user?.full_name}
-                  </p>
-                  <p className="truncate text-xs text-[#6B7280]">{user?.email}</p>
-                </div>
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                <Link to="/admin" onClick={() => setMobileOpen(false)}>
-                  <Button variant="outline" size="md" fullWidth leftIcon={ShieldCheck}>
-                    Admin
-                  </Button>
-                </Link>
-                <Button
-                  variant="secondary"
-                  size="md"
-                  fullWidth
-                  leftIcon={LogOut}
-                  onClick={handleLogout}
-                >
-                  Logout
-                </Button>
-              </div>
-            </div>
-          ) : (
-            <div className="grid grid-cols-2 gap-3 border-t border-[#E5E7EB] pt-5">
-              <Link to="/login" onClick={() => setMobileOpen(false)}>
-                <Button variant="outline" size="md" fullWidth leftIcon={LogIn}>
-                  Login
-                </Button>
-              </Link>
-              <Link to="/register" onClick={() => setMobileOpen(false)}>
-                <Button variant="primary" size="md" fullWidth leftIcon={UserPlus}>
-                  Register
-                </Button>
-              </Link>
-            </div>
-          )}
-        </div>
-      )}
     </header>
   );
 }
