@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Droplet } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
 import { BLOOD_GROUPS } from '../../data/mockDonors';
 import { BLOOD_COMPATIBILITY } from '../../utils/donorUtils';
 import { Badge, Button, Card, Eyebrow, Heading, Text } from './index';
@@ -11,6 +12,7 @@ import { Badge, Button, Card, Eyebrow, Heading, Text } from './index';
 export function BloodCompatibilityHelper({ onFilterGroup }) {
   const [patientGroup, setPatientGroup] = useState('A+');
   const navigate = useNavigate();
+  const { t } = useLanguage();
 
   const compatibleDonors = BLOOD_COMPATIBILITY[patientGroup] || [patientGroup];
 
@@ -26,17 +28,15 @@ export function BloodCompatibilityHelper({ onFilterGroup }) {
     <Card className="space-y-5">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <Eyebrow icon={Droplet}>Compatibility Helper</Eyebrow>
+          <Eyebrow icon={Droplet}>{t('compatEyebrow')}</Eyebrow>
           <Heading as="h3" size="h4" className="mt-2">
-            Who Can Donate to Whom?
+            {t('compatTitle')}
           </Heading>
-          <Text variant="muted">
-            Select the patient&apos;s blood group to see compatible donor blood groups.
-          </Text>
+          <Text variant="muted">{t('compatSubtitle')}</Text>
         </div>
 
         <Button size="sm" rightIcon={ArrowRight} onClick={handleFindCompatible}>
-          Filter Compatible Donors
+          {t('compatBtn')}
         </Button>
       </div>
 
@@ -61,8 +61,9 @@ export function BloodCompatibilityHelper({ onFilterGroup }) {
       {/* Compatible Donor Groups Display */}
       <div className="rounded-2xl border border-[#E5E7EB] bg-[#F9FAFB] p-4">
         <p className="text-xs font-semibold uppercase tracking-wide text-[#6B7280]">
-          Patient <span className="text-[#DC2626] font-extrabold">{patientGroup}</span> can
-          safely receive from:
+          {t('patientLabel')}{' '}
+          <span className="text-[#DC2626] font-extrabold">{patientGroup}</span>{' '}
+          {t('compatReceiveFrom')}
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           {compatibleDonors.map((donorGroup) => (

@@ -1,53 +1,33 @@
 import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
 import { Card, Heading, Text } from '../common';
-
-const FAQ_ITEMS = [
-  {
-    question: 'What is LifeDrop?',
-    answer:
-      'LifeDrop is an accessible online directory where voluntary blood donors list their blood group, city, and current availability so people can find and connect with donors more easily.',
-  },
-  {
-    question: 'Is LifeDrop a medical or emergency service?',
-    answer:
-      'No. LifeDrop is strictly a community donor availability directory. For medical advice or urgent medical care, please contact your local hospital or healthcare provider.',
-  },
-  {
-    question: 'How do I register as a blood donor?',
-    answer:
-      'Click "Become a Donor" in the navigation bar, fill out your name, blood group, city, and phone number, and mark whether you are currently available to donate.',
-  },
-  {
-    question: 'How is donor availability kept up to date?',
-    answer:
-      'Donors can indicate their current availability during registration, and directory administrators can toggle donor status and verify profiles as needed.',
-  },
-  {
-    question: 'Is there any cost to use the LifeDrop directory?',
-    answer:
-      'No. Searching the directory and registering as a voluntary blood donor on LifeDrop is completely free.',
-  },
-];
 
 export function FaqSection() {
   const [openIndex, setOpenIndex] = useState(0);
+  const { t } = useLanguage();
+
+  const faqItems = [
+    { question: t('faq1Q'), answer: t('faq1A') },
+    { question: t('faq2Q'), answer: t('faq2A') },
+    { question: t('faq3Q'), answer: t('faq3A') },
+    { question: t('faq4Q'), answer: t('faq4A') },
+    { question: t('faq5Q'), answer: t('faq5A') },
+  ];
 
   return (
     <section className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
       <div className="mb-10 space-y-2 text-center">
-        <Heading as="h2">Frequently Asked Questions</Heading>
-        <Text variant="muted">
-          Everything you need to know about using the LifeDrop donor directory.
-        </Text>
+        <Heading as="h2">{t('faqTitle')}</Heading>
+        <Text variant="muted">{t('faqSubtitle')}</Text>
       </div>
 
       <div className="space-y-3">
-        {FAQ_ITEMS.map((item, idx) => {
+        {faqItems.map((item, idx) => {
           const isOpen = openIndex === idx;
           return (
             <Card
-              key={item.question}
+              key={idx}
               padding="p-0"
               className="overflow-hidden transition-colors duration-200 hover:border-[#DC2626]/30"
             >

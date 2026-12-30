@@ -205,12 +205,12 @@ export function Navbar() {
             <>
               <Link to="/login">
                 <Button variant="ghost" size="sm" leftIcon={LogIn}>
-                  Login
+                  {t('login')}
                 </Button>
               </Link>
               <Link to="/register">
                 <Button variant="primary" size="sm" leftIcon={UserPlus}>
-                  Register
+                  {t('register')}
                 </Button>
               </Link>
             </>

@@ -110,30 +110,58 @@ export function HomePage() {
     [donors]
   );
 
+  const howItWorks = [
+    {
+      step: '01',
+      title: t('step1Title'),
+      description: t('step1Desc'),
+      icon: Search,
+    },
+    {
+      step: '02',
+      title: t('step2Title'),
+      description: t('step2Desc'),
+      icon: Clock,
+    },
+    {
+      step: '03',
+      title: t('step3Title'),
+      description: t('step3Desc'),
+      icon: Phone,
+    },
+  ];
+
+  const whyChoose = [
+    { title: t('why1Title'), description: t('why1Desc'), icon: ShieldCheck },
+    { title: t('why2Title'), description: t('why2Desc'), icon: HeartHandshake },
+    { title: t('why3Title'), description: t('why3Desc'), icon: CheckCircle2 },
+    { title: t('why4Title'), description: t('why4Desc'), icon: Sparkles },
+  ];
+
   const statItems = [
     {
       label: t('registeredDonors'),
       value: stats.totalDonors,
       icon: Users,
-      note: 'Real database records',
+      note: t('realDbRecords'),
     },
     {
       label: t('availableDonors'),
       value: stats.availableDonors,
       icon: UserCheck,
-      note: 'Eligible & ready today',
+      note: t('eligibleToday'),
     },
     {
       label: t('bloodGroupsLabel'),
       value: stats.activeBloodGroups || BLOOD_GROUPS.length,
       icon: Droplet,
-      note: 'Active blood groups',
+      note: t('activeGroupsNote'),
     },
     {
       label: t('citiesCovered'),
       value: stats.citiesCovered,
       icon: MapPin,
-      note: 'Cities with donors',
+      note: t('citiesWithDonors'),
     },
   ];
 
@@ -190,15 +218,15 @@ export function HomePage() {
               <div className="flex flex-wrap items-center gap-5 pt-2 text-xs sm:text-sm text-[#6B7280]">
                 <span className="flex items-center gap-1.5">
                   <CheckCircle2 className="h-4 w-4 text-[#DC2626]" />
-                  Verified Donors
+                  {t('verifiedDonorsTag')}
                 </span>
                 <span className="flex items-center gap-1.5">
                   <HeartHandshake className="h-4 w-4 text-[#DC2626]" />
-                  100% Free
+                  {t('freeForeverTag')}
                 </span>
                 <span className="flex items-center gap-1.5">
                   <ShieldCheck className="h-4 w-4 text-[#DC2626]" />
-                  Privacy Protected
+                  {t('privacyProtectedTag')}
                 </span>
               </div>
             </div>
@@ -228,10 +256,10 @@ export function HomePage() {
                 </span>
                 <div>
                   <Heading as="h2" size="h4">
-                    Find Blood Donor
+                    {t('quickFindTitle')}
                   </Heading>
                   <Text variant="muted" className="mt-0.5">
-                    Filter by group, city &amp; availability
+                    {t('quickFindDesc')}
                   </Text>
                 </div>
               </div>
@@ -247,10 +275,10 @@ export function HomePage() {
                 </span>
                 <div>
                   <Heading as="h2" size="h4">
-                    Become a Donor
+                    {t('quickDonateTitle')}
                   </Heading>
                   <Text variant="muted" className="mt-0.5">
-                    Register &amp; manage availability
+                    {t('quickDonateDesc')}
                   </Text>
                 </div>
               </div>
@@ -266,10 +294,10 @@ export function HomePage() {
                 </span>
                 <div>
                   <Heading as="h2" size="h4">
-                    Urgent Requests
+                    {t('quickRequestsTitle')}
                   </Heading>
                   <Text variant="muted" className="mt-0.5">
-                    {stats.openRequests} open hospital request(s)
+                    {stats.openRequests} {t('quickRequestsOpen')}
                   </Text>
                 </div>
               </div>
@@ -288,8 +316,8 @@ export function HomePage() {
           >
             <div className="lg:col-span-3">
               <Select
-                label="Blood Group"
-                placeholder="All Blood Groups"
+                label={t('bloodGroupLabel')}
+                placeholder={t('allBloodGroups')}
                 options={BLOOD_GROUPS}
                 value={searchGroup}
                 onChange={(e) => setSearchGroup(e.target.value)}
@@ -298,8 +326,8 @@ export function HomePage() {
 
             <div className="lg:col-span-4">
               <Select
-                label="City"
-                placeholder="All Cities"
+                label={t('cityLabel')}
+                placeholder={t('allCities')}
                 options={cityOptions}
                 leftIcon={MapPin}
                 value={searchCity}
@@ -309,13 +337,13 @@ export function HomePage() {
 
             <div className="lg:col-span-3">
               <Select
-                label="Availability"
+                label={t('availabilityLabel')}
                 placeholder=""
                 leftIcon={UserCheck}
                 options={[
-                  { value: 'available', label: 'Available Now' },
-                  { value: 'all', label: 'All Statuses' },
-                  { value: 'unavailable', label: 'Unavailable' },
+                  { value: 'available', label: t('availableNow') },
+                  { value: 'all', label: t('allStatuses') },
+                  { value: 'unavailable', label: t('unavailable') },
                 ]}
                 value={searchAvailability}
                 onChange={(e) => setSearchAvailability(e.target.value)}
@@ -324,7 +352,7 @@ export function HomePage() {
 
             <div className="lg:col-span-2">
               <Button type="submit" size="md" fullWidth leftIcon={Search}>
-                Search
+                {t('searchBtn')}
               </Button>
             </div>
           </form>
@@ -364,15 +392,13 @@ export function HomePage() {
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="space-y-1.5">
-            <Eyebrow>Featured Donors</Eyebrow>
-            <Heading as="h2">Available Donors in the Directory</Heading>
-            <Text variant="muted">
-              Real-time profiles of volunteers currently eligible to donate.
-            </Text>
+            <Eyebrow>{t('featuredEyebrow')}</Eyebrow>
+            <Heading as="h2">{t('featuredTitle')}</Heading>
+            <Text variant="muted">{t('featuredSubtitle')}</Text>
           </div>
           <Link to="/donors">
             <Button variant="outline" rightIcon={ArrowRight}>
-              View All Donors
+              {t('viewAllDonors')}
             </Button>
           </Link>
         </div>
@@ -408,15 +434,13 @@ export function HomePage() {
         <div className="mx-auto max-w-7xl space-y-10 px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl space-y-2">
-              <Eyebrow icon={Droplet}>Blood Groups</Eyebrow>
-              <Heading as="h2">Browse by Blood Group</Heading>
-              <Text variant="muted">
-                Select any of the eight blood groups to filter donors immediately.
-              </Text>
+              <Eyebrow icon={Droplet}>{t('bloodGroupsLabel')}</Eyebrow>
+              <Heading as="h2">{t('browseGroupsTitle')}</Heading>
+              <Text variant="muted">{t('browseGroupsSubtitle')}</Text>
             </div>
             <Link to="/donors">
               <Button variant="ghost" rightIcon={ArrowRight}>
-                Explore Directory
+                {t('exploreDirectory')}
               </Button>
             </Link>
           </div>
@@ -445,10 +469,10 @@ export function HomePage() {
                       <div className="mt-3">
                         <p className="text-sm font-bold text-[#111827]">
                           {groupDonors.length}{' '}
-                          {groupDonors.length === 1 ? 'Donor' : 'Donors'}
+                          {groupDonors.length === 1 ? t('donorSingular') : t('donorPlural')}
                         </p>
                         <p className="text-xs text-[#6B7280]">
-                          {availableCount} available
+                          {availableCount} {t('availableCountLabel')}
                         </p>
                       </div>
                     </Card>
@@ -467,15 +491,12 @@ export function HomePage() {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
           <div className="space-y-3 lg:sticky lg:top-24 lg:col-span-5">
             <Eyebrow>{t('howItWorks')}</Eyebrow>
-            <Heading as="h2">Find a donor in three simple steps</Heading>
-            <Text variant="muted">
-              Built for speed on mobile phones so patients and families can connect
-              without friction.
-            </Text>
+            <Heading as="h2">{t('howItWorksTitle')}</Heading>
+            <Text variant="muted">{t('howItWorksSubtitle')}</Text>
           </div>
 
           <div className="space-y-5 lg:col-span-7">
-            {HOW_IT_WORKS.map(({ step, title, description, icon: Icon }, idx) => (
+            {howItWorks.map(({ step, title, description, icon: Icon }, idx) => (
               <ScrollReveal key={step} delay={idx * 100}>
                 <Card
                   variant="interactive"
@@ -508,15 +529,12 @@ export function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-10 max-w-2xl space-y-2">
             <Eyebrow>{t('whyLifeDrop')}</Eyebrow>
-            <Heading as="h2">Built for clarity, trust, and privacy</Heading>
-            <Text variant="muted">
-              Every detail is crafted to help communities connect respectfully and
-              efficiently.
-            </Text>
+            <Heading as="h2">{t('whyTitle')}</Heading>
+            <Text variant="muted">{t('whySubtitle')}</Text>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {WHY_CHOOSE.map(({ title, description, icon: Icon }) => (
+            {whyChoose.map(({ title, description, icon: Icon }) => (
               <Card
                 key={title}
                 variant="flat"
@@ -545,10 +563,10 @@ export function HomePage() {
             <div className="max-w-xl space-y-3">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
                 <Droplet className="h-3.5 w-3.5 fill-current" />
-                Join the Network
+                {t('ctaBadge')}
               </span>
               <h2 className="font-[var(--font-display)] text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                Ready to make an impact in your city?
+                {t('ctaTitle')}
               </h2>
               <p className="text-sm sm:text-base text-red-50 leading-relaxed">
                 {t('medicalDisclaimer')}

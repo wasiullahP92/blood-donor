@@ -1,9 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Droplet, Heart, Mail, MapPin, ShieldCheck } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
 import { BLOOD_GROUPS } from '../../data/mockDonors';
 
 export function Footer() {
+  const { t } = useLanguage();
   return (
     <footer className="border-t border-[#E5E7EB] bg-[#111827] text-white">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
@@ -27,31 +29,31 @@ export function Footer() {
 
           {/* Directory Links */}
           <div>
-            <h3 className="mb-3.5 text-sm font-bold text-white">Platform</h3>
+            <h3 className="mb-3.5 text-sm font-bold text-white">{t('footerPlatform')}</h3>
             <ul className="space-y-2.5 text-sm text-gray-400">
               <li>
                 <Link to="/" className="transition-colors hover:text-white">
-                  Home
+                  {t('navHome')}
                 </Link>
               </li>
               <li>
                 <Link to="/donors" className="transition-colors hover:text-white">
-                  Find Blood Donors
+                  {t('navFindDonors')}
                 </Link>
               </li>
               <li>
                 <Link to="/requests" className="transition-colors hover:text-white">
-                  Urgent Blood Requests
+                  {t('navRequests')}
                 </Link>
               </li>
               <li>
                 <Link to="/become-donor" className="transition-colors hover:text-white">
-                  Become a Donor
+                  {t('navBecomeDonor')}
                 </Link>
               </li>
               <li>
                 <Link to="/about" className="transition-colors hover:text-white">
-                  About Us
+                  {t('navAbout')}
                 </Link>
               </li>
             </ul>
@@ -59,7 +61,7 @@ export function Footer() {
 
           {/* Blood Groups */}
           <div>
-            <h3 className="mb-3.5 text-sm font-bold text-white">Blood Groups</h3>
+            <h3 className="mb-3.5 text-sm font-bold text-white">{t('bloodGroupsLabel')}</h3>
             <div className="flex flex-wrap gap-2">
               {BLOOD_GROUPS.map((group) => (
                 <Link
@@ -75,7 +77,7 @@ export function Footer() {
 
           {/* Legal & Trust */}
           <div>
-            <h3 className="mb-3.5 text-sm font-bold text-white">Trust &amp; Legal</h3>
+            <h3 className="mb-3.5 text-sm font-bold text-white">{t('footerTrust')}</h3>
             <ul className="space-y-2.5 text-sm text-gray-400">
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4 text-[#EF4444]" />
@@ -87,12 +89,12 @@ export function Footer() {
               </li>
               <li>
                 <Link to="/privacy" className="transition-colors hover:text-white">
-                  Privacy Policy
+                  {t('footerPrivacy')}
                 </Link>
               </li>
               <li>
                 <Link to="/terms" className="transition-colors hover:text-white">
-                  Terms of Use
+                  {t('footerTerms')}
                 </Link>
               </li>
               <li>
@@ -101,7 +103,7 @@ export function Footer() {
                   className="inline-flex items-center gap-2 transition-colors hover:text-white"
                 >
                   <ShieldCheck className="h-4 w-4 text-[#EF4444]" />
-                  <span>Donor &amp; Admin Login</span>
+                  <span>{t('footerLogin')}</span>
                 </Link>
               </li>
             </ul>

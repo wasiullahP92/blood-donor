@@ -2,6 +2,7 @@ import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { AlertTriangle, Droplet, Home, LogIn, Search, User } from 'lucide-react';
 import { useAppContext } from '../../context/AppContext';
+import { useLanguage } from '../../context/LanguageContext';
 
 /**
  * Clean mobile-only bottom navigation bar:
@@ -9,6 +10,7 @@ import { useAppContext } from '../../context/AppContext';
  */
 export function MobileBottomNav({ onOpenEmergency }) {
   const { isAuthenticated } = useAppContext();
+  const { t } = useLanguage();
 
   const itemClass = ({ isActive }) =>
     `relative flex flex-col items-center justify-center gap-1 rounded-xl py-1.5 text-[11px] font-semibold transition-colors ${
@@ -25,7 +27,7 @@ export function MobileBottomNav({ onOpenEmergency }) {
           {({ isActive }) => (
             <>
               <Home className="h-5 w-5" />
-              <span>Home</span>
+              <span>{t('bottomHome')}</span>
               {isActive && (
                 <span className="absolute bottom-0 h-0.5 w-7 rounded-full bg-[#DC2626]" />
               )}
@@ -37,7 +39,7 @@ export function MobileBottomNav({ onOpenEmergency }) {
           {({ isActive }) => (
             <>
               <Search className="h-5 w-5" />
-              <span>Find</span>
+              <span>{t('bottomFind')}</span>
               {isActive && (
                 <span className="absolute bottom-0 h-0.5 w-7 rounded-full bg-[#DC2626]" />
               )}
@@ -53,14 +55,14 @@ export function MobileBottomNav({ onOpenEmergency }) {
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#DC2626] text-white shadow-sm">
             <AlertTriangle className="h-4 w-4" />
           </span>
-          <span>Emergency</span>
+          <span>{t('bottomEmergency')}</span>
         </button>
 
         <NavLink to="/become-donor" className={itemClass}>
           {({ isActive }) => (
             <>
               <Droplet className="h-5 w-5" />
-              <span>Donate</span>
+              <span>{t('bottomDonate')}</span>
               {isActive && (
                 <span className="absolute bottom-0 h-0.5 w-7 rounded-full bg-[#DC2626]" />
               )}
@@ -79,7 +81,7 @@ export function MobileBottomNav({ onOpenEmergency }) {
               ) : (
                 <LogIn className="h-5 w-5" />
               )}
-              <span>{isAuthenticated ? 'Profile' : 'Sign In'}</span>
+              <span>{isAuthenticated ? t('bottomProfile') : t('bottomSignIn')}</span>
               {isActive && (
                 <span className="absolute bottom-0 h-0.5 w-7 rounded-full bg-[#DC2626]" />
               )}

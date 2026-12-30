@@ -10,6 +10,7 @@ import {
   Phone,
 } from 'lucide-react';
 import { useAppContext } from '../../context/AppContext';
+import { useLanguage } from '../../context/LanguageContext';
 import {
   buildWhatsAppUrl,
   evaluateSmartAvailability,
@@ -32,6 +33,7 @@ function getInitials(name = '') {
  */
 export function DonorCard({ donor, onViewProfile, onReport }) {
   const { isAuthenticated } = useAppContext();
+  const { t } = useLanguage();
   const { canDonate, availableAfterLabel } = evaluateSmartAvailability(donor);
 
   // Privacy rule: reveal full phone only when donor gave consent OR viewer is signed in
@@ -90,31 +92,33 @@ export function DonorCard({ donor, onViewProfile, onReport }) {
           <div className="flex flex-wrap items-center justify-between gap-2">
             {canDonate ? (
               <Badge variant="success" dot>
-                Available Now
+                {t('availableNow')}
               </Badge>
             ) : availableAfterLabel ? (
               <Badge variant="warning" dot>
-                Available after {availableAfterLabel}
+                {t('availableAfter')} {availableAfterLabel}
               </Badge>
             ) : (
               <Badge variant="neutral" dot>
-                Unavailable
+                {t('unavailable')}
               </Badge>
             )}
 
             <Text variant="caption" className="font-medium">
               {donor.donations_count ?? 0}{' '}
-              {(donor.donations_count ?? 0) === 1 ? 'donation' : 'donations'}
+              {(donor.donations_count ?? 0) === 1
+                ? t('donationWord')
+                : t('donationsWord')}
             </Text>
           </div>
 
           <div className="flex items-center justify-between rounded-xl bg-[#F9FAFB] px-3.5 py-2.5 border border-[#E5E7EB]/60">
             <span className="flex items-center gap-1.5 text-xs text-[#6B7280]">
               <Calendar className="h-3.5 w-3.5" />
-              Last Donated
+              {t('lastDonated')}
             </span>
             <span className="text-xs font-semibold text-[#111827]">
-              {donor.last_donated || 'First-time donor'}
+              {donor.last_donated || t('firstTimeDonor')}
             </span>
           </div>
 
@@ -123,8 +127,8 @@ export function DonorCard({ donor, onViewProfile, onReport }) {
               <Lock className="h-3 w-3 shrink-0" />
               <span>
                 {donor.phone
-                  ? `${maskPhone(donor.phone)} • Sign in to view contact`
-                  : 'Contact hidden by donor privacy'}
+                  ? `${maskPhone(donor.phone)} • ${t('signInToView')}`
+                  : t('contactHidden')}
               </span>
             </div>
           )}
@@ -136,7 +140,7 @@ export function DonorCard({ donor, onViewProfile, onReport }) {
           <>
             <a href={`tel:${donor.phone}`} className="flex-1 min-w-[92px]">
               <Button size="sm" variant="primary" fullWidth leftIcon={Phone}>
-                Call
+                {t('callBtn')}
               </Button>
             </a>
             <a
@@ -146,7 +150,7 @@ export function DonorCard({ donor, onViewProfile, onReport }) {
               className="flex-1 min-w-[106px]"
             >
               <Button size="sm" variant="secondary" fullWidth leftIcon={MessageCircle}>
-                WhatsApp
+                {t('whatsappBtn')}
               </Button>
             </a>
           </>
@@ -158,7 +162,7 @@ export function DonorCard({ donor, onViewProfile, onReport }) {
             onClick={() => onViewProfile?.(donor)}
             className="flex-1"
           >
-            View Profile
+            {t('viewProfileBtn')}
           </Button>
         )}
 
