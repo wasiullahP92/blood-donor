@@ -14,8 +14,8 @@ export const ADMIN_PERMISSIONS = [
 export const INITIAL_USER_PROFILES = [
   {
     id: 'adm-01',
-    full_name: 'Dr. Clara Hayes',
-    email: 'admin@lifedrop.org',
+    full_name: 'Wasi Ullah',
+    email: 'wasiwebsolution@gmail.com',
     role: 'Super Admin',
     permissions: [
       'manage_donors',

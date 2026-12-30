@@ -8,14 +8,14 @@ async function ensureDemoCredentials() {
   const existing = readStorage(AUTH_CRED_KEY, null);
   if (existing && existing.length > 0) return existing;
 
-  const adminHash = await hashPassword('Admin@123');
+  const adminHash = await hashPassword('Wasi@123');
   const donorHash = await hashPassword('Donor@123');
 
   const seeded = [
     {
       id: 'adm-01',
-      full_name: 'Dr. Clara Hayes',
-      email: 'admin@lifedrop.org',
+      full_name: 'Wasi Ullah',
+      email: 'wasiwebsolution@gmail.com',
       password_hash: adminHash,
       role: 'Super Admin',
       created_at: '2025-02-10T09:00:00.000Z',
