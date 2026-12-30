@@ -7,8 +7,10 @@ import {
   ExternalLink,
   LogOut,
   Menu,
+  Moon,
   Search,
   Settings,
+  Sun,
 } from 'lucide-react';
 import { useAppContext } from '../../context/AppContext';
 import { ADMIN_NOTIFICATIONS } from '../../data/adminMockData';
@@ -25,7 +27,7 @@ const ROUTE_TITLES = {
 };
 
 export function AdminNavbar({ onOpenMobileSidebar }) {
-  const { user, logout } = useAppContext();
+  const { user, logout, theme, toggleTheme } = useAppContext();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -111,6 +113,17 @@ export function AdminNavbar({ onOpenMobileSidebar }) {
               className="h-10 w-56 lg:w-64 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] pl-9 pr-3 text-sm text-[#111827] placeholder:text-[#6B7280] transition-all focus:border-[#DC2626] focus:bg-white focus:outline-none focus:ring-4 focus:ring-[#DC2626]/15"
             />
           </form>
+
+          {/* Day / Night Mode Toggle */}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white text-[#111827] hover:bg-[#F9FAFB] cursor-pointer"
+            aria-label={theme === 'dark' ? 'Switch to day mode' : 'Switch to night mode'}
+            title={theme === 'dark' ? 'Day mode' : 'Night mode'}
+          >
+            {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
 
           {/* Notifications */}
           <div className="relative" ref={notifRef}>

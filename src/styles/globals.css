@@ -139,25 +139,43 @@
 
   html.dark header,
   html.dark aside,
+  html.dark nav[aria-label="Mobile bottom navigation"],
   html.dark .bg-white {
     background-color: #111827 !important;
     border-color: #1F2937 !important;
     color: #F9FAFB;
   }
 
-  html.dark .bg-\[\#F9FAFB\] {
-    background-color: #0B0F19 !important;
+  html.dark .bg-\[\#F9FAFB\],
+  html.dark .bg-\[\#F3F4F6\] {
+    background-color: #0F172A !important;
+  }
+
+  html.dark .bg-\[\#FEF2F2\],
+  html.dark .from-\[\#FEF2F2\] {
+    background-color: rgba(220, 38, 38, 0.14) !important;
+    --tw-gradient-from: rgba(220, 38, 38, 0.14) !important;
+    --tw-gradient-to: #111827 !important;
+  }
+
+  html.dark .bg-gradient-to-b.from-white {
+    background-image: linear-gradient(to bottom, #0B0F19, rgba(220, 38, 38, 0.08), #0B0F19) !important;
   }
 
   html.dark .text-\[\#111827\] {
     color: #F9FAFB !important;
   }
 
-  html.dark .text-\[\#6B7280\] {
+  html.dark .text-\[\#6B7280\],
+  html.dark .text-\[\#4B5563\] {
     color: #9CA3AF !important;
   }
 
-  html.dark .border-\[\#E5E7EB\] {
+  html.dark .border-\[\#E5E7EB\],
+  html.dark .border-\[\#E5E7EB\]\/90,
+  html.dark .border-\[\#E5E7EB\]\/85,
+  html.dark .border-\[\#E5E7EB\]\/80,
+  html.dark .border-\[\#E5E7EB\]\/70 {
     border-color: #1F2937 !important;
   }
 
