@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, Eye, EyeOff, Lock, Mail } from 'lucide-react';
 import { Button, Card, Eyebrow, Heading, Input, Text } from '../../components/common';
 import { useAppContext } from '../../context/AppContext';
+import { isSupabaseConfigured } from '../../lib/supabaseClient';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -46,7 +47,14 @@ export function LoginPage() {
       await signIn({ email: email.trim(), password });
       navigate(redirectTo, { replace: true });
     } catch (err) {
-      setAuthError(err.message || 'Unable to sign in. Please check your credentials.');
+      const msg = err.message || 'Unable to sign in. Please check your credentials.';
+      if (isSupabaseConfigured && msg.toLowerCase().includes('invalid login credentials')) {
+        setAuthError(
+          'Invalid email or password. If you have not signed up yet, click "Create an account" below first.'
+        );
+      } else {
+        setAuthError(msg);
+      }
     } finally {
       setLoading(false);
     }
@@ -237,21 +245,23 @@ export function LoginPage() {
               </Link>
             </div>
 
-            <div className="rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] p-3.5 text-xs text-[#6B7280] space-y-1">
-              <p className="font-semibold text-[#111827]">
-                Demo Authentication (LocalStorage)
-              </p>
-              <p>
-                LocalStorage auth is for frontend demonstration only and is not secure for
-                production.
-              </p>
-              <p>
-                <strong>Super Admin:</strong> admin@lifedrop.org / Admin@123
-              </p>
-              <p>
-                <strong>Donor:</strong> aarav.sharma@example.com / Donor@123
-              </p>
-            </div>
+            {!isSupabaseConfigured && (
+              <div className="rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] p-3.5 text-xs text-[#6B7280] space-y-1">
+                <p className="font-semibold text-[#111827]">
+                  Demo Authentication (LocalStorage)
+                </p>
+                <p>
+                  LocalStorage auth is for frontend demonstration only and is not secure
+                  for production.
+                </p>
+                <p>
+                  <strong>Super Admin:</strong> admin@lifedrop.org / Admin@123
+                </p>
+                <p>
+                  <strong>Donor:</strong> aarav.sharma@example.com / Donor@123
+                </p>
+              </div>
+            )}
           </form>
         )}
       </Card>
