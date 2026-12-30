@@ -70,6 +70,16 @@ export function AppProvider({ children }) {
 
   const [user, setUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
+  const [theme, setTheme] = useState(() => readStorage('lifedrop_theme', 'light'));
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    writeStorage('lifedrop_theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
 
   // Sync collections to LocalStorage on change
   useEffect(() => {
@@ -365,6 +375,8 @@ export function AppProvider({ children }) {
     stats,
     user,
     authLoading,
+    theme,
+    toggleTheme,
     isAuthenticated,
     isAdmin,
     isSuperAdmin,

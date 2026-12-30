@@ -1,17 +1,18 @@
 import React from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Footer } from '../components/layout/Footer';
+import { MobileBottomNav } from '../components/layout/MobileBottomNav';
 import { Navbar } from '../components/layout/Navbar';
 
 /**
  * PublicLayout wraps all public-facing pages with the Navbar, Footer,
- * and a smooth page-transition animation on route changes.
+ * mobile bottom navigation, and smooth route transitions.
  */
 export function PublicLayout() {
   const location = useLocation();
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F9FAFB]">
+    <div className="flex min-h-screen flex-col bg-[#F9FAFB] pb-16 lg:pb-0">
       <Navbar />
       <main
         key={location.pathname}
@@ -20,6 +21,7 @@ export function PublicLayout() {
         <Outlet />
       </main>
       <Footer />
+      <MobileBottomNav />
     </div>
   );
 }

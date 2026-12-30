@@ -206,8 +206,51 @@ export function HomePage() {
         <InfiniteMarquee donors={donors} />
       </div>
 
-      {/* 2. Quick Donor Search Bar */}
+      {/* Quick Action Hub Cards */}
       <section className="mx-auto -mt-10 max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid gap-5 sm:grid-cols-2">
+          <Link to="/donors" className="group block">
+            <Card variant="interactive" className="flex items-center justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#DC2626] to-[#B91C1C] text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
+                  <Search className="h-6 w-6" />
+                </span>
+                <div>
+                  <Heading as="h2" size="h4">
+                    Find Blood Donor
+                  </Heading>
+                  <Text variant="muted" className="mt-0.5">
+                    Search by blood group, city &amp; live availability
+                  </Text>
+                </div>
+              </div>
+              <ArrowRight className="h-5 w-5 shrink-0 text-[#DC2626] transition-transform duration-200 group-hover:translate-x-1" />
+            </Card>
+          </Link>
+
+          <Link to="/become-donor" className="group block">
+            <Card variant="interactive" className="flex items-center justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#DC2626] to-[#B91C1C] text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
+                  <Droplet className="h-6 w-6" />
+                </span>
+                <div>
+                  <Heading as="h2" size="h4">
+                    Become a Donor
+                  </Heading>
+                  <Text variant="muted" className="mt-0.5">
+                    Publish your donor profile &amp; manage consent
+                  </Text>
+                </div>
+              </div>
+              <ArrowRight className="h-5 w-5 shrink-0 text-[#DC2626] transition-transform duration-200 group-hover:translate-x-1" />
+            </Card>
+          </Link>
+        </div>
+      </section>
+
+      {/* 2. Quick Donor Search Bar */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Card className="border-[#E5E7EB] bg-white shadow-[var(--shadow-card-hover)]">
           <form
             onSubmit={handleQuickSearch}
