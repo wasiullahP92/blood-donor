@@ -1,5 +1,20 @@
 import React from 'react';
-import { Calendar, CheckCircle2, Eye, MapPin, Phone } from 'lucide-react';
+import {
+  Calendar,
+  CheckCircle2,
+  Eye,
+  Flag,
+  Lock,
+  MapPin,
+  MessageCircle,
+  Phone,
+} from 'lucide-react';
+import { useAppContext } from '../../context/AppContext';
+import {
+  buildWhatsAppUrl,
+  evaluateSmartAvailability,
+  maskPhone,
+} from '../../utils/donorUtils';
 import { Badge, Button, Card, CardBody, CardFooter, CardHeader, Heading, Text } from '../common';
 
 function getInitials(name = '') {
@@ -12,12 +27,17 @@ function getInitials(name = '') {
 }
 
 /**
- * Reusable DonorCard displaying avatar, name, blood group badge, city,
- * availability status, View Profile button, and consent-gated View Contact button.
+ * Reusable DonorCard with smart 3-month availability, privacy-protected contact,
+ * one-tap Call + WhatsApp buttons, and Report option.
  */
-export function DonorCard({ donor, onViewProfile, onViewContact, onContact }) {
-  const handleContact = onViewContact || onContact;
-  const canViewContact = Boolean(donor.contact_consent && donor.phone);
+export function DonorCard({ donor, onViewProfile, onReport }) {
+  const { isAuthenticated } = useAppContext();
+  const { canDonate, availableAfterLabel } = evaluateSmartAvailability(donor);
+
+  // Privacy rule: reveal full phone only when donor gave consent OR viewer is signed in
+  const canRevealPhone = Boolean(donor.phone && (donor.contact_consent || isAuthenticated));
+
+  const whatsappText = `Assalam-o-Alaikum ${donor.full_name}, I found your ${donor.blood_group} profile on LifeDrop (${donor.city}). Are you available to donate blood?`;
 
   return (
     <Card variant="interactive" className="flex h-full flex-col justify-between">
@@ -47,27 +67,41 @@ export function DonorCard({ donor, onViewProfile, onViewContact, onContact }) {
                 {donor.verified && (
                   <CheckCircle2
                     className="h-4 w-4 shrink-0 text-[#DC2626]"
-                    title="Verified Donor"
+                    title="Admin Verified Donor"
                   />
                 )}
               </div>
               <Text variant="caption" className="mt-0.5 flex items-center gap-1 truncate">
                 <MapPin className="h-3.5 w-3.5 shrink-0 text-[#6B7280]" />
-                <span className="truncate">{donor.city}</span>
+                <span className="truncate">
+                  {donor.city}
+                  {donor.area_hospital ? ` • ${donor.area_hospital}` : ''}
+                </span>
               </Text>
             </div>
           </div>
 
-          <Badge variant="solid" className="shrink-0 font-bold shadow-xs">
+          <Badge variant="solid" className="shrink-0 px-3 py-1 text-sm font-extrabold shadow-xs">
             {donor.blood_group}
           </Badge>
         </CardHeader>
 
         <CardBody className="space-y-3 text-sm">
-          <div className="flex items-center justify-between">
-            <Badge variant={donor.availability ? 'success' : 'neutral'} dot>
-              {donor.availability ? 'Available' : 'Unavailable'}
-            </Badge>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            {canDonate ? (
+              <Badge variant="success" dot>
+                Available Now
+              </Badge>
+            ) : availableAfterLabel ? (
+              <Badge variant="warning" dot>
+                Available after {availableAfterLabel}
+              </Badge>
+            ) : (
+              <Badge variant="neutral" dot>
+                Unavailable
+              </Badge>
+            )}
+
             <Text variant="caption" className="font-medium">
               {donor.donations_count ?? 0}{' '}
               {(donor.donations_count ?? 0) === 1 ? 'donation' : 'donations'}
@@ -83,30 +117,61 @@ export function DonorCard({ donor, onViewProfile, onViewContact, onContact }) {
               {donor.last_donated || 'First-time donor'}
             </span>
           </div>
+
+          {!canRevealPhone && (
+            <div className="flex items-center gap-1.5 text-[11px] text-[#6B7280]">
+              <Lock className="h-3 w-3 shrink-0" />
+              <span>
+                {donor.phone
+                  ? `${maskPhone(donor.phone)} • Sign in to view contact`
+                  : 'Contact hidden by donor privacy'}
+              </span>
+            </div>
+          )}
         </CardBody>
       </div>
 
       <CardFooter className="flex-wrap gap-2">
-        <Button
-          size="sm"
-          variant="outline"
-          leftIcon={Eye}
-          onClick={() => onViewProfile?.(donor)}
-          className="flex-1"
-        >
-          View Profile
-        </Button>
-
-        {canViewContact && (
+        {canRevealPhone ? (
+          <>
+            <a href={`tel:${donor.phone}`} className="flex-1 min-w-[92px]">
+              <Button size="sm" variant="primary" fullWidth leftIcon={Phone}>
+                Call
+              </Button>
+            </a>
+            <a
+              href={buildWhatsAppUrl(donor.phone, whatsappText)}
+              target="_blank"
+              rel="noreferrer"
+              className="flex-1 min-w-[106px]"
+            >
+              <Button size="sm" variant="secondary" fullWidth leftIcon={MessageCircle}>
+                WhatsApp
+              </Button>
+            </a>
+          </>
+        ) : (
           <Button
             size="sm"
-            variant="primary"
-            leftIcon={Phone}
-            onClick={() => handleContact?.(donor)}
+            variant="outline"
+            leftIcon={Eye}
+            onClick={() => onViewProfile?.(donor)}
             className="flex-1"
           >
-            Contact
+            View Profile
           </Button>
+        )}
+
+        {onReport && (
+          <button
+            type="button"
+            onClick={() => onReport(donor)}
+            title="Report donor listing"
+            aria-label={`Report ${donor.full_name}`}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E5E7EB] text-[#6B7280] hover:border-[#DC2626]/40 hover:text-[#DC2626] cursor-pointer"
+          >
+            <Flag className="h-3.5 w-3.5" />
+          </button>
         )}
       </CardFooter>
     </Card>

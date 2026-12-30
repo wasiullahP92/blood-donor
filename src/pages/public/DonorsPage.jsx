@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   CheckCircle2,
   ChevronLeft,
@@ -7,7 +7,9 @@ import {
   Droplet,
   Lock,
   MapPin,
+  MessageCircle,
   Phone,
+  Plus,
   RotateCcw,
   Search,
   UserCheck,
@@ -23,66 +25,83 @@ import {
   Select,
   Text,
 } from '../../components/common';
+import { BloodCompatibilityHelper } from '../../components/common/BloodCompatibilityHelper';
 import { DonorCard } from '../../components/donor/DonorCard';
 import { useAppContext } from '../../context/AppContext';
 import { BLOOD_GROUPS } from '../../data/mockDonors';
-import { fetchDonors } from '../../services/donorService';
+import { submitSafetyReport } from '../../services/requestService';
+import {
+  BLOOD_COMPATIBILITY,
+  buildWhatsAppUrl,
+  evaluateSmartAvailability,
+  maskPhone,
+  NEARBY_CITIES,
+} from '../../utils/donorUtils';
 
 const PAGE_SIZE = 6;
 
 export function DonorsPage() {
-  const { donors: contextDonors } = useAppContext();
+  const { donors, donorsLoading, isAuthenticated } = useAppContext();
   const [searchParams, setSearchParams] = useSearchParams();
-
-  const [donorList, setDonorList] = useState([]);
-  const [loading, setLoading] = useState(true);
 
   const [nameQuery, setNameQuery] = useState(searchParams.get('q') || '');
   const [bloodGroup, setBloodGroup] = useState(searchParams.get('group') || '');
+  const [compatiblePatient, setCompatiblePatient] = useState(
+    searchParams.get('compatible') || ''
+  );
   const [city, setCity] = useState(searchParams.get('city') || '');
   const [availability, setAvailability] = useState(
     searchParams.get('availability') || 'all'
   );
-  const [sortBy, setSortBy] = useState('newest');
+  const [sortBy, setSortBy] = useState('available');
 
   const [currentPage, setCurrentPage] = useState(1);
   const [profileModalDonor, setProfileModalDonor] = useState(null);
-  const [contactModalDonor, setContactModalDonor] = useState(null);
+  const [toast, setToast] = useState('');
 
+  // Sync URL query params when navigated from homepage or compatibility helper
   useEffect(() => {
-    let active = true;
-    setLoading(true);
+    const g = searchParams.get('group') || '';
+    const c = searchParams.get('city') || '';
+    const comp = searchParams.get('compatible') || '';
+    const avail = searchParams.get('availability') || 'all';
+    if (g) setBloodGroup(g);
+    if (c) setCity(c);
+    if (comp) setCompatiblePatient(comp);
+    if (searchParams.has('availability')) setAvailability(avail);
+  }, [searchParams]);
 
-    fetchDonors(contextDonors)
-      .then((data) => {
-        if (active) setDonorList(data);
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-
-    return () => {
-      active = false;
-    };
-  }, [contextDonors]);
-
+  // Populate city dropdown from real donor records
   const cityOptions = useMemo(
-    () => Array.from(new Set(donorList.map((d) => d.city))).sort(),
-    [donorList]
+    () => Array.from(new Set(donors.map((d) => d.city?.trim()).filter(Boolean))).sort(),
+    [donors]
   );
 
   const filteredDonors = useMemo(() => {
     const normalizedQuery = nameQuery.trim().toLowerCase();
+    const compatibleList = compatiblePatient
+      ? BLOOD_COMPATIBILITY[compatiblePatient] || [compatiblePatient]
+      : null;
 
-    const matched = donorList.filter((donor) => {
+    const matched = donors.filter((donor) => {
       const matchesName =
-        !normalizedQuery || donor.full_name.toLowerCase().includes(normalizedQuery);
-      const matchesGroup = !bloodGroup || donor.blood_group === bloodGroup;
-      const matchesCity = !city || donor.city === city;
+        !normalizedQuery ||
+        donor.full_name?.toLowerCase().includes(normalizedQuery) ||
+        donor.city?.toLowerCase().includes(normalizedQuery) ||
+        donor.area_hospital?.toLowerCase().includes(normalizedQuery);
+
+      const matchesGroup = compatibleList
+        ? compatibleList.includes(donor.blood_group)
+        : !bloodGroup || donor.blood_group === bloodGroup;
+
+      const matchesCity =
+        !city || donor.city?.toLowerCase() === city.toLowerCase();
+
+      const { canDonate } = evaluateSmartAvailability(donor);
       const matchesAvailability =
         availability === 'all' ||
-        (availability === 'available' && donor.availability) ||
-        (availability === 'unavailable' && !donor.availability);
+        (availability === 'available' && canDonate) ||
+        (availability === 'unavailable' && !canDonate);
 
       return matchesName && matchesGroup && matchesCity && matchesAvailability;
     });
@@ -93,15 +112,17 @@ export function DonorsPage() {
         return (b.donations_count ?? 0) - (a.donations_count ?? 0);
       }
       if (sortBy === 'available') {
-        return Number(b.availability) - Number(a.availability);
+        const aAvail = Number(evaluateSmartAvailability(a).canDonate);
+        const bAvail = Number(evaluateSmartAvailability(b).canDonate);
+        if (bAvail !== aAvail) return bAvail - aAvail;
       }
       return new Date(b.created_at || 0) - new Date(a.created_at || 0);
     });
-  }, [donorList, nameQuery, bloodGroup, city, availability, sortBy]);
+  }, [donors, nameQuery, bloodGroup, compatiblePatient, city, availability, sortBy]);
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [nameQuery, bloodGroup, city, availability, sortBy]);
+  }, [nameQuery, bloodGroup, compatiblePatient, city, availability, sortBy]);
 
   const totalResults = filteredDonors.length;
   const totalPages = Math.max(1, Math.ceil(totalResults / PAGE_SIZE));
@@ -112,41 +133,80 @@ export function DonorsPage() {
   const hasActiveFilters =
     Boolean(nameQuery.trim()) ||
     Boolean(bloodGroup) ||
+    Boolean(compatiblePatient) ||
     Boolean(city) ||
     availability !== 'all' ||
-    sortBy !== 'newest';
+    sortBy !== 'available';
 
   const clearAllFilters = () => {
     setNameQuery('');
     setBloodGroup('');
+    setCompatiblePatient('');
     setCity('');
     setAvailability('all');
-    setSortBy('newest');
+    setSortBy('available');
     if (searchParams.toString()) {
       setSearchParams({});
     }
   };
 
+  const nearbySuggestions = useMemo(() => {
+    if (!city) return ['Peshawar', 'Islamabad', 'Lahore'];
+    return NEARBY_CITIES[city] || ['Peshawar', 'Rawalpindi', 'Islamabad'];
+  }, [city]);
+
+  const handleReportDonor = async (donor) => {
+    await submitSafetyReport({
+      target_type: 'donor',
+      target_id: donor.id,
+      reason: 'Reported from donor directory',
+    });
+    setToast(`Thank you. "${donor.full_name}" has been flagged for admin review.`);
+  };
+
   return (
     <div className="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
-      <div className="space-y-2">
-        <Eyebrow icon={Droplet}>Donor Directory</Eyebrow>
-        <Heading as="h1" size="h2">
-          Find Blood Donors
-        </Heading>
-        <Text variant="muted" className="max-w-2xl">
-          Search registered donors by name, blood group, city, and current availability.
-          Contact details are shown only when a donor has given consent.
-        </Text>
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="space-y-2">
+          <Eyebrow icon={Droplet}>Donor Directory</Eyebrow>
+          <Heading as="h1" size="h2">
+            Find Blood Donors
+          </Heading>
+          <Text variant="muted" className="max-w-2xl">
+            Search registered donors by name, city, hospital/area, blood group, and
+            availability. Phone numbers are protected by donor consent.
+          </Text>
+        </div>
+
+        <Link to="/requests">
+          <Button variant="secondary" size="sm" leftIcon={Plus}>
+            Post Urgent Request
+          </Button>
+        </Link>
       </div>
+
+      {toast && (
+        <div
+          role="status"
+          className="flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800"
+        >
+          <span className="flex items-center gap-2">
+            <CheckCircle2 className="h-4 w-4 shrink-0" />
+            {toast}
+          </span>
+          <button type="button" onClick={() => setToast('')} className="cursor-pointer">
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+      )}
 
       {/* Filter Bar */}
       <Card>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-3">
             <Input
-              label="Search by Donor Name"
-              placeholder="e.g. Aarav Sharma..."
+              label="Search Name, City or Hospital"
+              placeholder="e.g. Hamza, LRH, Peshawar..."
               leftIcon={Search}
               value={nameQuery}
               onChange={(e) => setNameQuery(e.target.value)}
@@ -159,7 +219,10 @@ export function DonorsPage() {
               placeholder="All Groups"
               options={BLOOD_GROUPS}
               value={bloodGroup}
-              onChange={(e) => setBloodGroup(e.target.value)}
+              onChange={(e) => {
+                setCompatiblePatient('');
+                setBloodGroup(e.target.value);
+              }}
             />
           </div>
 
@@ -180,8 +243,8 @@ export function DonorsPage() {
               placeholder=""
               options={[
                 { value: 'all', label: 'All Statuses' },
-                { value: 'available', label: 'Available Only' },
-                { value: 'unavailable', label: 'Unavailable Only' },
+                { value: 'available', label: 'Available Now' },
+                { value: 'unavailable', label: 'Unavailable' },
               ]}
               leftIcon={UserCheck}
               value={availability}
@@ -194,8 +257,8 @@ export function DonorsPage() {
               label="Sort By"
               placeholder=""
               options={[
-                { value: 'newest', label: 'Newest First' },
                 { value: 'available', label: 'Available First' },
+                { value: 'newest', label: 'Newest First' },
                 { value: 'name', label: 'Name (A–Z)' },
                 { value: 'donations', label: 'Most Donations' },
               ]}
@@ -206,16 +269,19 @@ export function DonorsPage() {
         </div>
 
         <div className="mt-4 space-y-3 border-t border-[#E5E7EB]/70 pt-4">
-          {/* Mobile-friendly quick blood group chips */}
+          {/* 8 Blood Group Chips */}
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold text-[#6B7280] mr-1">
-              Quick Group:
+            <span className="mr-1 text-xs font-semibold text-[#6B7280]">
+              Blood Group:
             </span>
             <button
               type="button"
-              onClick={() => setBloodGroup('')}
+              onClick={() => {
+                setBloodGroup('');
+                setCompatiblePatient('');
+              }}
               className={`min-h-9 rounded-lg px-3 text-xs font-semibold transition-colors cursor-pointer ${
-                !bloodGroup
+                !bloodGroup && !compatiblePatient
                   ? 'bg-[#DC2626] text-white'
                   : 'border border-[#E5E7EB] bg-[#F9FAFB] text-[#111827] hover:border-[#DC2626]/40'
               }`}
@@ -226,11 +292,12 @@ export function DonorsPage() {
               <button
                 key={group}
                 type="button"
-                onClick={() =>
-                  setBloodGroup((prev) => (prev === group ? '' : group))
-                }
+                onClick={() => {
+                  setCompatiblePatient('');
+                  setBloodGroup((prev) => (prev === group ? '' : group));
+                }}
                 className={`min-h-9 min-w-10 rounded-lg px-3 text-xs font-bold transition-colors cursor-pointer ${
-                  bloodGroup === group
+                  bloodGroup === group && !compatiblePatient
                     ? 'bg-[#DC2626] text-white shadow-xs'
                     : 'border border-[#E5E7EB] bg-[#F9FAFB] text-[#111827] hover:border-[#DC2626]/40 hover:bg-[#FEF2F2] hover:text-[#DC2626]'
                 }`}
@@ -238,12 +305,45 @@ export function DonorsPage() {
                 {group}
               </button>
             ))}
+
+            <button
+              type="button"
+              onClick={() =>
+                setAvailability((prev) =>
+                  prev === 'available' ? 'all' : 'available'
+                )
+              }
+              className={`ml-auto min-h-9 rounded-lg border px-3 text-xs font-semibold transition-colors cursor-pointer ${
+                availability === 'available'
+                  ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
+                  : 'border-[#E5E7EB] bg-[#F9FAFB] text-[#111827] hover:border-emerald-300'
+              }`}
+            >
+              ● Available Now Only
+            </button>
           </div>
+
+          {compatiblePatient && (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#FEF2F2] px-3.5 py-2 text-xs text-[#DC2626]">
+              <span>
+                Showing donors compatible with patient{' '}
+                <strong>{compatiblePatient}</strong> (
+                {(BLOOD_COMPATIBILITY[compatiblePatient] || []).join(', ')})
+              </span>
+              <button
+                type="button"
+                onClick={() => setCompatiblePatient('')}
+                className="font-bold underline cursor-pointer"
+              >
+                Clear compatibility filter
+              </button>
+            </div>
+          )}
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
             <div className="flex flex-wrap items-center gap-2">
               <Text variant="caption" className="font-medium text-[#111827]">
-                {loading
+                {donorsLoading
                   ? 'Loading donor directory...'
                   : totalResults === 0
                     ? '0 donors found'
@@ -252,9 +352,7 @@ export function DonorsPage() {
                         totalResults
                       )} of ${totalResults} ${totalResults === 1 ? 'donor' : 'donors'}`}
               </Text>
-              {hasActiveFilters && (
-                <Badge variant="primary">Filtered</Badge>
-              )}
+              {hasActiveFilters && <Badge variant="primary">Filtered</Badge>}
             </div>
 
             {hasActiveFilters && (
@@ -271,7 +369,7 @@ export function DonorsPage() {
         </div>
       </Card>
 
-      {loading ? (
+      {donorsLoading ? (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: PAGE_SIZE }).map((_, idx) => (
             <Card key={idx} className="space-y-4 animate-pulse">
@@ -301,7 +399,7 @@ export function DonorsPage() {
                 key={donor.id}
                 donor={donor}
                 onViewProfile={(d) => setProfileModalDonor(d)}
-                onViewContact={(d) => setContactModalDonor(d)}
+                onReport={handleReportDonor}
               />
             ))}
           </div>
@@ -355,29 +453,62 @@ export function DonorsPage() {
           )}
         </>
       ) : (
-        <Card className="py-14 text-center">
-          <Search className="mx-auto mb-3 h-9 w-9 text-[#6B7280]" />
-          <Heading as="h3" size="h4">
-            No matching donors found
-          </Heading>
-          <Text variant="muted" className="mx-auto mt-1 max-w-md">
-            No registered donors match your current filter combination. Try adjusting your
-            blood group, city, or availability filter.
-          </Text>
-          {hasActiveFilters && (
-            <div className="mt-5">
-              <Button variant="secondary" leftIcon={RotateCcw} onClick={clearAllFilters}>
-                Clear All Filters
+        <Card className="space-y-5 py-14 text-center">
+          <Search className="mx-auto h-9 w-9 text-[#6B7280]" />
+          <div className="space-y-1.5">
+            <Heading as="h3" size="h4">
+              No {bloodGroup || compatiblePatient || ''} donors{' '}
+              {city ? `in ${city}` : 'matching your filters'}
+            </Heading>
+            <Text variant="muted" className="mx-auto max-w-md">
+              Try nearby cities below or post an urgent blood request so matching donors
+              can reach you.
+            </Text>
+          </div>
+
+          <div className="flex flex-wrap justify-center gap-2">
+            {nearbySuggestions.map((nearby) => (
+              <Button
+                key={nearby}
+                size="sm"
+                variant="outline"
+                onClick={() => setCity(nearby)}
+              >
+                Try {nearby}
               </Button>
-            </div>
-          )}
+            ))}
+            <Link to="/requests">
+              <Button size="sm" leftIcon={Plus}>
+                Post a Blood Request
+              </Button>
+            </Link>
+            {hasActiveFilters && (
+              <Button
+                size="sm"
+                variant="ghost"
+                leftIcon={RotateCcw}
+                onClick={clearAllFilters}
+              >
+                Reset Filters
+              </Button>
+            )}
+          </div>
         </Card>
       )}
+
+      {/* Interactive Blood Compatibility Helper */}
+      <BloodCompatibilityHelper
+        onFilterGroup={(patientGroup) => {
+          setBloodGroup('');
+          setCompatiblePatient(patientGroup);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+      />
 
       {/* View Profile Modal */}
       {profileModalDonor && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/40 p-4 backdrop-blur-xs animate-[var(--animate-fade-in)]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/45 p-4 backdrop-blur-xs animate-[var(--animate-fade-in)]"
           role="dialog"
           aria-modal="true"
           aria-labelledby="donor-profile-title"
@@ -400,6 +531,9 @@ export function DonorsPage() {
                   <Text variant="caption" className="flex items-center gap-1">
                     <MapPin className="h-3.5 w-3.5" />
                     {profileModalDonor.city}
+                    {profileModalDonor.area_hospital
+                      ? ` • ${profileModalDonor.area_hospital}`
+                      : ''}
                   </Text>
                 </div>
               </div>
@@ -421,8 +555,21 @@ export function DonorsPage() {
             <div className="space-y-2 rounded-xl bg-[#F9FAFB] p-4 text-sm">
               <div className="flex items-center justify-between">
                 <span className="text-[#6B7280]">Status</span>
-                <Badge variant={profileModalDonor.availability ? 'success' : 'neutral'} dot>
-                  {profileModalDonor.availability ? 'Available' : 'Unavailable'}
+                <Badge
+                  variant={
+                    evaluateSmartAvailability(profileModalDonor).canDonate
+                      ? 'success'
+                      : 'neutral'
+                  }
+                  dot
+                >
+                  {evaluateSmartAvailability(profileModalDonor).canDonate
+                    ? 'Available Now'
+                    : evaluateSmartAvailability(profileModalDonor).availableAfterLabel
+                      ? `Available after ${
+                          evaluateSmartAvailability(profileModalDonor).availableAfterLabel
+                        }`
+                      : 'Unavailable'}
                 </Badge>
               </div>
               <div className="flex items-center justify-between">
@@ -439,90 +586,39 @@ export function DonorsPage() {
               </div>
             </div>
 
-            {!profileModalDonor.contact_consent && (
+            {profileModalDonor.phone &&
+            (profileModalDonor.contact_consent || isAuthenticated) ? (
+              <div className="flex flex-wrap justify-end gap-2">
+                <a href={`tel:${profileModalDonor.phone}`}>
+                  <Button size="sm" leftIcon={Phone}>
+                    Call
+                  </Button>
+                </a>
+                <a
+                  href={buildWhatsAppUrl(
+                    profileModalDonor.phone,
+                    `Assalam-o-Alaikum ${profileModalDonor.full_name}, I found your ${profileModalDonor.blood_group} profile on LifeDrop.`
+                  )}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <Button size="sm" variant="secondary" leftIcon={MessageCircle}>
+                    WhatsApp
+                  </Button>
+                </a>
+              </div>
+            ) : (
               <div className="flex items-start gap-2.5 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] p-3 text-xs text-[#6B7280]">
                 <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[#6B7280]" />
                 <span>
-                  This donor has chosen not to share direct contact details publicly.
+                  {profileModalDonor.phone
+                    ? `Contact is masked (${maskPhone(
+                        profileModalDonor.phone
+                      )}). Sign in to view full contact details.`
+                    : 'This donor has chosen not to share direct contact details publicly.'}
                 </span>
               </div>
             )}
-
-            <div className="flex justify-end gap-2">
-              <Button variant="outline" onClick={() => setProfileModalDonor(null)}>
-                Close
-              </Button>
-              {profileModalDonor.contact_consent && profileModalDonor.phone && (
-                <Button
-                  leftIcon={Phone}
-                  onClick={() => {
-                    const donor = profileModalDonor;
-                    setProfileModalDonor(null);
-                    setContactModalDonor(donor);
-                  }}
-                >
-                  View Contact
-                </Button>
-              )}
-            </div>
-          </Card>
-        </div>
-      )}
-
-      {/* Consent-Gated View Contact Modal */}
-      {contactModalDonor && contactModalDonor.contact_consent && contactModalDonor.phone && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#111827]/40 p-4 backdrop-blur-xs animate-[var(--animate-fade-in)]"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="donor-contact-title"
-        >
-          <Card className="w-full max-w-md space-y-4">
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#FEF2F2] font-[var(--font-display)] text-sm font-extrabold text-[#DC2626]">
-                  {contactModalDonor.blood_group}
-                </span>
-                <div>
-                  <Heading as="h3" size="h4" id="donor-contact-title">
-                    {contactModalDonor.full_name}
-                  </Heading>
-                  <Text variant="caption">{contactModalDonor.city}</Text>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setContactModalDonor(null)}
-                className="rounded-lg p-1.5 text-[#6B7280] hover:bg-[#F3F4F6] hover:text-[#111827] cursor-pointer"
-                aria-label="Close contact modal"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <div className="rounded-xl bg-[#F9FAFB] p-4 space-y-2">
-              <div className="flex items-center justify-between text-sm">
-                <span className="text-[#6B7280]">Phone Number</span>
-                <span className="font-semibold text-[#111827]">
-                  {contactModalDonor.phone}
-                </span>
-              </div>
-              <div className="flex items-center justify-between text-sm">
-                <span className="text-[#6B7280]">Consent Status</span>
-                <Badge variant="success" dot>
-                  Shared with Consent
-                </Badge>
-              </div>
-            </div>
-
-            <div className="flex justify-end gap-2">
-              <Button variant="outline" onClick={() => setContactModalDonor(null)}>
-                Close
-              </Button>
-              <a href={`tel:${contactModalDonor.phone}`}>
-                <Button leftIcon={Phone}>Call Donor</Button>
-              </a>
-            </div>
           </Card>
         </div>
       )}

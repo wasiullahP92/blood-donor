@@ -3,6 +3,7 @@ import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
   ChevronDown,
   Droplet,
+  Languages,
   LogIn,
   LogOut,
   Menu,
@@ -14,14 +15,8 @@ import {
   X,
 } from 'lucide-react';
 import { useAppContext } from '../../context/AppContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { Button } from '../common';
-
-const navLinks = [
-  { to: '/', label: 'Home', end: true },
-  { to: '/donors', label: 'Find Donors' },
-  { to: '/become-donor', label: 'Become a Donor' },
-  { to: '/about', label: 'About Us' },
-];
 
 function getInitials(name = '') {
   return name
@@ -34,7 +29,16 @@ function getInitials(name = '') {
 
 export function Navbar() {
   const { user, isAuthenticated, logout, theme, toggleTheme } = useAppContext();
+  const { lang, toggleLanguage, t } = useLanguage();
   const navigate = useNavigate();
+
+  const navLinks = [
+    { to: '/', label: t('navHome'), end: true },
+    { to: '/donors', label: t('navFindDonors') },
+    { to: '/requests', label: t('navRequests') },
+    { to: '/become-donor', label: t('navBecomeDonor') },
+    { to: '/about', label: t('navAbout') },
+  ];
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
@@ -111,7 +115,18 @@ export function Navbar() {
         </nav>
 
         {/* Desktop Account / Auth Actions */}
-        <div className="hidden items-center gap-2.5 lg:flex">
+        <div className="hidden items-center gap-2 lg:flex">
+          <button
+            type="button"
+            onClick={toggleLanguage}
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#E5E7EB] bg-white px-2.5 text-xs font-bold text-[#111827] hover:bg-[#F3F4F6] cursor-pointer"
+            aria-label="Toggle language"
+            title="Switch English / Urdu"
+          >
+            <Languages className="h-3.5 w-3.5 text-[#DC2626]" />
+            <span>{lang === 'en' ? 'اردو' : 'EN'}</span>
+          </button>
+
           <button
             type="button"
             onClick={toggleTheme}
@@ -213,8 +228,17 @@ export function Navbar() {
           )}
         </div>
 
-        {/* Mobile Actions: Theme Toggle + Menu Button */}
-        <div className="flex items-center gap-2 lg:hidden">
+        {/* Mobile Actions: Language + Theme Toggle + Menu Button */}
+        <div className="flex items-center gap-1.5 lg:hidden">
+          <button
+            type="button"
+            onClick={toggleLanguage}
+            className="inline-flex h-10 items-center rounded-xl border border-[#E5E7EB] px-2.5 text-xs font-bold text-[#111827] hover:bg-[#F3F4F6] cursor-pointer"
+            aria-label="Toggle language"
+          >
+            {lang === 'en' ? 'اردو' : 'EN'}
+          </button>
+
           <button
             type="button"
             onClick={toggleTheme}

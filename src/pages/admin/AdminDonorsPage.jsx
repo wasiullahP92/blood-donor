@@ -196,6 +196,24 @@ export function AdminDonorsPage() {
     }
   };
 
+  const handleToggleVerification = async (donor) => {
+    setActionLoading(true);
+    setErrorMessage('');
+    setSuccessMessage('');
+    try {
+      const nextVerified = !donor.verified;
+      await updateDonorProfile(donor.id, { verified: nextVerified });
+      updateDonor(donor.id, { verified: nextVerified });
+      setSuccessMessage(
+        `${donor.full_name} is now ${nextVerified ? 'Verified (Approved)' : 'Unverified'}.`
+      );
+    } catch (err) {
+      setErrorMessage(err.message || 'Failed to update verification status.');
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
   const handleConfirmDelete = async () => {
     if (!deleteTarget) return;
     setActionLoading(true);
@@ -427,6 +445,20 @@ export function AdminDonorsPage() {
                           className="rounded-lg p-1.5 text-[#6B7280] hover:bg-[#FEF2F2] hover:text-[#DC2626] cursor-pointer"
                         >
                           <RefreshCw className="h-4 w-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleToggleVerification(donor)}
+                          disabled={actionLoading}
+                          title={donor.verified ? 'Unverify Donor' : 'Approve / Verify Donor'}
+                          aria-label={`Verify ${donor.full_name}`}
+                          className={`rounded-lg p-1.5 cursor-pointer ${
+                            donor.verified
+                              ? 'text-emerald-600 hover:bg-emerald-50'
+                              : 'text-[#6B7280] hover:bg-[#FEF2F2] hover:text-[#DC2626]'
+                          }`}
+                        >
+                          <CheckCircle2 className="h-4 w-4" />
                         </button>
                         <button
                           type="button"

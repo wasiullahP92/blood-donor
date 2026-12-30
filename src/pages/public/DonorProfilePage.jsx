@@ -32,6 +32,7 @@ import {
 import { useAppContext } from '../../context/AppContext';
 import { BLOOD_GROUPS } from '../../data/mockDonors';
 import { updateDonorProfile } from '../../services/donorService';
+import { evaluateSmartAvailability, PAKISTANI_CITIES } from '../../utils/donorUtils';
 
 function getInitials(name = '') {
   return name
@@ -54,8 +55,10 @@ export function DonorProfilePage() {
     full_name: '',
     blood_group: '',
     city: '',
+    area_hospital: '',
     phone: '',
     email: '',
+    last_donated: '',
     availability: true,
     profile_image: '',
     bio: '',
@@ -68,8 +71,12 @@ export function DonorProfilePage() {
         full_name: currentDonor.full_name || '',
         blood_group: currentDonor.blood_group || '',
         city: currentDonor.city || '',
+        area_hospital: currentDonor.area_hospital || '',
         phone: currentDonor.phone || '',
         email: currentDonor.email || '',
+        last_donated: /^\d{4}-\d{2}-\d{2}/.test(currentDonor.last_donated || '')
+          ? currentDonor.last_donated.slice(0, 10)
+          : '',
         availability: Boolean(currentDonor.availability),
         profile_image: currentDonor.profile_image || '',
         bio: currentDonor.bio || '',
@@ -163,8 +170,10 @@ export function DonorProfilePage() {
         full_name: form.full_name.trim(),
         blood_group: form.blood_group,
         city: form.city.trim(),
+        area_hospital: form.area_hospital.trim(),
         phone: form.phone.trim(),
         email: form.email.trim(),
+        last_donated: form.last_donated || 'First-time donor',
         availability: form.availability,
         profile_image: form.profile_image,
         bio: form.bio.trim(),
@@ -356,13 +365,29 @@ export function DonorProfilePage() {
                 error={errors.blood_group}
                 required
               />
-              <Input
+              <Select
                 label="City"
+                options={PAKISTANI_CITIES}
                 leftIcon={MapPin}
                 value={form.city}
                 onChange={(e) => setForm((p) => ({ ...p, city: e.target.value }))}
                 error={errors.city}
                 required
+              />
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Input
+                label="Area / Nearby Hospital"
+                placeholder="e.g. Lady Reading Hospital"
+                value={form.area_hospital}
+                onChange={(e) => setForm((p) => ({ ...p, area_hospital: e.target.value }))}
+              />
+              <Input
+                label="Last Donated Date"
+                type="date"
+                value={form.last_donated}
+                onChange={(e) => setForm((p) => ({ ...p, last_donated: e.target.value }))}
               />
             </div>
 
@@ -465,8 +490,23 @@ export function DonorProfilePage() {
                 <Badge variant="solid" className="px-3 py-1 text-sm font-bold">
                   {currentDonor.blood_group}
                 </Badge>
-                <Badge variant={currentDonor.availability ? 'success' : 'neutral'} dot>
-                  {currentDonor.availability ? 'Available' : 'Unavailable'}
+                <Badge
+                  variant={
+                    evaluateSmartAvailability(currentDonor).canDonate
+                      ? 'success'
+                      : evaluateSmartAvailability(currentDonor).availableAfterLabel
+                        ? 'warning'
+                        : 'neutral'
+                  }
+                  dot
+                >
+                  {evaluateSmartAvailability(currentDonor).canDonate
+                    ? 'Available'
+                    : evaluateSmartAvailability(currentDonor).availableAfterLabel
+                      ? `Available after ${
+                          evaluateSmartAvailability(currentDonor).availableAfterLabel
+                        }`
+                      : 'Unavailable'}
                 </Badge>
               </div>
             </div>

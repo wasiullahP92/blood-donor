@@ -32,7 +32,8 @@ import { BLOOD_GROUPS } from '../../data/mockDonors';
 const AVAILABILITY_COLORS = ['#DC2626', '#E5E7EB'];
 
 export function AdminDashboardPage() {
-  const { donors, activityLogs, userProfiles, stats } = useAppContext();
+  const { donors, requests, setRequestStatus, activityLogs, userProfiles, stats } =
+    useAppContext();
 
   const unavailableDonors = Math.max(0, stats.totalDonors - stats.availableDonors);
 
@@ -388,33 +389,48 @@ export function AdminDashboardPage() {
         <Card className="lg:col-span-3">
           <div className="mb-4 flex items-center justify-between">
             <Heading as="h2" size="h4">
-              Latest Donors
+              Urgent Requests
             </Heading>
-            <Badge variant="neutral">{latestDonors.length}</Badge>
+            <Badge variant="solid">{stats.openRequests} Open</Badge>
           </div>
 
           <div className="space-y-3">
-            {latestDonors.map((donor) => (
+            {requests.slice(0, 4).map((req) => (
               <div
-                key={donor.id}
-                className="flex items-center justify-between rounded-xl bg-[#F9FAFB] p-3"
+                key={req.id}
+                className="space-y-2 rounded-xl bg-[#F9FAFB] p-3 border border-[#E5E7EB]/60"
               >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FEF2F2] text-xs font-bold text-[#DC2626]">
-                    {donor.blood_group}
+                <div className="flex items-center justify-between gap-2">
+                  <span className="truncate text-sm font-semibold text-[#111827]">
+                    {req.patient_name}
                   </span>
-                  <div className="min-w-0">
-                    <p className="flex items-center gap-1 truncate text-sm font-semibold text-[#111827]">
-                      <span className="truncate">{donor.full_name}</span>
-                      {donor.verified && (
-                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#DC2626]" />
-                      )}
-                    </p>
-                    <p className="truncate text-xs text-[#6B7280]">{donor.city}</p>
-                  </div>
+                  <Badge variant="primary">{req.blood_group}</Badge>
+                </div>
+                <p className="truncate text-xs text-[#6B7280]">
+                  {req.hospital}, {req.city}
+                </p>
+                <div className="flex items-center justify-between">
+                  <Badge variant={req.status === 'Open' ? 'warning' : 'success'} dot>
+                    {req.status}
+                  </Badge>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setRequestStatus(
+                        req.id,
+                        req.status === 'Open' ? 'Fulfilled' : 'Open'
+                      )
+                    }
+                    className="text-xs font-semibold text-[#DC2626] hover:underline cursor-pointer"
+                  >
+                    {req.status === 'Open' ? 'Mark Fulfilled' : 'Reopen'}
+                  </button>
                 </div>
               </div>
             ))}
+            {requests.length === 0 && (
+              <Text variant="caption">No urgent blood requests yet.</Text>
+            )}
           </div>
         </Card>
       </div>

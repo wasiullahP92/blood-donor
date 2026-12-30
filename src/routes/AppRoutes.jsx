@@ -17,7 +17,10 @@ import { DonorProfilePage } from '../pages/public/DonorProfilePage';
 import { DonorsPage } from '../pages/public/DonorsPage';
 import { HomePage } from '../pages/public/HomePage';
 import { LoginPage } from '../pages/public/LoginPage';
+import { PrivacyPage } from '../pages/public/PrivacyPage';
 import { RegisterPage } from '../pages/public/RegisterPage';
+import { TermsPage } from '../pages/public/TermsPage';
+import { UrgentRequestsPage } from '../pages/public/UrgentRequestsPage';
 import { ProtectedRoute, ProtectedUserRoute } from './ProtectedRoute';
 
 export function AppRoutes() {
@@ -27,8 +30,11 @@ export function AppRoutes() {
       <Route element={<PublicLayout />}>
         <Route path="/" element={<HomePage />} />
         <Route path="/donors" element={<DonorsPage />} />
+        <Route path="/requests" element={<UrgentRequestsPage />} />
         <Route path="/become-donor" element={<BecomeDonorPage />} />
         <Route path="/about" element={<AboutPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/terms" element={<TermsPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
 

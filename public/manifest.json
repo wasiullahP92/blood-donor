@@ -1,0 +1,17 @@
+{
+  "name": "LifeDrop — Blood Donor Availability Directory",
+  "short_name": "LifeDrop",
+  "description": "Every Drop Counts. Connect with verified voluntary blood donors in Pakistan.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F9FAFB",
+  "theme_color": "#DC2626",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

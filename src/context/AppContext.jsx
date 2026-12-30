@@ -11,6 +11,13 @@ import {
 } from '../services/authService';
 import { fetchCities, INITIAL_CITIES } from '../services/cityService';
 import { fetchDonors } from '../services/donorService';
+import {
+  createBloodRequest,
+  fetchBloodRequests,
+  INITIAL_BLOOD_REQUESTS,
+  updateBloodRequestStatus,
+} from '../services/requestService';
+import { evaluateSmartAvailability } from '../utils/donorUtils';
 import { readStorage, writeStorage } from '../utils/storage';
 
 const AppContext = createContext(null);
@@ -18,54 +25,27 @@ const AppContext = createContext(null);
 const DONORS_KEY = 'lifedrop_donors';
 const USERS_KEY = 'lifedrop_users';
 const CITIES_KEY = 'lifedrop_cities';
+const REQUESTS_KEY = 'lifedrop_requests';
 const LOGS_KEY = 'lifedrop_activity_logs';
 
-const INITIAL_ACTIVITY_LOGS = [
-  {
-    id: 'log-1',
-    admin_id: 'adm-01',
-    action: 'donor_created',
-    description: 'Created donor record for Lucas Morales (O+)',
-    created_at: '2026-12-23T09:15:00.000Z',
-  },
-  {
-    id: 'log-2',
-    admin_id: 'adm-02',
-    action: 'availability_changed',
-    description: 'Changed Daniel Brooks (B+) availability to Unavailable',
-    created_at: '2026-12-23T11:40:00.000Z',
-  },
-  {
-    id: 'log-3',
-    admin_id: 'adm-01',
-    action: 'donor_updated',
-    description: 'Updated profile details for Maya Patel (A-)',
-    created_at: '2026-12-22T16:20:00.000Z',
-  },
-  {
-    id: 'log-4',
-    admin_id: 'adm-01',
-    action: 'admin_login',
-    description: 'Signed in to LifeDrop Admin Console',
-    created_at: '2026-12-22T08:55:00.000Z',
-  },
-  {
-    id: 'log-5',
-    admin_id: 'adm-01',
-    action: 'account_change',
-    description: 'Deactivated admin account for Elena Rostova',
-    created_at: '2026-12-20T14:10:00.000Z',
-  },
-];
-
 export function AppProvider({ children }) {
-  const [donors, setDonors] = useState(() => readStorage(DONORS_KEY, INITIAL_DONORS));
-  const [userProfiles, setUserProfiles] = useState(() =>
-    readStorage(USERS_KEY, INITIAL_USER_PROFILES)
+  // When Supabase is configured, start empty and load real DB rows; otherwise use local fallback
+  const [donors, setDonors] = useState(() =>
+    isSupabaseConfigured ? [] : readStorage(DONORS_KEY, INITIAL_DONORS)
   );
-  const [cities, setCities] = useState(() => readStorage(CITIES_KEY, INITIAL_CITIES));
+  const [donorsLoading, setDonorsLoading] = useState(isSupabaseConfigured);
+
+  const [userProfiles, setUserProfiles] = useState(() =>
+    isSupabaseConfigured ? [] : readStorage(USERS_KEY, INITIAL_USER_PROFILES)
+  );
+  const [cities, setCities] = useState(() =>
+    isSupabaseConfigured ? INITIAL_CITIES : readStorage(CITIES_KEY, INITIAL_CITIES)
+  );
+  const [requests, setRequests] = useState(() =>
+    isSupabaseConfigured ? [] : readStorage(REQUESTS_KEY, INITIAL_BLOOD_REQUESTS)
+  );
   const [activityLogs, setActivityLogs] = useState(() =>
-    readStorage(LOGS_KEY, INITIAL_ACTIVITY_LOGS)
+    isSupabaseConfigured ? [] : readStorage(LOGS_KEY, [])
   );
 
   const [user, setUser] = useState(null);
@@ -81,21 +61,25 @@ export function AppProvider({ children }) {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
-  // Sync collections to LocalStorage on change
+  // Persist locally only when running without Supabase
   useEffect(() => {
-    writeStorage(DONORS_KEY, donors);
+    if (!isSupabaseConfigured) writeStorage(DONORS_KEY, donors);
   }, [donors]);
 
   useEffect(() => {
-    writeStorage(USERS_KEY, userProfiles);
+    if (!isSupabaseConfigured) writeStorage(USERS_KEY, userProfiles);
   }, [userProfiles]);
 
   useEffect(() => {
-    writeStorage(CITIES_KEY, cities);
+    if (!isSupabaseConfigured) writeStorage(CITIES_KEY, cities);
   }, [cities]);
 
   useEffect(() => {
-    writeStorage(LOGS_KEY, activityLogs);
+    if (!isSupabaseConfigured) writeStorage(REQUESTS_KEY, requests);
+  }, [requests]);
+
+  useEffect(() => {
+    if (!isSupabaseConfigured) writeStorage(LOGS_KEY, activityLogs);
   }, [activityLogs]);
 
   // Restore session & load initial Supabase data on mount
@@ -110,12 +94,27 @@ export function AppProvider({ children }) {
       });
 
     if (isSupabaseConfigured && supabase) {
-      fetchDonors(INITIAL_DONORS).then((remoteDonors) => {
-        if (mounted && remoteDonors.length > 0) setDonors(remoteDonors);
-      });
-      fetchCities(INITIAL_CITIES).then((remoteCities) => {
-        if (mounted && remoteCities.length > 0) setCities(remoteCities);
-      });
+      setDonorsLoading(true);
+      fetchDonors([])
+        .then((remoteDonors) => {
+          if (mounted) setDonors(remoteDonors);
+        })
+        .catch(() => {})
+        .finally(() => {
+          if (mounted) setDonorsLoading(false);
+        });
+
+      fetchCities(INITIAL_CITIES)
+        .then((remoteCities) => {
+          if (mounted && remoteCities.length > 0) setCities(remoteCities);
+        })
+        .catch(() => {});
+
+      fetchBloodRequests([])
+        .then((remoteReqs) => {
+          if (mounted) setRequests(remoteReqs);
+        })
+        .catch(() => {});
 
       const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
         if (!mounted) return;
@@ -192,12 +191,11 @@ export function AppProvider({ children }) {
   };
 
   const updateUserAccount = (updates) => {
-    // Prevent client-side self-escalation of role or permissions
     const { role: _r, permissions: _p, ...safeUpdates } = updates;
     setUser((prev) => {
       if (!prev) return prev;
       const next = { ...prev, ...safeUpdates };
-      writeStorage('lifedrop_session', next);
+      if (!isSupabaseConfigured) writeStorage('lifedrop_session', next);
       return next;
     });
     if (user?.id) {
@@ -210,18 +208,17 @@ export function AppProvider({ children }) {
   const addDonor = (newDonor) => {
     const now = new Date().toISOString();
     const donorRecord = {
-      id: `dn-${Date.now().toString().slice(-4)}`,
-      user_id: newDonor.user_id || user?.id || `usr-${Date.now().toString().slice(-4)}`,
-      verified: false,
-      donations_count: 0,
-      last_donated: 'First-time donor',
-      created_at: now,
-      updated_at: now,
+      id: newDonor.id || `dn-${Date.now().toString().slice(-4)}`,
+      user_id: newDonor.user_id || user?.id || null,
+      verified: Boolean(newDonor.verified),
+      donations_count: newDonor.donations_count ?? 0,
+      last_donated: newDonor.last_donated || 'First-time donor',
+      created_at: newDonor.created_at || now,
+      updated_at: newDonor.updated_at || now,
       ...newDonor,
     };
     setDonors((prev) => [donorRecord, ...prev]);
 
-    // Ensure donor city exists in cities list
     if (
       donorRecord.city &&
       !cities.some(
@@ -285,6 +282,22 @@ export function AppProvider({ children }) {
     }
   };
 
+  const addBloodRequest = async (payload) => {
+    const created = await createBloodRequest({
+      ...payload,
+      created_by: user?.id || null,
+    });
+    setRequests((prev) => [created, ...prev]);
+    return created;
+  };
+
+  const setRequestStatus = async (requestId, status) => {
+    await updateBloodRequestStatus(requestId, status);
+    setRequests((prev) =>
+      prev.map((r) => (r.id === requestId ? { ...r, status } : r))
+    );
+  };
+
   const addCity = (cityRecord) => {
     setCities((prev) => [...prev, cityRecord]);
     recordActivity('account_change', `Added city "${cityRecord.city_name}"`);
@@ -332,7 +345,6 @@ export function AppProvider({ children }) {
     }
   };
 
-  // Donors can only view/edit their own donor record (matched by user_id or email)
   const currentDonor = useMemo(() => {
     if (!user) return null;
     return (
@@ -348,29 +360,37 @@ export function AppProvider({ children }) {
   const isSuperAdmin = user?.role === 'Super Admin';
   const isAdmin = user?.role === 'Admin' || user?.role === 'Super Admin';
 
+  // Stats computed strictly from real donor records so counts & dropdowns always match
   const stats = useMemo(() => {
-    const availableDonors = donors.filter((d) => d.availability).length;
+    const availableDonors = donors.filter(
+      (d) => evaluateSmartAvailability(d).canDonate
+    ).length;
     const verifiedDonors = donors.filter((d) => d.verified).length;
-    const citiesCovered = new Set([
-      ...cities.map((c) => c.city_name.trim()),
-      ...donors.map((d) => d.city.trim()),
-    ]).size;
+    const activeDonorCities = new Set(
+      donors.map((d) => d.city?.trim()).filter(Boolean)
+    );
+    const activeGroups = new Set(donors.map((d) => d.blood_group).filter(Boolean));
+    const openRequests = requests.filter((r) => r.status === 'Open').length;
 
     return {
       totalDonors: donors.length,
       availableDonors,
       verifiedDonors,
-      citiesCovered,
+      citiesCovered: activeDonorCities.size,
+      activeBloodGroups: activeGroups.size,
+      openRequests,
     };
-  }, [donors, cities]);
+  }, [donors, requests]);
 
   const value = {
     donors,
+    donorsLoading,
     userProfiles,
     adminAccounts: userProfiles.filter(
       (u) => u.role === 'Super Admin' || u.role === 'Admin'
     ),
     cities,
+    requests,
     activityLogs,
     stats,
     user,
@@ -390,6 +410,8 @@ export function AppProvider({ children }) {
     addDonor,
     updateDonor,
     deleteDonor,
+    addBloodRequest,
+    setRequestStatus,
     addCity,
     updateCity,
     deleteCity,

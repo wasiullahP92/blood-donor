@@ -26,18 +26,28 @@ import {
 import { useAppContext } from '../../context/AppContext';
 import { BLOOD_GROUPS } from '../../data/mockDonors';
 import { createDonor } from '../../services/donorService';
+import { PAKISTANI_CITIES } from '../../utils/donorUtils';
 
 const initialForm = {
   name: '',
   bloodGroup: '',
-  city: '',
+  city: 'Peshawar',
+  areaHospital: '',
   phone: '',
   email: '',
+  lastDonated: '',
   availability: 'available',
   avatarUrl: '',
   notes: '',
   contactConsent: true,
 };
+
+const ELIGIBILITY_ITEMS = [
+  { title: 'Age 18–65 Years', detail: 'Healthy adults within eligible donor age.' },
+  { title: 'Weight 50 kg+', detail: 'Minimum body weight for safe donation.' },
+  { title: '3-Month Gap', detail: 'No whole-blood donation in the last 90 days.' },
+  { title: 'Healthy & Infection-Free', detail: 'No recent fever, flu, or infection.' },
+];
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_REGEX = /^\+?[\d\s()-]{7,20}$/;
@@ -135,12 +145,14 @@ export function BecomeDonorPage() {
     setIsSubmitting(true);
     try {
       const payload = {
-        user_id: user?.id,
+        user_id: user?.id || null,
         full_name: form.name.trim(),
         blood_group: form.bloodGroup,
         city: form.city.trim(),
+        area_hospital: form.areaHospital.trim(),
         phone: form.phone.trim(),
         email: form.email.trim(),
+        last_donated: form.lastDonated || 'First-time donor',
         availability: form.availability === 'available',
         profile_image: form.avatarUrl,
         bio: form.notes.trim(),
@@ -199,6 +211,16 @@ export function BecomeDonorPage() {
           Add your profile to the LifeDrop directory so people in your city can find
           compatible donors.
         </Text>
+      </div>
+
+      {/* Eligibility Cards */}
+      <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {ELIGIBILITY_ITEMS.map((item) => (
+          <Card key={item.title} variant="flat" padding="p-3.5" className="space-y-1">
+            <p className="text-xs font-bold text-[#DC2626]">{item.title}</p>
+            <p className="text-[11px] leading-snug text-[#6B7280]">{item.detail}</p>
+          </Card>
+        ))}
       </div>
 
       {createdDonor ? (
@@ -326,9 +348,10 @@ export function BecomeDonorPage() {
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <Input
+                <Select
                   label="City"
-                  placeholder="e.g. Austin, TX"
+                  placeholder="Select city"
+                  options={PAKISTANI_CITIES}
                   leftIcon={MapPin}
                   value={form.city}
                   onChange={handleChange('city')}
@@ -336,6 +359,15 @@ export function BecomeDonorPage() {
                   required
                 />
 
+                <Input
+                  label="Area / Nearby Hospital (Optional)"
+                  placeholder="e.g. Lady Reading Hospital, Gulberg..."
+                  value={form.areaHospital}
+                  onChange={handleChange('areaHospital')}
+                />
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
                 <Select
                   label="Availability Status"
                   placeholder=""
@@ -346,6 +378,14 @@ export function BecomeDonorPage() {
                   ]}
                   value={form.availability}
                   onChange={handleChange('availability')}
+                />
+
+                <Input
+                  label="Last Donated Date (Optional)"
+                  type="date"
+                  helperText="If within 3 months, status auto-shows next eligible date."
+                  value={form.lastDonated}
+                  onChange={handleChange('lastDonated')}
                 />
               </div>
 

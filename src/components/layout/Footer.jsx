@@ -19,8 +19,9 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-sm leading-relaxed text-gray-400">
-              A modern healthcare blood donor availability directory connecting
-              communities with verified voluntary donors across cities.
+              A voluntary blood donor availability directory connecting communities across
+              Pakistan. LifeDrop is not a medical or emergency service—in an emergency,
+              also contact your nearest hospital or blood bank.
             </p>
           </div>
 
@@ -36,6 +37,11 @@ export function Footer() {
               <li>
                 <Link to="/donors" className="transition-colors hover:text-white">
                   Find Blood Donors
+                </Link>
+              </li>
+              <li>
+                <Link to="/requests" className="transition-colors hover:text-white">
+                  Urgent Blood Requests
                 </Link>
               </li>
               <li>
@@ -67,9 +73,9 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Community & Account */}
+          {/* Legal & Trust */}
           <div>
-            <h3 className="mb-3.5 text-sm font-bold text-white">Account &amp; Network</h3>
+            <h3 className="mb-3.5 text-sm font-bold text-white">Trust &amp; Legal</h3>
             <ul className="space-y-2.5 text-sm text-gray-400">
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4 text-[#EF4444]" />
@@ -77,7 +83,17 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-2">
                 <MapPin className="h-4 w-4 text-[#EF4444]" />
-                <span>Multi-City Donor Network</span>
+                <span>Pakistan Donor Network</span>
+              </li>
+              <li>
+                <Link to="/privacy" className="transition-colors hover:text-white">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link to="/terms" className="transition-colors hover:text-white">
+                  Terms of Use
+                </Link>
               </li>
               <li>
                 <Link
@@ -93,7 +109,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-gray-800 pt-6 text-xs text-gray-400 sm:flex-row">
-          <p>&copy; {new Date().getFullYear()} LifeDrop Health Directory. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} LifeDrop Directory. All rights reserved.</p>
           <p className="inline-flex items-center gap-1.5">
             Built with <Heart className="h-3.5 w-3.5 fill-[#DC2626] text-[#DC2626]" /> for
             voluntary blood donor communities
