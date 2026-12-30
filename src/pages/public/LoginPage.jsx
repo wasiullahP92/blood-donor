@@ -44,8 +44,12 @@ export function LoginPage() {
 
     setLoading(true);
     try {
-      await signIn({ email: email.trim(), password });
-      navigate(redirectTo, { replace: true });
+      const signedInUser = await signIn({ email: email.trim(), password });
+      const defaultDest =
+        signedInUser?.role === 'Admin' || signedInUser?.role === 'Super Admin'
+          ? '/admin'
+          : '/profile';
+      navigate(location.state?.from || defaultDest, { replace: true });
     } catch (err) {
       const msg = err.message || 'Unable to sign in. Please check your credentials.';
       if (isSupabaseConfigured && msg.toLowerCase().includes('invalid login credentials')) {
