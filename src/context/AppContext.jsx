@@ -50,7 +50,7 @@ export function AppProvider({ children }) {
 
   const [user, setUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
-  const [theme, setTheme] = useState(() => readStorage('lifedrop_theme', 'light'));
+  const [theme, setTheme] = useState(() => readStorage('lifedrop_theme', 'dark'));
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
