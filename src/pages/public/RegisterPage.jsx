@@ -158,14 +158,14 @@ export function RegisterPage() {
   return (
     <div className="mx-auto max-w-xl px-4 py-12 sm:px-6">
       <div className="mb-8 space-y-2 text-center">
-        <Eyebrow>Step {step} of 2</Eyebrow>
+        <Eyebrow>{step === 1 ? t('step1Of2') : t('step2Of2')}</Eyebrow>
         <Heading as="h1" size="h2">
-          {step === 1 ? t('registerTitle') : 'Complete Donor Profile'}
+          {step === 1 ? t('registerTitle') : t('completeDonorProfile')}
         </Heading>
         <Text variant="muted">
           {step === 1
             ? t('registerSubtitle')
-            : 'Add your blood group, city, and WhatsApp/phone to appear in the directory.'}
+            : t('completeDonorSubtitle')}
         </Text>
 
         {/* 2-Step Progress Bar */}
@@ -257,13 +257,13 @@ export function RegisterPage() {
             />
 
             <Button type="submit" size="lg" fullWidth loading={loading}>
-              {loading ? 'Creating Account...' : 'Continue to Step 2'}
+              {loading ? t('signingInBtn') : t('continueStep2')}
             </Button>
 
             <div className="border-t border-[#E5E7EB] pt-4 text-center text-sm text-[#6B7280]">
-              Already have an account?{' '}
+              {t('alreadyHaveAccount')}{' '}
               <Link to="/login" className="font-semibold text-[#DC2626] hover:underline">
-                Sign in
+                {t('signInLink')}
               </Link>
             </div>
           </form>
@@ -313,7 +313,7 @@ export function RegisterPage() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <Select
-                label="City"
+                label={t('cityLabel')}
                 options={PAKISTANI_CITIES}
                 leftIcon={MapPin}
                 value={donorForm.city}
@@ -325,7 +325,7 @@ export function RegisterPage() {
                 required
               />
               <Input
-                label="Area / Nearby Hospital (Optional)"
+                label={t('areaHospitalLabel')}
                 placeholder="e.g. Lady Reading Hospital"
                 value={donorForm.areaHospital}
                 onChange={(e) =>
@@ -336,7 +336,7 @@ export function RegisterPage() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <Input
-                label="Phone / WhatsApp Number"
+                label={t('phoneWhatsAppLabel')}
                 type="tel"
                 placeholder="+92 300 5550148"
                 leftIcon={Phone}
@@ -349,7 +349,7 @@ export function RegisterPage() {
                 required
               />
               <Input
-                label="Last Donated Date (Optional)"
+                label={t('lastDonatedOptLabel')}
                 type="date"
                 value={donorForm.lastDonated}
                 onChange={(e) =>
@@ -368,7 +368,7 @@ export function RegisterPage() {
                 className="h-4 w-4 accent-[#DC2626]"
               />
               <UserCheck className="h-4 w-4 text-[#DC2626]" />
-              I am currently healthy and available to donate
+              {t('healthyAvailableCheck')}
             </label>
 
             <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-between">
@@ -377,10 +377,10 @@ export function RegisterPage() {
                 variant="ghost"
                 onClick={() => navigate('/profile', { replace: true })}
               >
-                Skip for now
+                {t('skipForNow')}
               </Button>
               <Button type="submit" size="lg" loading={savingDonor} leftIcon={Droplet}>
-                {savingDonor ? 'Saving Profile...' : 'Save Donor Profile'}
+                {t('saveDonorProfile')}
               </Button>
             </div>
           </form>

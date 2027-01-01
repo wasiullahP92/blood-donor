@@ -30,6 +30,7 @@ import {
   Textarea,
 } from '../../components/common';
 import { useAppContext } from '../../context/AppContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { BLOOD_GROUPS } from '../../data/mockDonors';
 import { updateDonorProfile } from '../../services/donorService';
 import { evaluateSmartAvailability, PAKISTANI_CITIES } from '../../utils/donorUtils';
@@ -45,6 +46,7 @@ function getInitials(name = '') {
 
 export function DonorProfilePage() {
   const { user, logout, updateUserAccount, currentDonor, updateDonor } = useAppContext();
+  const { t } = useLanguage();
   const navigate = useNavigate();
 
   const [isEditing, setIsEditing] = useState(false);
@@ -195,13 +197,11 @@ export function DonorProfilePage() {
       {/* Header */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div className="space-y-1.5">
-          <Eyebrow>User &amp; Donor Profile</Eyebrow>
+          <Eyebrow>{t('navProfile')}</Eyebrow>
           <Heading as="h1" size="h2">
-            My Profile
+            {t('myProfileTitle')}
           </Heading>
-          <Text variant="muted">
-            Manage your account information, donor availability, and public contact consent.
-          </Text>
+          <Text variant="muted">{t('myProfileSubtitle')}</Text>
         </div>
 
         <div className="flex flex-wrap gap-2.5">
@@ -213,15 +213,17 @@ export function DonorProfilePage() {
                 loading={isSaving}
                 onClick={handleToggleAvailability}
               >
-                {currentDonor.availability ? 'Mark Unavailable' : 'Mark Available'}
+                {currentDonor.availability
+                  ? t('markUnavailableBtn')
+                  : t('markAvailableBtn')}
               </Button>
               <Button size="sm" leftIcon={Edit3} onClick={() => setIsEditing(true)}>
-                Edit Profile
+                {t('editProfileBtn')}
               </Button>
             </>
           )}
           <Button variant="ghost" size="sm" leftIcon={LogOut} onClick={handleLogout}>
-            Logout
+            {t('logoutBtn')}
           </Button>
         </div>
       </div>

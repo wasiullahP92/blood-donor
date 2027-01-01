@@ -265,10 +265,10 @@ export function DonorsPage() {
               label={t('sortByLabel')}
               placeholder=""
               options={[
-                { value: 'available', label: 'Available First' },
-                { value: 'newest', label: 'Newest First' },
-                { value: 'name', label: 'Name (A–Z)' },
-                { value: 'donations', label: 'Most Donations' },
+                { value: 'available', label: t('sortAvailableFirst') },
+                { value: 'newest', label: t('sortNewestFirst') },
+                { value: 'name', label: t('sortNameAZ') },
+                { value: 'donations', label: t('sortMostDonations') },
               ]}
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
@@ -279,8 +279,8 @@ export function DonorsPage() {
         <div className="mt-4 space-y-3 border-t border-[#E5E7EB]/70 pt-4">
           {/* 8 Blood Group Chips */}
           <div className="flex flex-wrap items-center gap-2">
-            <span className="mr-1 text-xs font-semibold text-[#6B7280]">
-              Blood Group:
+            <span className="me-1 text-xs font-semibold text-[#6B7280]">
+              {t('bloodGroupLabel')}:
             </span>
             <button
               type="button"
@@ -294,7 +294,7 @@ export function DonorsPage() {
                   : 'border border-[#E5E7EB] bg-[#F9FAFB] text-[#111827] hover:border-[#DC2626]/40'
               }`}
             >
-              All
+              {t('allChip')}
             </button>
             {BLOOD_GROUPS.map((group) => (
               <button
@@ -327,7 +327,7 @@ export function DonorsPage() {
                   : 'border-[#E5E7EB] bg-[#F9FAFB] text-[#111827] hover:border-emerald-300'
               }`}
             >
-              ● Available Now Only
+              ● {t('availableNowOnlyChip')}
             </button>
           </div>
 
@@ -418,7 +418,7 @@ export function DonorsPage() {
               className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E7EB] pt-6"
             >
               <Text variant="caption">
-                Page {safePage} of {totalPages}
+                {t('pageOf')} {safePage} {t('ofWord')} {totalPages}
               </Text>
 
               <div className="flex items-center gap-1.5">
@@ -429,7 +429,7 @@ export function DonorsPage() {
                   disabled={safePage === 1}
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                 >
-                  Previous
+                  {t('previousBtn')}
                 </Button>
 
                 {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
@@ -454,7 +454,7 @@ export function DonorsPage() {
                   disabled={safePage === totalPages}
                   onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                 >
-                  Next
+                  {t('nextBtn')}
                 </Button>
               </div>
             </nav>

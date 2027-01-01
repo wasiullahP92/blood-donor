@@ -178,7 +178,7 @@ export function LoginPage() {
             )}
 
             <Input
-              label="Email Address"
+              label={t('emailLabel')}
               type="email"
               placeholder="you@example.com"
               leftIcon={Mail}
@@ -194,7 +194,7 @@ export function LoginPage() {
             <div className="space-y-1.5">
               <div className="relative">
                 <Input
-                  label="Password"
+                  label={t('passwordLabel')}
                   type={showPassword ? 'text' : 'password'}
                   placeholder="Enter your password"
                   leftIcon={Lock}
@@ -232,22 +232,22 @@ export function LoginPage() {
                   }}
                   className="text-xs font-semibold text-[#DC2626] hover:underline cursor-pointer"
                 >
-                  Forgot password?
+                  {t('forgotPassword')}
                 </button>
               </div>
             </div>
 
             <Button type="submit" size="lg" fullWidth loading={loading}>
-              {loading ? 'Signing in...' : 'Login'}
+              {loading ? t('signingInBtn') : t('loginBtn')}
             </Button>
 
             <div className="border-t border-[#E5E7EB] pt-4 text-center text-sm text-[#6B7280]">
-              Don&apos;t have an account?{' '}
+              {t('noAccountText')}{' '}
               <Link
                 to="/register"
                 className="font-semibold text-[#DC2626] hover:underline"
               >
-                Create an account
+                {t('createAccountLink')}
               </Link>
             </div>
 

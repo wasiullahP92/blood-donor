@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { useAppContext } from '../../context/AppContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { BLOOD_GROUPS } from '../../data/mockDonors';
 import {
   BLOOD_COMPATIBILITY,
@@ -30,6 +31,7 @@ import { Badge, Button, Card, Heading, Input, Select, Text } from './index';
  */
 export function EmergencyModal({ isOpen, onClose }) {
   const { donors, isAuthenticated, addBloodRequest } = useAppContext();
+  const { t } = useLanguage();
 
   const [step, setStep] = useState(1);
   const [bloodGroup, setBloodGroup] = useState('O+');
@@ -99,7 +101,7 @@ export function EmergencyModal({ isOpen, onClose }) {
             </span>
             <div>
               <Heading as="h2" size="h4" id="emergency-mode-title">
-                Need Blood Urgently?
+                {t('urgentBtn')}
               </Heading>
               <Text variant="caption">
                 Step {step} of 3 &bull; Fast donor &amp; request workflow
@@ -133,7 +135,7 @@ export function EmergencyModal({ isOpen, onClose }) {
         {step === 1 && (
           <div className="space-y-4">
             <Heading as="h3" size="h4">
-              1. Select Patient Blood Group
+              {t('emergencyStep1')}
             </Heading>
             <div className="grid grid-cols-4 gap-2.5">
               {BLOOD_GROUPS.map((group) => (
@@ -156,7 +158,7 @@ export function EmergencyModal({ isOpen, onClose }) {
               {compatibleGroups.join(', ')}
             </p>
             <Button fullWidth size="lg" rightIcon={ArrowRight} onClick={() => setStep(2)}>
-              Next: Select City &amp; Hospital
+              {t('nextCityBtn')}
             </Button>
           </div>
         )}
@@ -165,7 +167,7 @@ export function EmergencyModal({ isOpen, onClose }) {
         {step === 2 && (
           <div className="space-y-4">
             <Heading as="h3" size="h4">
-              2. Select City &amp; Hospital
+              {t('emergencyStep2')}
             </Heading>
             <Select
               label="City"
@@ -183,7 +185,7 @@ export function EmergencyModal({ isOpen, onClose }) {
             />
             <div className="flex gap-3">
               <Button variant="outline" onClick={() => setStep(1)}>
-                Back
+                {t('backBtn')}
               </Button>
               <Button
                 fullWidth
@@ -191,7 +193,7 @@ export function EmergencyModal({ isOpen, onClose }) {
                 rightIcon={ArrowRight}
                 onClick={() => setStep(3)}
               >
-                Show Compatible Donors
+                {t('showDonorsBtn')}
               </Button>
             </div>
           </div>
@@ -202,7 +204,7 @@ export function EmergencyModal({ isOpen, onClose }) {
           <div className="space-y-5">
             <div className="flex items-center justify-between">
               <Heading as="h3" size="h4">
-                3. Compatible Donors in {city}
+                {t('emergencyStep3')} {city}
               </Heading>
               <Badge variant="solid">{matchingDonors.length} Ready</Badge>
             </div>
@@ -315,7 +317,7 @@ export function EmergencyModal({ isOpen, onClose }) {
                     rel="noreferrer"
                   >
                     <Button type="button" size="sm" variant="outline" leftIcon={Share2}>
-                      Share on WhatsApp
+                      {t('shareWhatsAppBtn')}
                     </Button>
                   </a>
                 </div>

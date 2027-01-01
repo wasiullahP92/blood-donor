@@ -13,6 +13,7 @@ import {
   UserPlus,
 } from 'lucide-react';
 import { Button, Card, Eyebrow, Heading, Text } from '../../components/common';
+import { useLanguage } from '../../context/LanguageContext';
 
 const DIRECTORY_STEPS = [
   {
@@ -45,20 +46,17 @@ const REGISTRATION_STEPS = [
 ];
 
 export function AboutPage() {
+  const { t } = useLanguage();
+
   return (
     <div className="mx-auto max-w-6xl space-y-16 px-4 py-12 sm:px-6 lg:px-8">
       {/* Project Introduction */}
       <section className="mx-auto max-w-3xl space-y-4 text-center">
-        <Eyebrow icon={Heart}>About LifeDrop</Eyebrow>
+        <Eyebrow icon={Heart}>{t('aboutEyebrow')}</Eyebrow>
         <Heading as="h1" size="h1">
-          Connecting communities through a{' '}
-          <span className="text-[#DC2626]">simple donor directory</span>
+          {t('aboutTitle')}
         </Heading>
-        <Text variant="lead">
-          LifeDrop is a community-driven Blood Donor Availability Directory built to make
-          finding compatible, available blood donors straightforward, transparent, and
-          respectful of donor privacy.
-        </Text>
+        <Text variant="lead">{t('aboutSubtitle')}</Text>
       </section>
 
       {/* Mission & Vision Cards */}
@@ -68,7 +66,7 @@ export function AboutPage() {
             <Target className="h-5 w-5" />
           </span>
           <Heading as="h2" size="h3">
-            Our Mission
+            {t('missionTitle')}
           </Heading>
           <Text variant="muted">
             To provide an accessible, organized, and privacy-conscious directory where
@@ -82,7 +80,7 @@ export function AboutPage() {
             <Compass className="h-5 w-5" />
           </span>
           <Heading as="h2" size="h3">
-            Our Vision
+            {t('visionTitle')}
           </Heading>
           <Text variant="muted">
             A connected network of cities where every voluntary donor is easy to reach when

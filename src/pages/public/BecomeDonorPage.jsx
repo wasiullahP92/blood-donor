@@ -24,6 +24,7 @@ import {
   Textarea,
 } from '../../components/common';
 import { useAppContext } from '../../context/AppContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { BLOOD_GROUPS } from '../../data/mockDonors';
 import { createDonor } from '../../services/donorService';
 import { PAKISTANI_CITIES } from '../../utils/donorUtils';
@@ -89,6 +90,7 @@ function validateForm(values) {
 
 export function BecomeDonorPage() {
   const { addDonor, user } = useAppContext();
+  const { t } = useLanguage();
   const [form, setForm] = useState(initialForm);
   const [errors, setErrors] = useState({});
   const [submitError, setSubmitError] = useState('');
@@ -203,14 +205,11 @@ export function BecomeDonorPage() {
       )}
 
       <div className="mb-8 space-y-2 text-center">
-        <Eyebrow icon={Droplet}>Donor Registration</Eyebrow>
+        <Eyebrow icon={Droplet}>{t('navBecomeDonor')}</Eyebrow>
         <Heading as="h1" size="h2">
-          Become a Blood Donor
+          {t('becomeDonorTitle')}
         </Heading>
-        <Text variant="muted">
-          Add your profile to the LifeDrop directory so people in your city can find
-          compatible donors.
-        </Text>
+        <Text variant="muted">{t('becomeDonorSubtitle')}</Text>
       </div>
 
       {/* Eligibility Cards */}
@@ -267,12 +266,12 @@ export function BecomeDonorPage() {
               <div className="flex items-center gap-2 border-b border-[#E5E7EB] pb-2.5">
                 <User className="h-4 w-4 text-[#DC2626]" />
                 <Heading as="h2" size="h4">
-                  1. Personal &amp; Contact Information
+                  {t('sec1Title')}
                 </Heading>
               </div>
 
               <Input
-                label="Full Name"
+                label={t('fullNameLabel')}
                 placeholder="e.g. Muhammad Ahmed"
                 leftIcon={User}
                 value={form.name}
@@ -283,9 +282,9 @@ export function BecomeDonorPage() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <Input
-                  label="Phone Number"
+                  label={t('phoneWhatsAppLabel')}
                   type="tel"
-                  placeholder="+1 (512) 555-0199"
+                  placeholder="+92 300 5550148"
                   leftIcon={Phone}
                   value={form.phone}
                   onChange={handleChange('phone')}
@@ -294,7 +293,7 @@ export function BecomeDonorPage() {
                 />
 
                 <Input
-                  label="Email Address"
+                  label={t('emailLabel')}
                   type="email"
                   placeholder="ahmed@example.com"
                   leftIcon={Mail}
@@ -311,7 +310,7 @@ export function BecomeDonorPage() {
               <div className="flex items-center gap-2 border-b border-[#E5E7EB] pb-2.5">
                 <Droplet className="h-4 w-4 text-[#DC2626]" />
                 <Heading as="h2" size="h4">
-                  2. Blood Group &amp; Availability
+                  {t('sec2Title')}
                 </Heading>
               </div>
 
@@ -403,7 +402,7 @@ export function BecomeDonorPage() {
               <div className="flex items-center gap-2 border-b border-[#E5E7EB] pb-2.5">
                 <ShieldCheck className="h-4 w-4 text-[#DC2626]" />
                 <Heading as="h2" size="h4">
-                  3. Profile Photo &amp; Contact Consent
+                  {t('sec3Title')}
                 </Heading>
               </div>
 
@@ -468,13 +467,8 @@ export function BecomeDonorPage() {
                   className="mt-0.5 h-4 w-4 rounded border-[#E5E7EB] accent-[#DC2626]"
                 />
                 <span>
-                  <strong className="block font-semibold">
-                    Consent to display contact information publicly
-                  </strong>
-                  <span className="text-xs text-[#6B7280]">
-                    Allow directory visitors to view your phone number and email. You can
-                    withdraw this consent anytime from your Profile.
-                  </span>
+                  <strong className="block font-semibold">{t('consentLabel')}</strong>
+                  <span className="text-xs text-[#6B7280]">{t('consentHelp')}</span>
                 </span>
               </label>
             </div>
@@ -488,10 +482,10 @@ export function BecomeDonorPage() {
                 onClick={handleReset}
                 disabled={isSubmitting}
               >
-                Reset
+                {t('resetBtn')}
               </Button>
               <Button type="submit" size="lg" loading={isSubmitting}>
-                {isSubmitting ? 'Submitting...' : 'Submit Registration'}
+                {isSubmitting ? t('signingInBtn') : t('submitRegBtn')}
               </Button>
             </div>
           </form>
