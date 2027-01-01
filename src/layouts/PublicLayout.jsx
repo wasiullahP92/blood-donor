@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { EmergencyModal } from '../components/common/EmergencyModal';
 import { Footer } from '../components/layout/Footer';
@@ -7,11 +7,15 @@ import { Navbar } from '../components/layout/Navbar';
 
 /**
  * PublicLayout wraps all public-facing pages with the Navbar, Footer,
- * mobile bottom navigation, Emergency Mode modal, and route transitions.
+ * mobile bottom navigation, Emergency Mode modal, and scroll-to-top on route change.
  */
 export function PublicLayout() {
   const location = useLocation();
   const [emergencyOpen, setEmergencyOpen] = useState(false);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [location.pathname, location.search]);
 
   return (
     <div className="flex min-h-screen flex-col bg-[#F9FAFB] pb-20 lg:pb-0">

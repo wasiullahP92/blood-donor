@@ -9,10 +9,14 @@ import { Badge, Button, Card, Eyebrow, Heading, Text } from './index';
 /**
  * Interactive Blood Compatibility Helper ("Who can donate to whom").
  */
-export function BloodCompatibilityHelper({ onFilterGroup }) {
-  const [patientGroup, setPatientGroup] = useState('A+');
+export function BloodCompatibilityHelper({ onFilterGroup, selectedGroup }) {
+  const [patientGroup, setPatientGroup] = useState(selectedGroup || 'A+');
   const navigate = useNavigate();
   const { t } = useLanguage();
+
+  React.useEffect(() => {
+    if (selectedGroup) setPatientGroup(selectedGroup);
+  }, [selectedGroup]);
 
   const compatibleDonors = BLOOD_COMPATIBILITY[patientGroup] || [patientGroup];
 

@@ -11,7 +11,7 @@ export const ADMIN_ACTIVITIES = [
   {
     id: 'act-1',
     action: 'New donor registered',
-    detail: 'Lucas Morales (O+) joined from Denver, CO',
+    detail: 'Lucas Morales (O+) joined from Lahore',
     time: '12 mins ago',
     type: 'registration',
   },
@@ -82,7 +82,7 @@ export const ADMIN_NOTIFICATIONS = [
   },
   {
     id: 'notif-2',
-    title: 'Denver, CO reached 2 active donors',
+    title: 'Lahore reached 2 active donors',
     time: '2h ago',
     unread: true,
   },

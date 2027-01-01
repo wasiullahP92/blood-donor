@@ -24,6 +24,7 @@ import {
   Textarea,
 } from '../../components/common';
 import { useAppContext } from '../../context/AppContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { BLOOD_GROUPS } from '../../data/mockDonors';
 import { findMatchingDonorsForRequest, submitSafetyReport } from '../../services/requestService';
 import { BLOOD_COMPATIBILITY, buildWhatsAppUrl, PAKISTANI_CITIES } from '../../utils/donorUtils';
@@ -39,6 +40,7 @@ function getTimeRemaining(deadlineIso) {
 
 export function UrgentRequestsPage() {
   const { requests, donors, currentDonor, addBloodRequest } = useAppContext();
+  const { t } = useLanguage();
 
   const [cityFilter, setCityFilter] = useState('');
   const [groupFilter, setGroupFilter] = useState('');
@@ -131,19 +133,17 @@ export function UrgentRequestsPage() {
     <div className="mx-auto max-w-6xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div className="space-y-2">
-          <Eyebrow icon={AlertTriangle}>Urgent Request Board</Eyebrow>
+          <Eyebrow icon={AlertTriangle}>{t('navRequests')}</Eyebrow>
           <Heading as="h1" size="h2">
-            Urgent Blood Requests
+            {t('requestsPageTitle')}
           </Heading>
           <Text variant="muted" className="max-w-2xl">
-            Post a blood request for your hospital or share requests on WhatsApp groups.
-            LifeDrop is a community directory — in emergencies, also contact your hospital
-            or blood bank.
+            {t('requestsPageSubtitle')}
           </Text>
         </div>
 
         <Button leftIcon={Plus} onClick={() => setShowPostForm((p) => !p)}>
-          {showPostForm ? 'Close Form' : 'Post Blood Request'}
+          {showPostForm ? 'Close Form' : t('postUrgentRequestBtn')}
         </Button>
       </div>
 
@@ -290,8 +290,43 @@ export function UrgentRequestsPage() {
         </div>
       </Card>
 
-      {/* Requests List */}
-      <div className="grid gap-5 md:grid-cols-2">
+      {/* Requests List or Friendly Empty State */}
+      {sortedRequests.length === 0 ? (
+        <Card className="space-y-4 py-14 text-center">
+          <Droplet className="mx-auto h-10 w-10 text-[#DC2626]" />
+          <div className="space-y-1.5">
+            <Heading as="h3" size="h4">
+              {requests.length === 0
+                ? t('noRequestsAlhamdulillah')
+                : `No ${groupFilter ? `${groupFilter} ` : ''}requests ${
+                    cityFilter ? `in ${cityFilter}` : ''
+                  } — try another city.`}
+            </Heading>
+            <Text variant="muted" className="mx-auto max-w-md">
+              {requests.length === 0
+                ? 'If someone you know needs blood, post an urgent request so compatible donors can respond.'
+                : t('noRequestsFiltered')}
+            </Text>
+          </div>
+          <div className="flex flex-wrap justify-center gap-3 pt-1">
+            {(cityFilter || groupFilter) && (
+              <Button
+                variant="outline"
+                onClick={() => {
+                  setCityFilter('');
+                  setGroupFilter('');
+                }}
+              >
+                {t('clearAllFilters')}
+              </Button>
+            )}
+            <Button leftIcon={Plus} onClick={() => setShowPostForm(true)}>
+              {t('postUrgentRequestBtn')}
+            </Button>
+          </div>
+        </Card>
+      ) : (
+        <div className="grid gap-5 md:grid-cols-2">
         {sortedRequests.map((req) => {
           const isDonorMatch =
             currentDonor &&
@@ -398,7 +433,8 @@ export function UrgentRequestsPage() {
             </Card>
           );
         })}
-      </div>
+        </div>
+      )}
     </div>
   );
 }

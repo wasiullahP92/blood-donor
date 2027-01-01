@@ -81,7 +81,12 @@ export function Footer() {
             <ul className="space-y-2.5 text-sm text-gray-400">
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4 text-[#EF4444]" />
-                <span>hello@lifedrop.org</span>
+                <a
+                  href="mailto:hello@lifedrop.org"
+                  className="transition-colors hover:text-white"
+                >
+                  hello@lifedrop.org
+                </a>
               </li>
               <li className="flex items-center gap-2">
                 <MapPin className="h-4 w-4 text-[#EF4444]" />

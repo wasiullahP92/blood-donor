@@ -37,7 +37,7 @@ import { FaqSection } from '../../components/home/FaqSection';
 import { useAppContext } from '../../context/AppContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { BLOOD_GROUPS } from '../../data/mockDonors';
-import { evaluateSmartAvailability } from '../../utils/donorUtils';
+import { evaluateSmartAvailability, PAKISTANI_CITIES } from '../../utils/donorUtils';
 
 const HOW_IT_WORKS = [
   {
@@ -91,17 +91,23 @@ const WHY_CHOOSE = [
 ];
 
 export function HomePage() {
-  const { donors, stats } = useAppContext();
-  const { t } = useLanguage();
+  const { donors, donorsLoading, stats } = useAppContext();
+  const { lang, t } = useLanguage();
   const navigate = useNavigate();
   const outletCtx = useOutletContext() || {};
 
   const [searchGroup, setSearchGroup] = useState('');
   const [searchCity, setSearchCity] = useState('');
-  const [searchAvailability, setSearchAvailability] = useState('available');
+  const [searchAvailability, setSearchAvailability] = useState('all');
 
   const cityOptions = useMemo(
-    () => Array.from(new Set(donors.map((d) => d.city?.trim()).filter(Boolean))).sort(),
+    () =>
+      Array.from(
+        new Set([
+          ...PAKISTANI_CITIES,
+          ...donors.map((d) => d.city?.trim()).filter(Boolean),
+        ])
+      ),
     [donors]
   );
 
@@ -153,7 +159,7 @@ export function HomePage() {
     },
     {
       label: t('bloodGroupsLabel'),
-      value: stats.activeBloodGroups || BLOOD_GROUPS.length,
+      value: BLOOD_GROUPS.length,
       icon: Droplet,
       note: t('activeGroupsNote'),
     },
@@ -186,7 +192,11 @@ export function HomePage() {
             <div className="space-y-6 lg:col-span-6 animate-[var(--animate-slide-up)]">
               <Eyebrow icon={Droplet}>{t('heroEyebrow')}</Eyebrow>
 
-              <Heading as="h1" size="h1">
+              <Heading
+                as="h1"
+                size="h1"
+                className={lang === 'ur' ? 'leading-[1.45] sm:leading-[1.4]' : ''}
+              >
                 <SplitText text={t('heroHeadline')} highlightWord="Matters" />
               </Heading>
 
@@ -341,8 +351,8 @@ export function HomePage() {
                 placeholder=""
                 leftIcon={UserCheck}
                 options={[
-                  { value: 'available', label: t('availableNow') },
                   { value: 'all', label: t('allStatuses') },
+                  { value: 'available', label: t('availableNow') },
                   { value: 'unavailable', label: t('unavailable') },
                 ]}
                 value={searchAvailability}
@@ -369,12 +379,20 @@ export function HomePage() {
                 className="flex items-center justify-between gap-4"
               >
                 <div>
-                  <Text variant="caption" className="font-semibold uppercase tracking-wide">
+                  <Text
+                    as="h3"
+                    variant="caption"
+                    className="font-semibold uppercase tracking-wide"
+                  >
                     {label}
                   </Text>
-                  <p className="mt-1 font-[var(--font-display)] text-3xl font-extrabold text-[#111827]">
-                    <AnimatedCounter value={value} />
-                  </p>
+                  {donorsLoading ? (
+                    <div className="mt-2 h-8 w-14 animate-pulse rounded-lg bg-[#E5E7EB]" />
+                  ) : (
+                    <p className="mt-1 font-[var(--font-display)] text-3xl font-extrabold text-[#111827]">
+                      <AnimatedCounter value={value} />
+                    </p>
+                  )}
                   <Text variant="caption" className="mt-0.5">
                     {note}
                   </Text>

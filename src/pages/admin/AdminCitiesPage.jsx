@@ -366,7 +366,7 @@ export function AdminCitiesPage() {
             <form onSubmit={handleSaveCity} noValidate className="space-y-4">
               <Input
                 label="City Name"
-                placeholder="e.g. Portland, OR"
+                placeholder="e.g. Islamabad"
                 leftIcon={MapPin}
                 value={cityNameInput}
                 onChange={(e) => {

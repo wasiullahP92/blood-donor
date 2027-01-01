@@ -133,6 +133,33 @@ const TRANSLATIONS = {
     footerPrivacy: 'Privacy Policy',
     footerTerms: 'Terms of Use',
     footerLogin: 'Donor & Admin Login',
+    // Donors Page
+    donorsPageTitle: 'Find Blood Donors',
+    donorsPageSubtitle:
+      'Search registered donors by name, city, hospital/area, blood group, and availability. Phone numbers are protected by donor consent.',
+    searchPlaceholder: 'Search by name, city, or hospital…',
+    searchLabel: 'Search Name, City or Hospital',
+    sortByLabel: 'Sort By',
+    clearAllFilters: 'Clear All Filters',
+    postUrgentRequestBtn: 'Post Urgent Request',
+    noCompatibleFound: 'No compatible donors found yet',
+    tryNearbyOrPost:
+      'Try nearby cities below or post an urgent blood request so matching donors can reach you.',
+    // Requests Page
+    requestsPageTitle: 'Urgent Blood Requests',
+    requestsPageSubtitle:
+      'Post a blood request for your hospital or share requests on WhatsApp groups. LifeDrop is a community directory — in emergencies, also contact your hospital or blood bank.',
+    noRequestsAlhamdulillah: 'No urgent requests right now. Alhamdulillah!',
+    noRequestsFiltered: 'No matching requests found — try another city or clear filters.',
+    // Auth Pages
+    loginTitle: 'Sign in to LifeDrop',
+    loginSubtitle: 'Access your personal profile, donor availability, and consent settings.',
+    registerTitle: 'Join LifeDrop',
+    registerSubtitle: 'Create your account and complete your donor profile in 2 quick steps.',
+    emailLabel: 'Email Address',
+    passwordLabel: 'Password',
+    confirmPasswordLabel: 'Confirm Password',
+    fullNameLabel: 'Full Name',
   },
   ur: {
     brandSubtitle: 'بلڈ ڈونر نیٹ ورک',
@@ -262,6 +289,33 @@ const TRANSLATIONS = {
     footerPrivacy: 'پرائیویسی پالیسی',
     footerTerms: 'شرائطِ استعمال',
     footerLogin: 'ڈونر اور ایڈمن لاگ ان',
+    // Donors Page
+    donorsPageTitle: 'بلڈ ڈونرز تلاش کریں',
+    donorsPageSubtitle:
+      'نام، شہر، ہسپتال، بلڈ گروپ اور دستیابی کے مطابق رجسٹرڈ ڈونرز تلاش کریں۔ فون نمبرز رازداری کے تحت محفوظ ہیں۔',
+    searchPlaceholder: 'نام، شہر یا ہسپتال سے تلاش کریں…',
+    searchLabel: 'نام، شہر یا ہسپتال تلاش کریں',
+    sortByLabel: 'ترتیب دیں',
+    clearAllFilters: 'تمام فلٹرز صاف کریں',
+    postUrgentRequestBtn: 'فوری درخواست پوسٹ کریں',
+    noCompatibleFound: 'ابھی کوئی موزوں ڈونر نہیں ملا',
+    tryNearbyOrPost:
+      'قریبی شہروں میں تلاش کریں یا فوری خون کی درخواست پوسٹ کریں۔',
+    // Requests Page
+    requestsPageTitle: 'فوری خون کی درخواستیں',
+    requestsPageSubtitle:
+      'اپنے ہسپتال کے لیے خون کی درخواست پوسٹ کریں یا واٹس ایپ گروپس میں شیئر کریں۔ ایمرجنسی کی صورت میں قریبی ہسپتال سے بھی رابطہ کریں۔',
+    noRequestsAlhamdulillah: 'اس وقت کوئی فوری درخواست موجود نہیں۔ الحمدللہ!',
+    noRequestsFiltered: 'کوئی درخواست نہیں ملی — دوسرا شہر آزمائیں یا فلٹرز صاف کریں۔',
+    // Auth Pages
+    loginTitle: 'لائف ڈراپ میں سائن ان کریں',
+    loginSubtitle: 'اپنا ذاتی پروفائل، دستیابی اور رازداری کی ترتیبات سنبھالیں۔',
+    registerTitle: 'لائف ڈراپ میں شامل ہوں',
+    registerSubtitle: '2 آسان مراحل میں اپنا اکاؤنٹ اور ڈونر پروفائل بنائیں۔',
+    emailLabel: 'ای میل ایڈریس',
+    passwordLabel: 'پاس ورڈ',
+    confirmPasswordLabel: 'پاس ورڈ کی تصدیق کریں',
+    fullNameLabel: 'پورا نام',
   },
 };
 
@@ -271,6 +325,7 @@ export function LanguageProvider({ children }) {
   useEffect(() => {
     writeStorage('lifedrop_lang', lang);
     document.documentElement.lang = lang === 'ur' ? 'ur' : 'en';
+    document.documentElement.dir = lang === 'ur' ? 'rtl' : 'ltr';
   }, [lang]);
 
   const toggleLanguage = () => {

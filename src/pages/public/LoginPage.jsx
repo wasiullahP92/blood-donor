@@ -3,12 +3,14 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, Eye, EyeOff, Lock, Mail } from 'lucide-react';
 import { Button, Card, Eyebrow, Heading, Input, Text } from '../../components/common';
 import { useAppContext } from '../../context/AppContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { isSupabaseConfigured } from '../../lib/supabaseClient';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function LoginPage() {
   const { signIn, sendPasswordReset } = useAppContext();
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
   const redirectTo = location.state?.from || '/profile';
@@ -90,12 +92,12 @@ export function LoginPage() {
       <div className="mb-8 space-y-2 text-center">
         <Eyebrow>Account Access</Eyebrow>
         <Heading as="h1" size="h2">
-          {forgotMode ? 'Reset your password' : 'Sign in to LifeDrop'}
+          {forgotMode ? 'Reset your password' : t('loginTitle')}
         </Heading>
         <Text variant="muted">
           {forgotMode
             ? 'Enter your email address and we will send you a password reset link.'
-            : 'Access your personal profile, donor availability, and consent settings.'}
+            : t('loginSubtitle')}
         </Text>
       </div>
 

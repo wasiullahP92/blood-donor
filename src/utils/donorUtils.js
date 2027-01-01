@@ -11,6 +11,11 @@ export const PAKISTANI_CITIES = [
   'Rawalpindi',
   'Lahore',
   'Karachi',
+  'Faisalabad',
+  'Multan',
+  'Quetta',
+  'Swat',
+  'Other',
 ];
 
 /**
@@ -25,8 +30,13 @@ export const NEARBY_CITIES = {
   Kohat: ['Peshawar', 'Nowshera', 'Rawalpindi'],
   Islamabad: ['Rawalpindi', 'Swabi', 'Peshawar'],
   Rawalpindi: ['Islamabad', 'Lahore', 'Kohat'],
-  Lahore: ['Rawalpindi', 'Islamabad', 'Karachi'],
-  Karachi: ['Lahore', 'Islamabad', 'Peshawar'],
+  Lahore: ['Faisalabad', 'Rawalpindi', 'Multan'],
+  Karachi: ['Multan', 'Quetta', 'Lahore'],
+  Faisalabad: ['Lahore', 'Multan', 'Islamabad'],
+  Multan: ['Faisalabad', 'Lahore', 'Quetta'],
+  Quetta: ['Multan', 'Karachi', 'Islamabad'],
+  Swat: ['Mardan', 'Swabi', 'Peshawar'],
+  Other: ['Peshawar', 'Islamabad', 'Lahore'],
 };
 
 /**

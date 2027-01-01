@@ -1,11 +1,20 @@
 import React, { useState } from 'react';
 import { CheckCircle2, Droplet, MapPin } from 'lucide-react';
+import { useAppContext } from '../../context/AppContext';
+import { evaluateSmartAvailability } from '../../utils/donorUtils';
 
 /**
  * Custom healthcare blood-bag & ECG pulse vector illustration with 3D mouse parallax.
+ * Dynamically displays an available donor from the database, or Peshawar, Pakistan.
  */
 export function BloodDonationIllustration() {
+  const { donors } = useAppContext();
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
+
+  const featured =
+    donors.find((d) => evaluateSmartAvailability(d).canDonate) || null;
+  const badgeGroup = featured?.blood_group || 'O+';
+  const badgeCity = featured?.city || 'Peshawar, Pakistan';
 
   const handleMouseMove = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -118,13 +127,13 @@ export function BloodDonationIllustration() {
           style={{ transform: `translate3d(${tilt.x * 1.1}px, ${tilt.y * -1.1}px, 0)` }}
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FEF2F2] font-[var(--font-display)] text-sm font-extrabold text-[#DC2626]">
-            O+
+            {badgeGroup}
           </span>
           <div>
             <p className="text-xs font-bold text-[#111827]">Available Donor</p>
             <p className="flex items-center gap-1 text-[11px] text-[#6B7280]">
               <MapPin className="h-3 w-3 text-[#DC2626]" />
-              Austin, TX
+              {badgeCity}
             </p>
           </div>
         </div>

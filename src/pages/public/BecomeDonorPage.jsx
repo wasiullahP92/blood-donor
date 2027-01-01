@@ -273,7 +273,7 @@ export function BecomeDonorPage() {
 
               <Input
                 label="Full Name"
-                placeholder="e.g. Jordan Taylor"
+                placeholder="e.g. Muhammad Ahmed"
                 leftIcon={User}
                 value={form.name}
                 onChange={handleChange('name')}
@@ -296,7 +296,7 @@ export function BecomeDonorPage() {
                 <Input
                   label="Email Address"
                   type="email"
-                  placeholder="jordan@example.com"
+                  placeholder="ahmed@example.com"
                   leftIcon={Mail}
                   value={form.email}
                   onChange={handleChange('email')}

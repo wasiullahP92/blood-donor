@@ -96,7 +96,7 @@ export function AdminAddDonorPage() {
               <Input
                 label="City"
                 leftIcon={MapPin}
-                placeholder="e.g. Austin, TX"
+                placeholder="e.g. Peshawar"
                 value={form.city}
                 onChange={(e) => setForm((p) => ({ ...p, city: e.target.value }))}
                 required

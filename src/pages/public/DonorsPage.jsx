@@ -28,6 +28,7 @@ import {
 import { BloodCompatibilityHelper } from '../../components/common/BloodCompatibilityHelper';
 import { DonorCard } from '../../components/donor/DonorCard';
 import { useAppContext } from '../../context/AppContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { BLOOD_GROUPS } from '../../data/mockDonors';
 import { submitSafetyReport } from '../../services/requestService';
 import {
@@ -36,12 +37,14 @@ import {
   evaluateSmartAvailability,
   maskPhone,
   NEARBY_CITIES,
+  PAKISTANI_CITIES,
 } from '../../utils/donorUtils';
 
 const PAGE_SIZE = 6;
 
 export function DonorsPage() {
   const { donors, donorsLoading, isAuthenticated } = useAppContext();
+  const { t } = useLanguage();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [nameQuery, setNameQuery] = useState(searchParams.get('q') || '');
@@ -71,9 +74,15 @@ export function DonorsPage() {
     if (searchParams.has('availability')) setAvailability(avail);
   }, [searchParams]);
 
-  // Populate city dropdown from real donor records
+  // Always show full Pakistani city list + any custom cities from DB
   const cityOptions = useMemo(
-    () => Array.from(new Set(donors.map((d) => d.city?.trim()).filter(Boolean))).sort(),
+    () =>
+      Array.from(
+        new Set([
+          ...PAKISTANI_CITIES,
+          ...donors.map((d) => d.city?.trim()).filter(Boolean),
+        ])
+      ),
     [donors]
   );
 
@@ -168,19 +177,18 @@ export function DonorsPage() {
     <div className="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div className="space-y-2">
-          <Eyebrow icon={Droplet}>Donor Directory</Eyebrow>
+          <Eyebrow icon={Droplet}>{t('navFindDonors')}</Eyebrow>
           <Heading as="h1" size="h2">
-            Find Blood Donors
+            {t('donorsPageTitle')}
           </Heading>
           <Text variant="muted" className="max-w-2xl">
-            Search registered donors by name, city, hospital/area, blood group, and
-            availability. Phone numbers are protected by donor consent.
+            {t('donorsPageSubtitle')}
           </Text>
         </div>
 
         <Link to="/requests">
           <Button variant="secondary" size="sm" leftIcon={Plus}>
-            Post Urgent Request
+            {t('postUrgentRequestBtn')}
           </Button>
         </Link>
       </div>
@@ -205,8 +213,8 @@ export function DonorsPage() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-3">
             <Input
-              label="Search Name, City or Hospital"
-              placeholder="e.g. Hamza, LRH, Peshawar..."
+              label={t('searchLabel')}
+              placeholder={t('searchPlaceholder')}
               leftIcon={Search}
               value={nameQuery}
               onChange={(e) => setNameQuery(e.target.value)}
@@ -215,8 +223,8 @@ export function DonorsPage() {
 
           <div className="lg:col-span-2">
             <Select
-              label="Blood Group"
-              placeholder="All Groups"
+              label={t('bloodGroupLabel')}
+              placeholder={t('allBloodGroups')}
               options={BLOOD_GROUPS}
               value={bloodGroup}
               onChange={(e) => {
@@ -228,8 +236,8 @@ export function DonorsPage() {
 
           <div className="lg:col-span-3">
             <Select
-              label="City"
-              placeholder="All Cities"
+              label={t('cityLabel')}
+              placeholder={t('allCities')}
               options={cityOptions}
               leftIcon={MapPin}
               value={city}
@@ -239,12 +247,12 @@ export function DonorsPage() {
 
           <div className="lg:col-span-2">
             <Select
-              label="Availability"
+              label={t('availabilityLabel')}
               placeholder=""
               options={[
-                { value: 'all', label: 'All Statuses' },
-                { value: 'available', label: 'Available Now' },
-                { value: 'unavailable', label: 'Unavailable' },
+                { value: 'all', label: t('allStatuses') },
+                { value: 'available', label: t('availableNow') },
+                { value: 'unavailable', label: t('unavailable') },
               ]}
               leftIcon={UserCheck}
               value={availability}
@@ -254,7 +262,7 @@ export function DonorsPage() {
 
           <div className="lg:col-span-2">
             <Select
-              label="Sort By"
+              label={t('sortByLabel')}
               placeholder=""
               options={[
                 { value: 'available', label: 'Available First' },
@@ -457,29 +465,32 @@ export function DonorsPage() {
           <Search className="mx-auto h-9 w-9 text-[#6B7280]" />
           <div className="space-y-1.5">
             <Heading as="h3" size="h4">
-              No {bloodGroup || compatiblePatient || ''} donors{' '}
-              {city ? `in ${city}` : 'matching your filters'}
+              {compatiblePatient
+                ? `${t('noCompatibleFound')}${city ? ` in ${city}` : ''}`
+                : `No ${bloodGroup ? `${bloodGroup} ` : ''}donors ${
+                    city ? `in ${city}` : 'found yet'
+                  }`}
             </Heading>
             <Text variant="muted" className="mx-auto max-w-md">
-              Try nearby cities below or post an urgent blood request so matching donors
-              can reach you.
+              {t('tryNearbyOrPost')}
             </Text>
           </div>
 
           <div className="flex flex-wrap justify-center gap-2">
-            {nearbySuggestions.map((nearby) => (
-              <Button
-                key={nearby}
-                size="sm"
-                variant="outline"
-                onClick={() => setCity(nearby)}
-              >
-                Try {nearby}
-              </Button>
-            ))}
+            {city &&
+              nearbySuggestions.map((nearby) => (
+                <Button
+                  key={nearby}
+                  size="sm"
+                  variant="outline"
+                  onClick={() => setCity(nearby)}
+                >
+                  Try {nearby}
+                </Button>
+              ))}
             <Link to="/requests">
               <Button size="sm" leftIcon={Plus}>
-                Post a Blood Request
+                {t('postUrgentRequestBtn')}
               </Button>
             </Link>
             {hasActiveFilters && (
@@ -489,7 +500,7 @@ export function DonorsPage() {
                 leftIcon={RotateCcw}
                 onClick={clearAllFilters}
               >
-                Reset Filters
+                {t('clearAllFilters')}
               </Button>
             )}
           </div>
@@ -498,6 +509,7 @@ export function DonorsPage() {
 
       {/* Interactive Blood Compatibility Helper */}
       <BloodCompatibilityHelper
+        selectedGroup={compatiblePatient || bloodGroup || 'A+'}
         onFilterGroup={(patientGroup) => {
           setBloodGroup('');
           setCompatiblePatient(patientGroup);

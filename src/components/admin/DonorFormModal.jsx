@@ -188,7 +188,7 @@ export function DonorFormModal({
 
           <Input
             label="Full Name"
-            placeholder="e.g. Jordan Taylor"
+            placeholder="e.g. Muhammad Ahmed"
             leftIcon={User}
             value={form.full_name}
             onChange={(e) => {
@@ -213,7 +213,7 @@ export function DonorFormModal({
             />
             <Input
               label="City"
-              placeholder="e.g. Austin, TX"
+              placeholder="e.g. Peshawar"
               leftIcon={MapPin}
               value={form.city}
               onChange={(e) => {
