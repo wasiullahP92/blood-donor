@@ -159,3 +159,65 @@ insert into public.donors (
     4,
     'Contact consent disabled; reachable via platform request.'
   );
+
+-- Sample Urgent Blood Requests (requires 0002_requests_reports.sql)
+insert into public.blood_requests (
+  patient_name,
+  blood_group,
+  units,
+  hospital,
+  city,
+  urgency,
+  deadline,
+  contact_phone,
+  notes,
+  status
+) values
+  (
+    'Tariq Mehmood',
+    'O+',
+    2,
+    'Lady Reading Hospital',
+    'Peshawar',
+    'Critical',
+    now() + interval '6 hours',
+    '+92 300 5550201',
+    'Needed for emergency surgery in Ward 4.',
+    'Open'
+  ),
+  (
+    'Sadia Bibi',
+    'A-',
+    1,
+    'Mardan Medical Complex',
+    'Mardan',
+    'Urgent',
+    now() + interval '18 hours',
+    '+92 312 5550202',
+    'Please contact attendant before arriving.',
+    'Open'
+  ),
+  (
+    'Imran Qureshi',
+    'B+',
+    2,
+    'PIMS Hospital',
+    'Islamabad',
+    'Urgent',
+    now() + interval '24 hours',
+    '+92 333 5550203',
+    'Thalassemia support unit.',
+    'Open'
+  ),
+  (
+    'Nadia Hussain',
+    'O-',
+    1,
+    'Jinnah Hospital',
+    'Lahore',
+    'Normal',
+    now() + interval '48 hours',
+    '+92 345 5550204',
+    'Scheduled procedure tomorrow afternoon.',
+    'Open'
+  );
