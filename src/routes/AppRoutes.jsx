@@ -36,6 +36,7 @@ export function AppRoutes() {
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/admin/login" element={<LoginPage isAdminLogin />} />
         <Route path="/register" element={<RegisterPage />} />
 
         {/* Protected User Routes */}

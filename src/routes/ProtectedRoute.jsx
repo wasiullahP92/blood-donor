@@ -18,7 +18,7 @@ export function ProtectedRoute() {
   }
 
   if (!isAuthenticated || !isAdmin) {
-    return <Navigate to="/login" state={{ from: location.pathname }} replace />;
+    return <Navigate to="/admin/login" state={{ from: location.pathname }} replace />;
   }
 
   return <Outlet />;

@@ -8,12 +8,13 @@ import { isSupabaseConfigured } from '../../lib/supabaseClient';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function LoginPage() {
-  const { signIn, sendPasswordReset } = useAppContext();
+export function LoginPage({ isAdminLogin = false }) {
+  const { signIn, sendPasswordReset, isAuthenticated, isAdmin, user, logout } = useAppContext();
   const { t } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
-  const redirectTo = location.state?.from || '/profile';
+  const adminFlow = isAdminLogin || location.state?.from?.startsWith('/admin');
+  const redirectTo = location.state?.from || (adminFlow ? '/admin' : '/profile');
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -90,16 +91,39 @@ export function LoginPage() {
   return (
     <div className="mx-auto max-w-md px-4 py-14 sm:px-6">
       <div className="mb-8 space-y-2 text-center">
-        <Eyebrow>Account Access</Eyebrow>
+        <Eyebrow>{adminFlow ? 'Admin Console' : 'Account Access'}</Eyebrow>
         <Heading as="h1" size="h2">
-          {forgotMode ? 'Reset your password' : t('loginTitle')}
+          {forgotMode
+            ? 'Reset your password'
+            : adminFlow
+              ? 'Admin Dashboard Login'
+              : t('loginTitle')}
         </Heading>
         <Text variant="muted">
           {forgotMode
             ? 'Enter your email address and we will send you a password reset link.'
-            : t('loginSubtitle')}
+            : adminFlow
+              ? 'Sign in with an authorized Admin or Super Admin account to open /admin.'
+              : t('loginSubtitle')}
         </Text>
       </div>
+
+      {adminFlow && isAuthenticated && !isAdmin && (
+        <div
+          role="alert"
+          className="mb-5 space-y-2 rounded-xl border border-amber-300 bg-amber-50 p-4 text-xs text-amber-900"
+        >
+          <p className="font-semibold">
+            Signed in as {user?.email} (role: {user?.role || 'donor'}), which does not have Admin access yet.
+          </p>
+          <p>
+            Run the Admin Role SQL in Supabase Dashboard → SQL Editor to grant <code>Super Admin</code> to this account, then refresh, or sign out to switch accounts.
+          </p>
+          <Button type="button" size="sm" variant="outline" onClick={logout}>
+            Sign out
+          </Button>
+        </div>
+      )}
 
       <Card>
         {forgotMode ? (
