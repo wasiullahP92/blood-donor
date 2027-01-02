@@ -91,7 +91,7 @@ const WHY_CHOOSE = [
 ];
 
 export function HomePage() {
-  const { donors, donorsLoading, stats } = useAppContext();
+  const { donors, donorsLoading, stats, hasDemoData } = useAppContext();
   const { lang, t } = useLanguage();
   const navigate = useNavigate();
   const outletCtx = useOutletContext() || {};
@@ -404,6 +404,11 @@ export function HomePage() {
             </ScrollReveal>
           ))}
         </div>
+        {hasDemoData && (
+          <p className="mt-3 text-center text-xs text-[#6B7280]">
+            {t('includesDemoNote')}
+          </p>
+        )}
       </section>
 
       {/* 4. Featured Donor Profile Cards */}

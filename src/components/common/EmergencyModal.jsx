@@ -223,9 +223,19 @@ export function EmergencyModal({ isOpen, onClose }) {
                           {d.blood_group}
                         </span>
                         <div>
-                          <p className="text-sm font-semibold text-[#111827]">
-                            {d.full_name}
-                          </p>
+                          <div className="flex items-center gap-1.5">
+                            <p className="text-sm font-semibold text-[#111827]">
+                              {d.full_name}
+                            </p>
+                            {d.is_demo && (
+                              <span
+                                className="inline-flex shrink-0 items-center rounded-md border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-700"
+                                title={t('demoDonorAlert')}
+                              >
+                                {t('demoBadge')}
+                              </span>
+                            )}
+                          </div>
                           <p className="text-xs text-[#6B7280]">
                             {d.area_hospital || d.city}
                           </p>
@@ -233,27 +243,49 @@ export function EmergencyModal({ isOpen, onClose }) {
                       </div>
 
                       {showContact && d.phone ? (
-                        <div className="flex items-center gap-1.5">
-                          <a href={`tel:${d.phone}`}>
-                            <Button size="sm" variant="outline" leftIcon={Phone}>
-                              Call
+                        d.is_demo ? (
+                          <div className="flex items-center gap-1.5">
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              leftIcon={Phone}
+                              title={t('demoDonorAlert')}
+                              onClick={() => window.alert(t('demoDonorAlert'))}
+                            >
+                              {t('callBtn')}
                             </Button>
-                          </a>
-                          <a
-                            href={buildWhatsAppUrl(
-                              d.phone,
-                              `Assalam-o-Alaikum ${d.full_name}, we urgently need ${bloodGroup} blood in ${city}${
-                                hospital ? ` at ${hospital}` : ''
-                              }.`
-                            )}
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            <Button size="sm" leftIcon={MessageCircle}>
-                              WhatsApp
+                            <Button
+                              size="sm"
+                              leftIcon={MessageCircle}
+                              title={t('demoDonorAlert')}
+                              onClick={() => window.alert(t('demoDonorAlert'))}
+                            >
+                              {t('whatsappBtn')}
                             </Button>
-                          </a>
-                        </div>
+                          </div>
+                        ) : (
+                          <div className="flex items-center gap-1.5">
+                            <a href={`tel:${d.phone}`}>
+                              <Button size="sm" variant="outline" leftIcon={Phone}>
+                                {t('callBtn')}
+                              </Button>
+                            </a>
+                            <a
+                              href={buildWhatsAppUrl(
+                                d.phone,
+                                `Assalam-o-Alaikum ${d.full_name}, we urgently need ${bloodGroup} blood in ${city}${
+                                  hospital ? ` at ${hospital}` : ''
+                                }.`
+                              )}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              <Button size="sm" leftIcon={MessageCircle}>
+                                {t('whatsappBtn')}
+                              </Button>
+                            </a>
+                          </div>
+                        )
                       ) : (
                         <span className="text-xs text-[#6B7280]">
                           {maskPhone(d.phone)} (Sign in)

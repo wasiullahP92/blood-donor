@@ -225,6 +225,10 @@ const TRANSLATIONS = {
     showDonorsBtn: 'Show Compatible Donors',
     backBtn: 'Back',
     shareWhatsAppBtn: 'Share on WhatsApp',
+    demoBadge: 'DEMO',
+    includesDemoNote: 'Includes demo data for testing',
+    demoDonorAlert: 'Demo donor — for testing only',
+    demoRequestAlert: 'Demo request — for testing only',
   },
   ur: {
     brandSubtitle: 'بلڈ ڈونر نیٹ ورک',
@@ -446,6 +450,10 @@ const TRANSLATIONS = {
     showDonorsBtn: 'موزوں ڈونرز دیکھیں',
     backBtn: 'واپس',
     shareWhatsAppBtn: 'واٹس ایپ پر شیئر کریں',
+    demoBadge: 'ڈیمو',
+    includesDemoNote: 'جانچ کے لیے ڈیمو ڈیٹا شامل ہے',
+    demoDonorAlert: 'ڈیمو ڈونر — صرف جانچ کے لیے',
+    demoRequestAlert: 'ڈیمو درخواست — صرف جانچ کے لیے',
   },
 };
 

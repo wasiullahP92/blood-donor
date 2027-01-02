@@ -361,6 +361,14 @@ export function UrgentRequestsPage() {
                       <Heading as="h3" size="h4">
                         {req.patient_name}
                       </Heading>
+                      {req.is_demo && (
+                        <span
+                          className="inline-flex shrink-0 items-center rounded-md border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-700"
+                          title={t('demoRequestAlert')}
+                        >
+                          {t('demoBadge')}
+                        </span>
+                      )}
                       {(req.urgency === 'Critical' || req.urgency === 'Urgent') && (
                         <Badge variant="solid">URGENT</Badge>
                       )}
@@ -397,20 +405,44 @@ export function UrgentRequestsPage() {
               </div>
 
               <div className="flex flex-wrap items-center gap-2 border-t border-[#E5E7EB] pt-3">
-                <a href={`tel:${req.contact_phone}`}>
-                  <Button size="sm" leftIcon={Phone}>
-                    Call
-                  </Button>
-                </a>
-                <a
-                  href={buildWhatsAppUrl(req.contact_phone, shareMessage)}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <Button size="sm" variant="secondary" leftIcon={MessageCircle}>
-                    WhatsApp
-                  </Button>
-                </a>
+                {req.is_demo ? (
+                  <>
+                    <Button
+                      size="sm"
+                      leftIcon={Phone}
+                      title={t('demoRequestAlert')}
+                      onClick={() => window.alert(t('demoRequestAlert'))}
+                    >
+                      {t('callBtn')}
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      leftIcon={MessageCircle}
+                      title={t('demoRequestAlert')}
+                      onClick={() => window.alert(t('demoRequestAlert'))}
+                    >
+                      {t('whatsappBtn')}
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <a href={`tel:${req.contact_phone}`}>
+                      <Button size="sm" leftIcon={Phone}>
+                        {t('callBtn')}
+                      </Button>
+                    </a>
+                    <a
+                      href={buildWhatsAppUrl(req.contact_phone, shareMessage)}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <Button size="sm" variant="secondary" leftIcon={MessageCircle}>
+                        {t('whatsappBtn')}
+                      </Button>
+                    </a>
+                  </>
+                )}
                 <a
                   href={buildWhatsAppUrl('', shareMessage)}
                   target="_blank"

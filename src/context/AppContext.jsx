@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { DEMO_DONORS, DEMO_REQUESTS, SHOW_DEMO_DATA } from '../data/demoData';
 import { INITIAL_DONORS } from '../data/mockDonors';
 import { isSupabaseConfigured, supabase } from '../lib/supabaseClient';
 import { INITIAL_USER_PROFILES } from '../services/adminUserService';
@@ -28,10 +29,26 @@ const CITIES_KEY = 'lifedrop_cities';
 const REQUESTS_KEY = 'lifedrop_requests';
 const LOGS_KEY = 'lifedrop_activity_logs';
 
+function mergeDonorsWithDemo(remoteDonors = []) {
+  const list = Array.isArray(remoteDonors) ? remoteDonors : [];
+  if (!SHOW_DEMO_DATA) return list.filter((d) => !d.is_demo);
+  if (list.some((d) => d.is_demo)) return list;
+  return [...list, ...DEMO_DONORS];
+}
+
+function mergeRequestsWithDemo(remoteReqs = []) {
+  const list = Array.isArray(remoteReqs) ? remoteReqs : [];
+  if (!SHOW_DEMO_DATA) return list.filter((r) => !r.is_demo);
+  if (list.some((r) => r.is_demo)) return list;
+  return [...list, ...DEMO_REQUESTS];
+}
+
 export function AppProvider({ children }) {
   // When Supabase is configured, start empty and load real DB rows; otherwise use local fallback
   const [donors, setDonors] = useState(() =>
-    isSupabaseConfigured ? [] : readStorage(DONORS_KEY, INITIAL_DONORS)
+    isSupabaseConfigured
+      ? []
+      : mergeDonorsWithDemo(readStorage(DONORS_KEY, SHOW_DEMO_DATA ? DEMO_DONORS : INITIAL_DONORS))
   );
   const [donorsLoading, setDonorsLoading] = useState(isSupabaseConfigured);
 
@@ -42,7 +59,11 @@ export function AppProvider({ children }) {
     isSupabaseConfigured ? INITIAL_CITIES : readStorage(CITIES_KEY, INITIAL_CITIES)
   );
   const [requests, setRequests] = useState(() =>
-    isSupabaseConfigured ? [] : readStorage(REQUESTS_KEY, INITIAL_BLOOD_REQUESTS)
+    isSupabaseConfigured
+      ? []
+      : mergeRequestsWithDemo(
+          readStorage(REQUESTS_KEY, SHOW_DEMO_DATA ? DEMO_REQUESTS : INITIAL_BLOOD_REQUESTS)
+        )
   );
   const [activityLogs, setActivityLogs] = useState(() =>
     isSupabaseConfigured ? [] : readStorage(LOGS_KEY, [])
@@ -97,9 +118,11 @@ export function AppProvider({ children }) {
       setDonorsLoading(true);
       fetchDonors([])
         .then((remoteDonors) => {
-          if (mounted) setDonors(remoteDonors);
+          if (mounted) setDonors(mergeDonorsWithDemo(remoteDonors));
         })
-        .catch(() => {})
+        .catch(() => {
+          if (mounted) setDonors(mergeDonorsWithDemo([]));
+        })
         .finally(() => {
           if (mounted) setDonorsLoading(false);
         });
@@ -112,9 +135,11 @@ export function AppProvider({ children }) {
 
       fetchBloodRequests([])
         .then((remoteReqs) => {
-          if (mounted) setRequests(remoteReqs);
+          if (mounted) setRequests(mergeRequestsWithDemo(remoteReqs));
         })
-        .catch(() => {});
+        .catch(() => {
+          if (mounted) setRequests(mergeRequestsWithDemo([]));
+        });
 
       const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
         if (!mounted) return;
@@ -393,6 +418,10 @@ export function AppProvider({ children }) {
     requests,
     activityLogs,
     stats,
+    showDemoData: SHOW_DEMO_DATA,
+    hasDemoData:
+      SHOW_DEMO_DATA &&
+      (donors.some((d) => d.is_demo) || requests.some((r) => r.is_demo)),
     user,
     authLoading,
     theme,

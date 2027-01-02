@@ -536,6 +536,14 @@ export function DonorsPage() {
                     <Heading as="h3" size="h4" id="donor-profile-title">
                       {profileModalDonor.full_name}
                     </Heading>
+                    {profileModalDonor.is_demo && (
+                      <span
+                        className="inline-flex shrink-0 items-center rounded-md border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-700"
+                        title={t('demoDonorAlert')}
+                      >
+                        {t('demoBadge')}
+                      </span>
+                    )}
                     {profileModalDonor.verified && (
                       <CheckCircle2 className="h-4 w-4 text-[#DC2626]" />
                     )}
@@ -600,25 +608,47 @@ export function DonorsPage() {
 
             {profileModalDonor.phone &&
             (profileModalDonor.contact_consent || isAuthenticated) ? (
-              <div className="flex flex-wrap justify-end gap-2">
-                <a href={`tel:${profileModalDonor.phone}`}>
-                  <Button size="sm" leftIcon={Phone}>
-                    Call
+              profileModalDonor.is_demo ? (
+                <div className="flex flex-wrap justify-end gap-2">
+                  <Button
+                    size="sm"
+                    leftIcon={Phone}
+                    title={t('demoDonorAlert')}
+                    onClick={() => window.alert(t('demoDonorAlert'))}
+                  >
+                    {t('callBtn')}
                   </Button>
-                </a>
-                <a
-                  href={buildWhatsAppUrl(
-                    profileModalDonor.phone,
-                    `Assalam-o-Alaikum ${profileModalDonor.full_name}, I found your ${profileModalDonor.blood_group} profile on LifeDrop.`
-                  )}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <Button size="sm" variant="secondary" leftIcon={MessageCircle}>
-                    WhatsApp
+                  <Button
+                    size="sm"
+                    variant="secondary"
+                    leftIcon={MessageCircle}
+                    title={t('demoDonorAlert')}
+                    onClick={() => window.alert(t('demoDonorAlert'))}
+                  >
+                    {t('whatsappBtn')}
                   </Button>
-                </a>
-              </div>
+                </div>
+              ) : (
+                <div className="flex flex-wrap justify-end gap-2">
+                  <a href={`tel:${profileModalDonor.phone}`}>
+                    <Button size="sm" leftIcon={Phone}>
+                      {t('callBtn')}
+                    </Button>
+                  </a>
+                  <a
+                    href={buildWhatsAppUrl(
+                      profileModalDonor.phone,
+                      `Assalam-o-Alaikum ${profileModalDonor.full_name}, I found your ${profileModalDonor.blood_group} profile on LifeDrop.`
+                    )}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <Button size="sm" variant="secondary" leftIcon={MessageCircle}>
+                      {t('whatsappBtn')}
+                    </Button>
+                  </a>
+                </div>
+              )
             ) : (
               <div className="flex items-start gap-2.5 rounded-xl border border-[#E5E7EB] bg-[#F9FAFB] p-3 text-xs text-[#6B7280]">
                 <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[#6B7280]" />

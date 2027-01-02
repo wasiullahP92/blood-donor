@@ -66,6 +66,14 @@ export function DonorCard({ donor, onViewProfile, onReport }) {
                 <Heading as="h4" className="truncate text-base">
                   {donor.full_name}
                 </Heading>
+                {donor.is_demo && (
+                  <span
+                    className="inline-flex shrink-0 items-center rounded-md border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-700"
+                    title={t('demoDonorAlert')}
+                  >
+                    {t('demoBadge')}
+                  </span>
+                )}
                 {donor.verified && (
                   <CheckCircle2
                     className="h-4 w-4 shrink-0 text-[#DC2626]"
@@ -137,23 +145,48 @@ export function DonorCard({ donor, onViewProfile, onReport }) {
 
       <CardFooter className="flex-wrap gap-2">
         {canRevealPhone ? (
-          <>
-            <a href={`tel:${donor.phone}`} className="flex-1 min-w-[92px]">
-              <Button size="sm" variant="primary" fullWidth leftIcon={Phone}>
+          donor.is_demo ? (
+            <>
+              <Button
+                size="sm"
+                variant="primary"
+                leftIcon={Phone}
+                className="flex-1 min-w-[92px]"
+                title={t('demoDonorAlert')}
+                onClick={() => window.alert(t('demoDonorAlert'))}
+              >
                 {t('callBtn')}
               </Button>
-            </a>
-            <a
-              href={buildWhatsAppUrl(donor.phone, whatsappText)}
-              target="_blank"
-              rel="noreferrer"
-              className="flex-1 min-w-[106px]"
-            >
-              <Button size="sm" variant="secondary" fullWidth leftIcon={MessageCircle}>
+              <Button
+                size="sm"
+                variant="secondary"
+                leftIcon={MessageCircle}
+                className="flex-1 min-w-[106px]"
+                title={t('demoDonorAlert')}
+                onClick={() => window.alert(t('demoDonorAlert'))}
+              >
                 {t('whatsappBtn')}
               </Button>
-            </a>
-          </>
+            </>
+          ) : (
+            <>
+              <a href={`tel:${donor.phone}`} className="flex-1 min-w-[92px]">
+                <Button size="sm" variant="primary" fullWidth leftIcon={Phone}>
+                  {t('callBtn')}
+                </Button>
+              </a>
+              <a
+                href={buildWhatsAppUrl(donor.phone, whatsappText)}
+                target="_blank"
+                rel="noreferrer"
+                className="flex-1 min-w-[106px]"
+              >
+                <Button size="sm" variant="secondary" fullWidth leftIcon={MessageCircle}>
+                  {t('whatsappBtn')}
+                </Button>
+              </a>
+            </>
+          )
         ) : (
           <Button
             size="sm"
